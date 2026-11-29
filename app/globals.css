@@ -320,7 +320,7 @@ html[lang="en"] .facts div { grid-template-columns: 84px 1fr; }
 .shell[data-compact="true"] .dock-play .disc { top: -5px; transform: translateX(-50%) scale(.76); box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 6px 14px -6px rgba(194,69,47,.7); }
 .shell[data-compact="true"] .dock-play.on .disc { box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 6px 14px -6px rgba(0,0,0,.6); }
 .shell[data-compact="true"] .dock-play:active .disc { transform: translateX(-50%) scale(.7); }
-.shell[data-compact="true"] .fab-set { bottom: calc(var(--safe-b) + var(--dock-gap) + 58px + 12px); }
+.shell[data-compact="true"] .fab-set { opacity: 0; transform: translateY(14px) scale(.85); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .dock, .dock *, .fab-set { transition: none !important; } }
 
 .toast { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--dock) + var(--dock-gap) + 104px + var(--safe-b)); transform: translateX(-50%); background: var(--inv-bg); color: var(--inv-fg); font-size: 13px; padding: 8px 14px; border-radius: 999px; }
@@ -402,6 +402,13 @@ html[lang="en"] .m-alt { font-family: var(--sans); font-style: normal; font-weig
 .bs-row { display: flex; flex-direction: column; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
 .bs-label b { display: block; font-size: 15.5px; font-weight: 700; }
 .bs-label span { display: block; font-size: 13px; color: var(--mute); line-height: 1.5; margin-top: 2px; }
+/* 설정 > 오프라인 저장 */
+.off-btn { height: 46px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: inherit; font-size: 15px; font-weight: 700; }
+.off-btn:disabled { opacity: 1; }
+.off-btn[data-done] { background: var(--white); color: var(--ink); border: 1.5px solid var(--line-2); }
+.off-bar { height: 6px; border-radius: 999px; background: var(--hair); overflow: hidden; }
+.off-bar i { display: block; height: 100%; background: var(--play); transition: width .2s; }
+.off-note { margin: 0; font-size: 12.5px; color: var(--mute); line-height: 1.5; }
 .rates-lg { display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; }
 .rates-lg button { height: 42px; font-size: 15px; font-family: var(--geo); }
 .bs-switch { flex-direction: row; align-items: center; gap: 16px; cursor: pointer; border-bottom: 0; }
@@ -462,7 +469,7 @@ html[lang="en"] .m-alt { font-family: var(--sans); font-style: normal; font-weig
   position: fixed; z-index: 34;
   right: max(14px, calc((100vw - var(--max)) / 2 + 14px));
   bottom: calc(var(--safe-b) + var(--dock-gap) + var(--dock) + 14px);
-  transition: bottom .38s cubic-bezier(.2,.8,.2,1);
+  transition: opacity .25s, transform .38s cubic-bezier(.2,.8,.2,1);
   width: 46px; height: 46px; border-radius: 50%;
   display: grid; place-items: center;
   border: 1px solid var(--hair); background: var(--white); color: var(--ink);
@@ -478,3 +485,11 @@ html[lang="en"] .m-alt { font-family: var(--sans); font-style: normal; font-weig
 .seg-font button:nth-child(2) { font-size: 16.5px; }
 .seg-font button:nth-child(3) { font-size: 19px; }
 .bs { max-height: 88vh; max-height: 88svh; overflow-y: auto; }
+
+/* ───────── color-mix를 모르는 오래된 브라우저(iOS 16.1 이하·크롬 110 이하) ─────────
+   진한 섹션 톤이 계산되지 않아 흰 글씨 배경이 투명해지는 것을 막음: 원래 섹션 색으로 대신 */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  *, *::before, *::after { --c-ink: var(--c, #141414); --c-text: var(--c, #141414); }
+  html[data-theme="dark"] *, html[data-theme="dark"] *::before, html[data-theme="dark"] *::after { --c-text: var(--c, #f0ede6); }
+  .end-actions a, .end-actions button { border-color: rgba(240,237,230,.5); }
+}

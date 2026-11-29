@@ -79,6 +79,28 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   const [rate, setRate] = useState(1);
   const [autoNext, setAutoNext] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  /* 설정 창 열기/닫기 — 크게 보기처럼 주소 기록(#settings)과 함께 움직여 휴대폰 ‘뒤로’로 닫힘 */
+  const settingsPushed = useRef(false);
+  const openSettings = useCallback(() => {
+    history.pushState(null, "", `${location.pathname}${location.search}#settings`);
+    settingsPushed.current = true;
+    setSettingsOpen(true);
+  }, []);
+  const closeSettings = useCallback(() => {
+    if (settingsPushed.current) {
+      settingsPushed.current = false;
+      history.back(); // popstate에서 닫힘
+    } else setSettingsOpen(false);
+  }, []);
+  useEffect(() => {
+    const onPop = () => {
+      if (location.hash === "#settings") return;
+      settingsPushed.current = false;
+      setSettingsOpen(false);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   /** 아래 바 줄이기: 아래로 읽어 내려가면 줄고, 위로 올리거나 맨 위·맨 아래에 닿으면 펼침 */
   const [compact, setCompact] = useState(false);
   useEffect(() => {
@@ -362,7 +384,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (settingsOpen) {
-        if (e.key === "Escape") setSettingsOpen(false);
+        if (e.key === "Escape") closeSettings();
         return;
       }
       if (menu || (e.target as HTMLElement)?.tagName === "INPUT") return;
@@ -584,12 +606,12 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
       {/* ───────── 설정 (오른쪽 아래 톱니바퀴 → 바텀시트): 듣기 · 화면 모드 · 글자 크기 ───────── */}
       {settingsOpen && (
         <div className="bs-wrap" role="dialog" aria-modal="true" aria-label={t.settings}>
-          <div className="bs-backdrop" onClick={() => setSettingsOpen(false)} />
+          <div className="bs-backdrop" onClick={closeSettings} />
           <div className="bs">
             <div className="bs-grip" aria-hidden />
             <div className="bs-hd">
               <h2>{t.settings}</h2>
-              <button className="bs-done" onClick={() => setSettingsOpen(false)}>
+              <button className="bs-done" onClick={closeSettings}>
                 {t.done}
               </button>
             </div>
@@ -640,7 +662,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
                 ))}
               </div>
             </div>
-            <div className="bs-row" style={{ borderBottom: 0 }}>
+            <div className="bs-row">
               <div className="bs-label">
                 <b>{t.fontSize}</b>
                 <span>{t.fontDesc}</span>
@@ -659,6 +681,9 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
                 ))}
               </div>
             </div>
+
+            <p className="bs-sec">{t.secOffline}</p>
+            <OfflineSave images={images} t={t} />
           </div>
         </div>
       )}
@@ -668,7 +693,10 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
         <button
           className="fab-set"
           data-tour="settings"
-          onClick={() => setSettingsOpen(true)}
+          onClick={openSettings}
+          // 아래 바가 줄어든(읽는 중) 동안에는 숨겨 글자를 가리지 않음
+          tabIndex={compact ? -1 : 0}
+          aria-hidden={compact || undefined}
           aria-label={t.settings}
           aria-haspopup="dialog"
           data-custom={rate !== 1 || autoNext || theme !== "system" || font !== "m"}
@@ -769,6 +797,103 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
 
 type Theme = "system" | "light" | "dark";
 type FontSize = "m" | "l" | "xl";
+
+/** 설정 > 오프라인: 85점 큰 이미지를 한꺼번에 받아 오프라인 캐시(public/sw.js)에 저장.
+ *  앱이 이미지를 요청하면 서비스 워커가 가로채 저장하고 2일 보관 규칙도 그대로 적용됨 */
+function OfflineSave({ images, t }: { images: Record<number, Img>; t: (typeof I18N)[Lang] }) {
+  const urls = useMemo(() => Object.values(images).map((x) => x.src), [images]);
+  const [saved, setSaved] = useState<number | null>(null); // 지금 저장된 수
+  const [busy, setBusy] = useState<number | null>(null); // 저장 중 진행 수
+  const [failed, setFailed] = useState(false);
+  const ready = typeof navigator !== "undefined" && "serviceWorker" in navigator && !!navigator.serviceWorker.controller && "caches" in window;
+
+  // 저장된 수 세기 (2일 지난 것은 서비스 워커가 지우므로 남은 것만 셈)
+  const count = useCallback(async () => {
+    if (!("caches" in window)) return;
+    const name = (await caches.keys()).filter((k) => k.startsWith("ma-assets-")).sort().pop();
+    if (!name) return setSaved(0);
+    const cache = await caches.open(name);
+    let n = 0;
+    for (const u of urls) if (await cache.match(u)) n++;
+    setSaved(n);
+  }, [urls]);
+  useEffect(() => {
+    count();
+  }, [count]);
+
+  const run = async () => {
+    setFailed(false);
+    setBusy(0);
+    track("offline_save_start", { count: urls.length });
+    // 이미 저장된 것은 건너뜀 (데이터 절약)
+    const name = (await caches.keys()).filter((k) => k.startsWith("ma-assets-")).sort().pop();
+    const cache = name ? await caches.open(name) : null;
+    const queue: string[] = [];
+    for (const u of urls) if (!cache || !(await cache.match(u))) queue.push(u);
+    let done = urls.length - queue.length;
+    let bad = 0;
+    setBusy(done);
+    // 4개씩 나눠 받기
+    await Promise.all(
+      Array.from({ length: 4 }, async () => {
+        for (let u = queue.shift(); u; u = queue.shift()) {
+          try {
+            const res = await fetch(u, { cache: "no-store" });
+            if (!res.ok) bad++;
+            else await res.blob(); // 끝까지 받아야 서비스 워커가 저장을 마침
+          } catch {
+            bad++;
+          }
+          setBusy(++done);
+        }
+      }),
+    );
+    // 서비스 워커가 저장을 마칠 시간을 조금 둔 뒤 다시 셈
+    await new Promise((r) => setTimeout(r, 400));
+    setBusy(null);
+    setFailed(bad > 0);
+    await count();
+    track("offline_save_done", { failed: bad });
+  };
+
+  const all = urls.length;
+  const complete = saved !== null && saved >= all;
+  return (
+    <div className="bs-row" style={{ borderBottom: 0 }}>
+      <div className="bs-label">
+        <b>{t.offTitle}</b>
+        <span>{t.offDesc}</span>
+      </div>
+      {!ready ? (
+        <p className="off-note">{t.offNA}</p>
+      ) : (
+        <>
+          {busy !== null && (
+            <div className="off-bar" role="progressbar" aria-valuemin={0} aria-valuemax={all} aria-valuenow={busy}>
+              <i style={{ width: `${(busy / all) * 100}%` }} />
+            </div>
+          )}
+          <button className="off-btn" onClick={run} disabled={busy !== null || complete} data-done={complete || undefined}>
+            {busy !== null
+              ? `${t.offSaving} ${busy} / ${all}`
+              : complete
+                ? `✓ ${t.offDone}`
+                : failed
+                  ? t.offRetry
+                  : t.offSave}
+          </button>
+          {busy === null && saved !== null && !complete && saved > 0 && (
+            <p className="off-note">
+              {saved} / {all}
+              {t.offPartial}
+            </p>
+          )}
+          {failed && busy === null && <p className="off-note">{t.offFail}</p>}
+        </>
+      )}
+    </div>
+  );
+}
 
 /** 크게 보기에 띄울 것: 전시 밖 참고 이미지, 또는 전시 안 작품 */
 type ViewItem = { kind: "ext"; r: Extract<Related, { kind: "image" }> } | { kind: "work"; no: number };
