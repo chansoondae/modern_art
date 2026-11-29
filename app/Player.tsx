@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DOCENT, HIGHLIGHTS, I18N, SECTIONS, WORKS, pad, secOf, type Lang, type Work } from "./data";
-import { parsePath, workPath } from "./lib/paths";
+import { homePath, parsePath, workPath } from "./lib/paths";
 import Menu from "./Menu";
 import Tour from "./Tour";
 import { forSpeech, sentences, useSpeech, type Seg } from "./useSpeech";
@@ -292,14 +292,20 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
     <div className="shell" style={{ "--c": s.color } as React.CSSProperties}>
       {/* ───────── HEADER ───────── */}
       <header className="hd">
-        <button className="hd-brand" onClick={() => setMenu("works")} aria-label={t.menu}>
+        {/* 홈 주소(/, /en/)로 연결 — 앱 안에서는 새로고침 없이 1번 작품으로 이동 */}
+        <a
+          className="hd-brand"
+          href={homePath(lang)}
+          onClick={inPage(() => goTo(1))}
+          aria-label={lang === "ko" ? "모던 아트의 탄생 — 처음으로" : "Modern Art in Times of Change — back to start"}
+        >
           <span className="hd-ko" lang="ko">
             모던 아트의 탄생
           </span>
           <span className="hd-en" lang="en">
             Modern Art <i>in Times of Change</i>
           </span>
-        </button>
+        </a>
         <div className="hd-right">
           <button
             className="hd-listen"
@@ -354,7 +360,8 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
             </a>
           ))}
         </div>
-        <div className="wk-row" ref={wkRowRef}>
+        {/* 작품이 1점뿐인 챕터(프롤로그)는 썸네일 줄을 숨김 */}
+        <div className="wk-row" ref={wkRowRef} hidden={s.to === s.from}>
           {WORKS.filter((x) => x.sec === w.sec).map((x) => (
             <a
               key={x.no}
@@ -559,10 +566,15 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   );
 }
 
+/** 재질이 청동·나무·돌 등이고 캔버스·종이가 아니면 조각으로 봄 (사진 배경이 흰 벽이라 테두리를 빼기 위함) */
+const isSculpture = (w: Work) =>
+  /청동|석고|대리석|목재|나무|돌|Bronze|Plaster|Marble|Wood|Stone/i.test(w.medium.ko + " " + w.medium.en) &&
+  !/캔버스|종이|판지|패널|템페라|유화|canvas|paper|cardboard|panel|tempera|oil/i.test(w.medium.ko + " " + w.medium.en);
+
 function ArtFrame({ w, img, lang, noImage }: { w: Work; img?: Img; lang: Lang; noImage: string }) {
   if (img)
     return (
-      <figure className="frame">
+      <figure className="frame" data-kind={isSculpture(w) ? "sculpture" : "painting"}>
         <img
           src={img.src}
           width={img.w}
