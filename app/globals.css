@@ -201,7 +201,8 @@ html[lang="en"] .facts div { grid-template-columns: 84px 1fr; }
 .dock-play .disc {
   position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
   width: 64px; height: 64px; border-radius: 50%;
-  display: grid; place-items: center; padding-left: 4px;
+  /* 재생 세모는 아이콘 자체가 무게중심 기준으로 그려져 있어, 눈으로 보기에 가운데가 되도록 1px만 오른쪽으로 */
+  display: grid; place-items: center; padding-left: 2px;
   background: var(--play); color: #fff;
   box-shadow: 0 8px 22px rgba(224,96,77,.42), 0 0 0 5px rgba(244,243,240,.96);
   transition: transform .15s, background .2s;
