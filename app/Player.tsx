@@ -1,13 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { DOCENT, HIGHLIGHTS, I18N, SECTIONS, SITE, WORKS, pad, secOf, type Lang, type Work } from "./data";
+import { DOCENT, HIGHLIGHTS, I18N, SECTIONS, WORKS, pad, secOf, type Lang, type Work } from "./data";
 import Menu from "./Menu";
+import Tour from "./Tour";
 import { forSpeech, sentences, useSpeech, type Seg } from "./useSpeech";
 
 export type Img = { src: string; w?: number; h?: number };
 
 const RATES = [0.8, 1, 1.2, 1.4];
+
+/** Google Tag Manager 데이터 레이어로 이벤트 보내기 (GTM에서 GA4 이벤트 태그로 연결) */
+function track(event: string, params: Record<string, unknown> = {}) {
+  const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event, ...params });
+}
 type Tab = "works" | "about" | "info";
 const TOTAL = WORKS.length;
 
@@ -49,6 +57,7 @@ export default function Player({ images }: { images: Record<number, Img> }) {
   const [rate, setRate] = useState(1);
   const [autoNext, setAutoNext] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [tour, setTour] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const pendingPlay = useRef(false);
   const t = I18N[lang];
@@ -74,6 +83,16 @@ export default function Player({ images }: { images: Record<number, Img> }) {
     localStorage.setItem("ma-visited", "1");
   }, []);
 
+  /* 첫 방문 사용법 안내: 메뉴·설정이 모두 닫힌 플레이어 화면이 처음 보일 때 한 번. ?tour=1 이면 다시 보기 */
+  useEffect(() => {
+    if (menu || settingsOpen || tour) return;
+    const force = new URLSearchParams(location.search).has("tour");
+    if (!force && localStorage.getItem("ma-tour")) return;
+    const id = setTimeout(() => setTour(true), 600);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menu, settingsOpen]);
+
   // 듣기 설정 기억
   const prefsLoaded = useRef(false);
   useEffect(() => {
@@ -98,6 +117,7 @@ export default function Player({ images }: { images: Record<number, Img> }) {
   const prev = no > 1 ? no - 1 : null;
 
   const speech = useSpeech(lang, rate, () => {
+    track("docent_complete", { work_no: no, lang, rate });
     if (autoNext && next) {
       pendingPlay.current = true;
       goTo(next);
@@ -139,6 +159,7 @@ export default function Player({ images }: { images: Record<number, Img> }) {
   /* 작품이 바뀌면: 음성 정지, 맨 위로, 주소·마지막 작품 저장, (이어 듣기면) 자동 재생 */
   useEffect(() => {
     localStorage.setItem("ma-last", String(no));
+    track("work_view", { work_no: no, work_title: WORKS[no - 1].title.ko, artist: WORKS[no - 1].artist.ko, section: WORKS[no - 1].sec, lang });
     window.scrollTo({ top: 0 });
     if (pendingPlay.current) {
       pendingPlay.current = false;
@@ -171,7 +192,15 @@ export default function Player({ images }: { images: Record<number, Img> }) {
     goTo(n);
   };
 
-  const togglePlay = () => (speech.speaking ? speech.stop() : speech.play(segments()));
+  const togglePlay = () => {
+    if (speech.speaking) {
+      track("docent_pause", { work_no: no, lang });
+      speech.stop();
+    } else {
+      track("docent_play", { work_no: no, lang, rate, autoplay: autoNext });
+      speech.play(segments());
+    }
+  };
   const restart = useRef(false);
   const changeRate = (r: number) => {
     if (r === rate) return;
@@ -222,7 +251,6 @@ export default function Player({ images }: { images: Record<number, Img> }) {
     step(dx < 0 ? 1 : -1);
   };
 
-  const officialUrl = `${SITE}${lang === "en" ? "/en" : ""}/${s.path}/object${w.no}`;
   const progress = useMemo(() => (no / TOTAL) * 100, [no]);
 
   return (
@@ -240,6 +268,7 @@ export default function Player({ images }: { images: Record<number, Img> }) {
         <div className="hd-right">
           <button
             className="hd-listen"
+            data-tour="listen"
             onClick={() => setSettingsOpen(true)}
             aria-label={t.listenSettings}
             aria-haspopup="dialog"
@@ -266,7 +295,7 @@ export default function Player({ images }: { images: Record<number, Img> }) {
       </header>
 
       {/* ───────── 챕터 · 작품 슬라이드 ───────── */}
-      <nav className="strip" aria-label={t.tabWorks}>
+      <nav className="strip" aria-label={t.tabWorks} data-tour="strip">
         <div className="ch-row" ref={chRowRef}>
           {SECTIONS.map((sec) => (
             <button
@@ -361,10 +390,6 @@ export default function Player({ images }: { images: Record<number, Img> }) {
           </div>
         </dl>
 
-        <a className="official" href={officialUrl} target="_blank" rel="noopener noreferrer">
-          <span>{t.official}</span>
-          <span aria-hidden>↗</span>
-        </a>
 
         {next && (
           <button className="up-next" onClick={() => goTo(next)}>
@@ -431,7 +456,9 @@ export default function Player({ images }: { images: Record<number, Img> }) {
           aria-pressed={speech.speaking}
           aria-label={speech.speaking ? t.pause : t.play}
         >
-          <span className="disc">{speech.speaking ? <PauseIcon /> : <PlayIcon />}</span>
+          <span className="disc" data-tour="play">
+            {speech.speaking ? <PauseIcon /> : <PlayIcon />}
+          </span>
           <span className="lbl">{speech.speaking ? t.pause : t.play}</span>
         </button>
         <button className="dock-side" onClick={() => step(1)} disabled={!next} aria-label={t.nextWork}>
@@ -441,6 +468,17 @@ export default function Player({ images }: { images: Record<number, Img> }) {
       </nav>
 
       {toast && <div className="toast">{toast}</div>}
+
+      {tour && (
+        <Tour
+          lang={lang}
+          start={Number(new URLSearchParams(location.search).get("tour") || 1) - 1}
+          onDone={() => {
+            setTour(false);
+            localStorage.setItem("ma-tour", "1");
+          }}
+        />
+      )}
 
       {menu && (
         <Menu
