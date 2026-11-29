@@ -103,17 +103,17 @@ export const docent2: Record<number, Docent> = {
   50: {
     ko: {
       t: [
-        "호숫가의 일요일 오후입니다. 남녀 한 쌍이 거닐고, 아이들이 뛰놀고, 요트 위에 선원이 보입니다. 그런데 사람들의 피부와 물빛이 분홍, 보라, 초록입니다.",
-        "키르히너는 베를린의 불안한 도시 풍경을 날카롭게 그리던 독일 표현주의 ‘다리파’의 중심 화가였습니다. 제1차 세계대전에 자원입대했다가 깊은 정신적 상처를 입고 스위스 다보스로 요양을 왔고, 그 뒤 20년 가까이 이곳에 머물며 그림의 분위기가 완전히 바뀌었습니다. 1935년 그는 쿤스트하우스 취리히 개관 25주년을 축하하며 이 그림을 직접 기증했습니다.",
+        "왼쪽 아래 귀퉁이의 작은 손글씨를 찾아보세요. 키르히너가 1935년 이 그림을 쿤스트하우스 취리히에 직접 기증하면서 써 넣은 것으로 보입니다. 미술관 건물이 문을 연 지 25년 되던 해였습니다.",
+        "호숫가 테라스에서 검은 옷의 남자가 먼 곳을 가리키고, 연분홍 옷의 여인이 그쪽을 봅니다. 아이는 바닥에서 장난감 배를 띄우고, 검은 개가 어슬렁거립니다. 호수 위에는 스위스 국기를 단 증기선과 돛단배가 떠 있습니다. 인물마다 초록 윤곽선이 둘러져 있어, 마치 오려 붙인 것처럼 또렷합니다. 베를린에서 불안한 거리를 그리던 화가가 다보스에 정착한 뒤 그린, 느긋한 스위스의 일요일입니다.",
       ],
-      look: "인물의 피부와 물의 색을 보세요. 눈에 보이는 색이 아니라 기분의 색으로 칠해져 있습니다.",
+      look: "인물들을 둘러싼 초록 윤곽선을 따라가 보세요. 배경과 인물을 갈라 장면을 포스터처럼 선명하게 만듭니다.",
     },
     en: {
       t: [
-        "A Sunday afternoon by the lake: a couple strolling, children playing, a sailor on a yacht. Yet the people's skin and the water are pink, violet and green.",
-        "Kirchner had been a leading figure of Die Brücke, the German Expressionist group known for its edgy Berlin street scenes. He volunteered in the First World War, suffered a severe breakdown, and came to Davos to recover; over nearly twenty years in Switzerland the mood of his painting transformed. In 1935 he gave this canvas to the Kunsthaus Zürich himself, to mark its twenty-fifth anniversary.",
+        "Find the small handwriting in the bottom left corner. It appears to be the dedication Kirchner added when he gave this painting to the Kunsthaus Zürich himself in 1935 — the year the museum building turned twenty-five.",
+        "On a lakeside terrace a man in black points into the distance and a woman in pale pink follows his gesture. A child floats a toy boat on the ground, and a black dog wanders by. On the lake are a steamer flying the Swiss flag and sailing boats. Every figure is outlined in green, crisp as a cut-out. This relaxed Swiss Sunday was painted by an artist who had once depicted the anxious streets of Berlin, after he settled in Davos.",
       ],
-      look: "Look at the colour of skin and water: painted not as seen but as felt.",
+      look: "Trace the green outlines around the figures. They separate people from background and make the scene as clear as a poster.",
     },
   },
   51: {
@@ -135,33 +135,33 @@ export const docent2: Record<number, Docent> = {
   52: {
     ko: {
       t: [
-        "초원에 소들이 있습니다. 그런데 그 옆에 낙타가 있습니다. 투명한 색 조각들이 겹겹이 쌓인 화면이 밝고 경쾌합니다.",
-        "1914년 4월, 독일 화가 아우구스트 마케는 파울 클레, 루이 무아예와 함께 튀니지를 여행했습니다. 돌아와 그린 이 그림에는 북아프리카의 강렬한 빛과 익숙한 유럽의 풍경이 한데 섞여 있습니다. 그러나 이 밝은 화면 뒤에는 슬픈 이야기가 있습니다. 몇 달 뒤 제1차 세계대전이 터졌고, 마케는 그해 9월 스물일곱 살로 전사했습니다.",
+        "아우구스트 마케는 1913년 가을부터 이듬해 봄까지 스위스 툰 호숫가의 힐터핑엔에 살았습니다. 1914년 4월에는 스위스 화가 친구인 파울 클레, 루이 무아예와 함께 튀니지로 2주 동안 여행을 떠났습니다.",
+        "왼쪽에는 낙타, 가운데에는 흑백 얼룩소가 서 있고, 아래에는 소 한 마리가 엎드려 있습니다. 둘레로는 야자수와 선인장, 짙은 숲이 투명한 색 조각으로 겹칩니다. 유럽의 소와 아프리카의 낙타가 한 풀밭에 있는, 현실에는 없는 낙원입니다. 마케는 이 여행에서 밝은 색을 한껏 끌어올렸지만, 그해 여름 전쟁이 터졌고 9월 프랑스 전선에서 스물일곱 살로 전사했습니다.",
       ],
-      look: "색 조각들이 스테인드글라스처럼 겹치는 부분을 찾아보세요. 겹친 곳마다 새로운 색이 생깁니다.",
+      look: "삼각형 색 조각이 겹친 부분을 찾아보세요. 겹친 자리마다 새 색이 생겨, 화면 전체가 빛나는 유리처럼 보입니다.",
     },
     en: {
       t: [
-        "Cows graze in a meadow — and beside them stands a camel. Layers of translucent colour make the canvas bright and buoyant.",
-        "In April 1914 the German painter August Macke travelled to Tunisia with Paul Klee and Louis Moilliet. Painted after his return, this picture mixes the intense light of North Africa with a familiar European landscape. Behind its brightness lies a sad story: months later the First World War broke out, and Macke was killed that September, aged twenty-seven.",
+        "From autumn 1913 to the following spring, August Macke lived at Hilterfingen on Lake Thun in Switzerland. In April 1914 he set off on a two-week trip to Tunisia with two Swiss painter friends, Paul Klee and Louis Moilliet.",
+        "A camel stands on the left, a black-and-white cow in the middle, and another cow lies below. Palms, cacti and dark woods overlap around them in translucent patches of colour. A European cow and an African camel in one meadow: a paradise that exists nowhere. Macke raised his colours to their brightest on that journey, but that summer war broke out, and in September he was killed on the French front at the age of twenty-seven.",
       ],
-      look: "Look for where colour patches overlap like stained glass — each overlap creates a new hue.",
+      look: "Find where the triangular patches of colour overlap. Each overlap creates a new colour, so the whole surface looks like glowing glass.",
     },
   },
   53: {
     ko: {
       t: [
-        "소녀의 얼굴과 어깨가 파랑과 초록으로 칠해져 있습니다. 배경의 색면과 인물이 서로 스며들어, 어디까지가 사람이고 어디부터 배경인지 경계가 흐려집니다.",
-        "바젤의 젊은 화가 알베르트 뮐러는 당시 스위스에 머물던 키르히너를 만나 큰 영향을 받았습니다. 그는 동료들과 표현주의 그룹 ‘로트-블라우’, 우리말로 ‘빨강-파랑’을 만들어 스위스에 표현주의가 뿌리내리게 했습니다. 하지만 스물아홉의 나이에 병으로 세상을 떠났습니다. 힘차고 경쾌한 이 색면에는 짧았던 그의 열정이 고스란히 남아 있습니다.",
+        "알베르트 뮐러는 스물아홉 해밖에 살지 못했습니다. 1924년 마지막 날 밤 바젤의 젊은 화가들과 표현주의 그룹 ‘로트-블라우’, 우리말로 ‘빨강-파랑’을 만들었고, 그로부터 2년 뒤 세상을 떠났습니다.",
+        "검은 단발머리 소녀의 얼굴이 초록, 파랑, 분홍의 색면으로 나뉘어 있습니다. 어깨와 팔에는 노랑과 빨강의 줄무늬가, 주위에는 짙은 붉은 선이 거칠게 그어졌습니다. 왼쪽 아래 노란 꽃이 피어 있습니다. 뮐러와 동료들은 다보스의 키르히너를 찾아가 함께 그림을 그리며 배웠고, 키르히너의 강렬한 색은 이 화면에서 더 거칠고 빠른 붓질이 되었습니다.",
       ],
-      look: "50번과 51번 키르히너 작품과 색 쓰는 방식을 비교해 보세요. 스승과 제자처럼 닮았습니다.",
+      look: "옆의 50번, 51번 키르히너 작품과 색 쓰는 방식을 비교해 보세요. 배운 것과 새로 더한 것이 함께 보입니다.",
     },
     en: {
       t: [
-        "The girl's face and shoulders are painted in blue and green. Figure and background fields bleed into each other until it is hard to tell where the person ends.",
-        "Young Basel painter Albert Müller was profoundly influenced by Kirchner, then living in Switzerland. With friends he founded the Expressionist group Rot-Blau, 'Red-Blue', helping Expressionism take root in Switzerland. He died of illness at only twenty-nine; his short-lived passion survives in these vigorous, lively colour fields.",
+        "Albert Müller lived only twenty-nine years. On the last night of 1924 he and other young Basel painters founded the Expressionist group Rot-Blau — 'Red-Blue' — and two years later he was dead.",
+        "The face of a girl with a black bob is divided into planes of green, blue and pink. Yellow and red stripes run across her shoulders and arms, and dark red lines are slashed around her. A yellow flower blooms at lower left. Müller and his friends visited Kirchner in Davos and painted alongside him; in this canvas Kirchner's vivid colour turns into rougher, faster brushwork.",
       ],
-      look: "Compare his use of colour with Kirchner's in Nos. 50 and 51 — they resemble master and pupil.",
+      look: "Compare the use of colour with Kirchner's nos. 50 and 51 nearby. You can see both what was learned and what was added.",
     },
   },
   54: {
@@ -327,65 +327,65 @@ export const docent2: Record<number, Docent> = {
   64: {
     ko: {
       t: [
-        "세 개의 화면이 나란히 놓여 있습니다. 빨강, 파랑, 검정, 그리고 은은한 금속빛 삼각형과 사각형이 가로세로 질서 속에서 서로 응답합니다. 직물 문양을 보는 것 같습니다.",
-        "실제로 소피 토이버는 자수와 직조로 예술을 시작했습니다. 실과 바늘이 만드는 가로세로의 격자가 그대로 그의 기하학적 추상이 되었습니다. 다보스에서 태어난 그는 화가이자 디자이너, 건축가, 무용수로 활동했고, 취리히 다다의 핵심 인물이었습니다. 남편 한스 아르프에게도 큰 영향을 주었고, 훗날 스위스 50프랑 지폐에 얼굴이 실렸습니다.",
+        "1958년 이 그림을 쿤스트하우스에 기증한 사람은 한스 아르프, 소피 토이버의 남편입니다. 토이버는 1943년 세상을 떠났고, 아르프는 평생 아내의 작업을 알리는 일에 힘썼습니다.",
+        "세로로 긴 세 화면이 나란히 걸렸습니다. 세 화면 모두 맨 위에 뒤집힌 삼각형이 있고, 그 아래로 갈색, 베이지, 파랑, 검정의 띠가 가로세로로 맞물립니다. 같은 규칙인데 색의 배치만 조금씩 바뀝니다. 다보스에서 태어난 토이버는 1916년부터 취리히 공예학교에서 직물을 가르쳤습니다. 실을 엮는 격자의 질서가 그대로 그림의 질서가 되었습니다. 그는 다다 무대에서 춤을 추기도 했고, 훗날 스위스 50프랑 지폐에 얼굴이 실렸습니다.",
       ],
-      look: "삼면화의 세 화면을 비교해 보세요. 같은 규칙으로 짠 직물처럼 서로 이어집니다.",
+      look: "세 화면 맨 위의 삼각형을 먼저 비교하고, 그 아래 파란 띠가 어디로 옮겨 가는지 따라가 보세요.",
     },
     en: {
       t: [
-        "Three panels sit side by side. Red, blue, black and softly metallic triangles and rectangles answer one another within a vertical-horizontal order. It is like looking at a textile pattern.",
-        "Sophie Taeuber did in fact begin with embroidery and weaving; the grid of warp and weft became her geometric abstraction. Born in Davos, she worked as a painter, designer, architect and dancer, and was a central figure of Zurich Dada. She strongly influenced her husband Hans Arp and was later honoured on the Swiss 50-franc note.",
+        "The man who gave this work to the Kunsthaus in 1958 was Hans Arp, Sophie Taeuber's husband. Taeuber died in 1943, and Arp devoted much of the rest of his life to making her work known.",
+        "Three tall panels hang side by side. Each has an inverted triangle at the top, and below it bands of brown, beige, blue and black interlock vertically and horizontally. The rule is the same; only the arrangement of colours shifts. Born in Davos, Taeuber taught textiles at the Zurich school of applied arts from 1916, and the order of the woven grid became the order of her paintings. She also danced on the Dada stage, and her portrait later appeared on the Swiss 50-franc note.",
       ],
-      look: "Compare the three panels — they connect like cloth woven to the same rule.",
+      look: "Compare the triangles at the top of the three panels first, then follow where the blue band moves.",
     },
   },
   65: {
     ko: {
       t: [
-        "선과 원과 색면이 화면 위를 날아다닙니다. 어떤 것은 가볍고 어떤 것은 무겁습니다. 그리고 그 한가운데, 커다란 검은 얼룩이 모든 움직임을 붙잡고 있습니다.",
-        "바실리 칸딘스키는 추상 미술의 선구자이자, 독일 표현주의 ‘청기사파’를 이끈 화가입니다. 그는 색과 형태가 음악처럼 마음에 울림을 준다고 믿었습니다. 그의 이론에서 검정은 해가 진 뒤의, 희망도 미래도 없는 ‘영원한 침묵’입니다. 1921년, 러시아를 떠나 독일 바우하우스로 가기 직전에 그린 그림입니다.",
+        "1921년, 칸딘스키는 아직 모스크바에 있었습니다. 혁명 뒤 러시아의 미술 기관에서 일하던 그는 그해 말 독일로 떠나고, 이듬해 바우하우스의 교수가 됩니다. 이 그림은 그 갈림길에서 나왔습니다.",
+        "밝은 바탕 위로 가는 검은 선들이 휙휙 지나가고, 왼쪽 아래 파란 원, 오른쪽 노란 점, 아래 분홍 원이 흩어져 있습니다. 물결선과 그물 같은 빗금도 보입니다. 그리고 가운데, 붉은 테두리에 싸인 큰 검은 덩어리가 자리 잡았습니다. 칸딘스키는 색과 형태가 음처럼 마음을 울린다고 믿었고, 1911년 책 『예술에서의 정신적인 것에 대하여』에서 검정을 모든 소리가 끝난 뒤의 깊은 침묵에 견주었습니다.",
       ],
-      look: "검은 얼룩을 손으로 가린다고 상상해 보세요. 화면의 긴장이 얼마나 사라지는지 느껴집니다.",
+      look: "검은 얼룩 둘레의 붉은 테두리를 보세요. 검정이 바탕과 바로 맞닿지 않도록 붉은빛이 한 겹 감싸고 있습니다.",
     },
     en: {
       t: [
-        "Lines, circles and planes of colour fly across the canvas, some light, some heavy. And at the centre, a large black spot holds all that movement in place.",
-        "Wassily Kandinsky was a pioneer of abstraction and a leader of the German Expressionist Blue Rider group. He believed colour and form resonate in the soul like music. In his theory black is 'eternal silence', like the time after sunset, without hope or future. He painted this in 1921, just before leaving Russia for the Bauhaus in Germany.",
+        "In 1921 Kandinsky was still in Moscow, working in the art institutions of post-revolutionary Russia. At the end of that year he left for Germany, and the next year he became a professor at the Bauhaus. This painting comes from that crossroads.",
+        "Thin black lines sweep across a light ground; a blue circle sits at lower left, a yellow dot at right, a pink circle at the bottom, along with wavy lines and net-like hatching. And in the middle, wrapped in a red halo, lies a large black mass. Kandinsky believed colours and forms resonate in the mind like sounds, and in his 1911 book On the Spiritual in Art he likened black to the deep silence after every sound has ended.",
       ],
-      look: "Imagine covering the black spot with your hand — and feel how much tension drains from the picture.",
+      look: "Look at the red halo around the black spot. A layer of red keeps the black from touching the ground directly.",
     },
   },
   66: {
     ko: {
       t: [
-        "매끈하게 빛나는 달걀 모양의 머리가 옆으로 누워 있습니다. 눈과 입은 희미한 자국으로만 남았습니다. 잠든 얼굴이라는 것을 알아보는 데 그것으로 충분합니다.",
-        "루마니아 출신의 조각가 콘스탄틴 브랑쿠시는 사물을 가장 근원적인 형태로 줄이려 했습니다. 그는 “재료에 우리의 언어를 강요하지 말라”며 재료가 가진 성질을 살리는 일을 중시했습니다. 잠든 머리라는 주제를 대리석, 석고, 청동으로 거듭 만들면서 형태는 점점 단순해졌습니다. 반짝이는 표면에는 주변 공간과 바라보는 우리 모습까지 비칩니다.",
+        "1907년, 젊은 브랑쿠시는 로댕의 작업실에 들어갔다가 한 달 남짓 만에 나왔습니다. ‘큰 나무 아래서는 아무것도 자라지 않는다’는 말을 남기고요. 그리고 로댕과 정반대 방향, 덜어 내는 쪽으로 걸어갔습니다.",
+        "달걀처럼 매끈한 금빛 머리가 옆으로 누워 있습니다. 감은 눈과 입술은 표면이 살짝 꺼진 자리로만 남았고, 오른쪽 뒤통수에만 머리카락 결이 가늘게 새겨져 있습니다. 브랑쿠시는 처음 대리석으로 이 잠든 얼굴을 깎은 뒤, 석고와 청동으로 여러 번 다시 만들었습니다. 청동은 직접 오랜 시간 문질러 거울처럼 광을 냈습니다.",
       ],
-      look: "광택 나는 표면에 비친 전시장과 자신의 모습을 찾아보세요. 조각이 주변 공간을 품습니다.",
+      look: "조각 주위를 천천히 돌아보세요. 광택 나는 표면에 전시장의 빛과 우리 모습이 미끄러지듯 비칩니다.",
     },
     en: {
       t: [
-        "A smooth, gleaming egg-shaped head lies on its side. The eyes and mouth survive only as faint traces — enough to recognise a sleeping face.",
-        "Romanian-born sculptor Constantin Brâncuși sought to reduce things to their most essential form. Insisting that we must not impose our language on materials, he let each material's nature speak. Remaking the sleeping head in marble, plaster and bronze, he made its form ever simpler. Its shining surface reflects the room around it — and us.",
+        "In 1907 the young Brancusi joined Rodin's studio — and left after only about a month, reportedly saying that nothing grows in the shadow of great trees. Then he set off in the opposite direction from Rodin: towards taking away.",
+        "A golden head, smooth as an egg, lies on its side. The closed eyes and lips are no more than slight hollows in the surface, and only the back of the head on the right is finely incised with strands of hair. Brancusi first carved this sleeping face in marble, then made it again several times in plaster and bronze. He polished the bronze himself, for hours, until it shone like a mirror.",
       ],
-      look: "Look for the gallery and yourself reflected in the polished surface. The sculpture takes in the space around it.",
+      look: "Walk slowly around the sculpture. The light of the gallery, and you, glide across its polished surface.",
     },
   },
   67: {
     ko: {
       t: [
-        "5부는 전쟁이 무너뜨린 세계에서 시작합니다. 첫 작품은 여러 겹의 나무판을 겹쳐 만든 채색 부조입니다. 둥글고 부드러운 형태들이 날개처럼, 혹은 어떤 생명체처럼 보입니다. 그런데 무엇을 그렸는지 딱 잘라 말할 수는 없습니다.",
-        "한스 아르프는 제1차 세계대전을 피해 중립국 스위스로 왔고, 1916년 취리히 카바레 볼테르에서 시작된 다다 운동의 창립 멤버가 되었습니다. 이곳에서 만난 소피 토이버와 함께, 그는 전쟁을 일으킨 이성과 문명 대신 자연이 형태를 만들어 내는 방식에서 창작의 원천을 찾았습니다.",
+        "5부는 전쟁 한가운데에서 시작합니다. 1916년, 전쟁을 피해 취리히에 모인 예술가들이 카바레 볼테르에서 다다를 일으켰고, 한스 아르프는 그 창립 멤버였습니다. 독일어로는 한스, 프랑스어로는 장. 두 나라 사이 알자스 출신다운 두 개의 이름입니다.",
+        "벽에 거는 나무 부조입니다. 회색, 분홍, 은빛 반점이 박힌 나무 조각들이 몇 겹으로 포개져 있고, 오른쪽 위에는 손가락을 펼친 장갑 같은 형태가 붙어 있습니다. 아르프는 이런 형태의 윤곽을 그리고, 목수에게 그대로 잘라 달라고 맡긴 뒤 조립해 칠했습니다. 손재주를 뽐내는 대신 형태가 저절로 생겨나듯 두는 것, 그것이 그가 찾은 다다의 방식이었습니다.",
       ],
-      look: "부조를 옆에서 비스듬히 보세요. 앞뒤로 겹친 나무판들이 그림자를 만들어 냅니다.",
+      look: "옆으로 비스듬히 서서 보세요. 겹친 나무판의 두께가 작은 그림자를 만들어 평면이 입체가 됩니다.",
     },
     en: {
       t: [
-        "Part V begins in a world broken by war. The first work is a painted relief of layered wooden boards. Soft, rounded forms look like wings, or some living creature — though you can't say exactly what.",
-        "Hans Arp came to neutral Switzerland to escape the First World War and became a founding member of Dada, launched at Zurich's Cabaret Voltaire in 1916. With Sophie Taeuber, whom he met there, he turned away from the reason and civilisation that had produced the war and looked instead to the way nature itself makes forms.",
+        "Part 5 begins in the middle of the war. In 1916 artists who had fled to Zurich launched Dada at the Cabaret Voltaire, and Hans Arp was a founding member. Hans in German, Jean in French — two names befitting a man from Alsace, between the two countries.",
+        "This is a wooden relief for the wall. Pieces of wood in grey, pink and silver-speckled paint are layered on top of one another, with a glove-like shape with spread fingers at upper right. Arp drew the outlines of such forms and had a carpenter cut them out, then assembled and painted them. Rather than showing off his own skill, he let forms appear as if by themselves — that was the Dada way he found.",
       ],
-      look: "View the relief at an angle from the side. The overlapping boards cast their own shadows.",
+      look: "Stand to one side and look at an angle. The thickness of the stacked boards casts small shadows and turns the flat piece into an object.",
     },
   },
   68: {
@@ -439,17 +439,17 @@ export const docent2: Record<number, Docent> = {
   71: {
     ko: {
       t: [
-        "한낮인데 화면 어디에도 사람이 없습니다. 둥근 탑이 높이 솟아 있고, 긴 그림자가 바닥에 드리워져 있습니다. 너무 조용해서 오히려 불안합니다.",
-        "이탈리아 화가 조르조 데 키리코가 1910년대에 연 ‘형이상학 회화’입니다. 있을 법한 도시 풍경 같지만 세상 어디에도 없는 장소, 깨어 있는 채로 꾸는 꿈 같은 장면입니다. 데 키리코는 3부에서 만난 스위스 화가 뵈클린에게서 깊은 영감을 받았습니다. 그리고 그의 그림은 다시 초현실주의자들에게 결정적인 영향을 줍니다. 미술사가 이렇게 한 줄로 이어집니다.",
+        "조르조 데 키리코는 그리스에서 태어나 독일 뮌헨에서 그림을 배웠습니다. 그곳에서 본 뵈클린의 그림에 깊이 빠졌고, 3부에서 만난 그 스위스 화가의 수수께끼 같은 분위기가 이 그림의 뿌리가 되었습니다.",
+        "세로로 좁고 긴 화면에 붉은 벽돌 탑이 층층이 솟아 있습니다. 꼭대기에는 기둥이 둘러섰고, 하늘은 어두운 청록빛입니다. 오른쪽 앞에는 검은 건물의 모서리가 화면을 가로막습니다. 사람도, 움직임도, 소리도 없습니다. 데 키리코는 1910년대에 이런 텅 빈 광장과 탑, 긴 그림자로 ‘형이상학 회화’를 열었고, 10여 년 뒤 파리의 초현실주의자들은 그를 선구자로 떠받들었습니다.",
       ],
-      look: "햇빛을 받은 탑의 밝은 면과 그늘진 면의 대비를 보세요. 한낮인데도 정적이 감돕니다.",
+      look: "탑의 밝은 벽과 앞쪽 검은 건물의 경계를 보세요. 빛이 어디서 오는지 설명되지 않아 장면이 더 낯설어집니다.",
     },
     en: {
       t: [
-        "It is midday, yet there is no one anywhere. A round tower rises high, and long shadows stretch across the ground. The silence is so complete it becomes unsettling.",
-        "This is the 'metaphysical painting' Giorgio de Chirico pioneered in the 1910s: a cityscape that seems plausible yet exists nowhere, like a dream dreamt wide awake. De Chirico was deeply inspired by Böcklin, the Swiss painter you met in Part III — and his own pictures in turn decisively shaped the Surrealists. Art history connects in a single line.",
+        "Giorgio de Chirico was born in Greece and trained in Munich, where he fell under the spell of Böcklin's paintings. The enigmatic mood of that Swiss painter, whom we met in Part 3, is the root of this picture.",
+        "On a tall, narrow canvas a red-brick tower rises in tiers, ringed with columns at the top, against a dark blue-green sky. At front right the corner of a black building cuts into the picture. No people, no movement, no sound. In the 1910s de Chirico opened up 'Metaphysical Painting' with empty squares, towers and long shadows like these, and a decade later the Paris Surrealists hailed him as their forerunner.",
       ],
-      look: "Compare the sunlit and shaded sides of the tower. Though it is midday, a stillness hangs over everything.",
+      look: "Look at the edge between the lit wall of the tower and the black building in front. The light's source is never explained, which makes the scene stranger.",
     },
   },
   72: {
@@ -503,33 +503,33 @@ export const docent2: Record<number, Docent> = {
   75: {
     ko: {
       t: [
-        "작은 나무판 위에, 머리가 장미 꽃다발로 된 여인이 서 있습니다. 주변의 하늘과 땅은 옛 거장의 그림처럼 정밀하게 그려져 있습니다. 그래서 더 기이합니다.",
-        "살바도르 달리는 3부에서 만난 스위스 화가 뵈클린의 대표작 〈죽음의 섬〉에서 영감을 받아 이 그림을 그렸습니다. 동물 머리 위로 자라난 나무가 〈죽음의 섬〉의 사이프러스를 닮았습니다. 사진처럼 정확한 묘사와 말이 안 되는 상상. 달리는 그 둘을 섞어 꿈을 현실처럼 보이게 만들었습니다.",
+        "먼저 크기를 보세요. 화려한 푸른 액자에 비해 그림은 아주 작은 나무판입니다. 달리는 이런 작은 화면에 돋보기로 보듯 정밀하게 그리기를 즐겼습니다.",
+        "가운데 여인은 머리 대신 장미 꽃다발을 이고 두 팔을 벌렸습니다. 그 뒤로 다른 여인이 등을 돌리고 서 있고, 앞에는 흐물흐물한 선으로 된 의자가 놓였습니다. 오른쪽 탁자 위에는 노란 짐승 머리가 있고, 그 머리 위로 어두운 나무가 자라 있습니다. 3부에서 본 뵈클린의 〈죽음의 섬〉 속 사이프러스를 떠올리게 합니다. 달리는 젊은 시절부터 뵈클린을 좋아했고, 꿈의 장면을 옛 거장의 솜씨로 그리는 것이 그의 방식이었습니다.",
       ],
-      look: "가까이 다가가 세밀한 붓질을 보세요. 작은 화면에 사진처럼 정밀한 꿈이 그려져 있습니다.",
+      look: "짐승 머리 위의 나무를 찾아보세요. 3부의 뵈클린이 여기까지 이어집니다.",
     },
     en: {
       t: [
-        "On a small wooden panel stands a woman whose head is a bouquet of roses. The sky and land around her are rendered as precisely as an Old Master painting — which makes it all the stranger.",
-        "Salvador Dalí was inspired here by Isle of the Dead, the masterpiece of Böcklin, the Swiss painter you met in Part III. The tree growing from an animal's head echoes that painting's cypresses. Photographic precision and impossible imagination: Dalí blended the two to make dreams look real.",
+        "First, notice the size. Compared with its ornate blue frame, the painting itself is a very small wooden panel. Dalí loved painting on small surfaces with magnifying-glass precision.",
+        "The central woman has a bouquet of roses instead of a head and spreads her arms. Behind her another woman stands with her back to us; in front is a chair drawn with limp, melting lines. On a table at right lies a yellow animal head with a dark tree growing out of it — recalling the cypresses of Böcklin's Isle of the Dead, from Part 3. Dalí admired Böcklin from his youth, and painting dream scenes with an old master's skill was his method.",
       ],
-      look: "Step close and study the fine brushwork — a dream painted with photographic precision on a small panel.",
+      look: "Find the tree growing from the animal's head. Böcklin from Part 3 reaches all the way here.",
     },
   },
   76: {
     ko: {
       t: [
-        "무성한 수풀 너머로 거대한 폐허 같은 도시가 솟아 있습니다. 사람은 아무도 없습니다. 문명의 끝을 보는 듯합니다.",
-        "독일 출신 막스 에른스트의 ‘도시’ 연작 가운데 하나입니다. 나치가 고국 독일의 권력을 잡은 1930년대, 그것을 지켜보던 화가의 불안이 반영되었다는 해석도 있습니다. 정규 미술 교육을 받지 않은 에른스트는 기법을 끊임없이 발명했습니다. 울퉁불퉁한 표면에 종이를 대고 문지르는 프로타주, 마른 물감을 긁어내는 그라타주. 우연이 만든 무늬가 환상의 도시가 됩니다.",
+        "1927년 무렵 막스 에른스트는 ‘그라타주’라는 기법을 만들었습니다. 물감을 바른 캔버스를 거친 물건 위에 올려놓고 긁어내, 그 아래 결이 무늬로 떠오르게 하는 방법입니다. 이 도시의 벽이 바로 그렇게 생겨났습니다.",
+        "초록빛 하늘에 연노란 원반 하나가 떠 있습니다. 해인지 달인지 알 수 없습니다. 그 아래 계단처럼 층층이 쌓인 거대한 건축물이 폐허처럼 서 있고, 앞쪽에는 꽃과 덩굴이 무성하게 자랐습니다. 사람은 없습니다. 에른스트는 1930년대 중반 이 ‘도시 전체’ 연작을 여러 점 그렸습니다. 1922년부터 파리에 살던 그는 나치가 권력을 잡은 고국 독일을 바라보며, 문명이 다 사라진 뒤의 풍경을 거듭 그렸습니다.",
       ],
-      look: "건물 벽의 질감을 가까이서 보세요. 붓으로 그린 것이 아니라 긁어내 만든 무늬입니다.",
+      look: "건물 벽의 가로 줄무늬를 가까이서 보세요. 붓 자국이 아니라 긁어낸 결입니다.",
     },
     en: {
       t: [
-        "Beyond lush vegetation rises a vast city like a ruin. No one is there. It feels like looking at the end of civilisation.",
-        "This belongs to German-born Max Ernst's 'city' series. Some see in it the artist's anxiety in the 1930s as the Nazis seized power in his native Germany. Never formally trained, Ernst kept inventing techniques: frottage, rubbing paper over textured surfaces, and grattage, scraping away dried paint. Patterns made by chance become a city of fantasy.",
+        "Around 1927 Max Ernst invented a technique called grattage: he laid a painted canvas over rough objects and scraped it, so that the texture underneath rose to the surface as a pattern. The walls of this city were made that way.",
+        "A pale yellow disc hangs in a green sky — sun or moon, we cannot tell. Below it a vast structure rises in stepped tiers like a ruin, with flowers and creepers growing thickly in front. There is no one. Ernst painted several versions of this 'Whole City' in the mid-1930s. Living in Paris since 1922 and watching the Nazis take power in his native Germany, he kept returning to a landscape after civilisation has vanished.",
       ],
-      look: "Look closely at the texture of the walls. It wasn't painted with a brush but scraped out.",
+      look: "Look closely at the horizontal stripes on the walls. They are not brushstrokes but scraped texture.",
     },
   },
   77: {
@@ -551,17 +551,17 @@ export const docent2: Record<number, Docent> = {
   78: {
     ko: {
       t: [
-        "여름 햇살 아래 아이들이 뛰놉니다. 그런데 아이들의 얼굴은 자세히 그려져 있지 않습니다. 대신 움직임과 빛, 그리고 여름날의 가벼운 공기가 화면을 채웁니다.",
-        "조반니 자코메티는 조각가 알베르토 자코메티의 아버지이자, 스위스에 후기 인상주의의 색을 들여온 화가입니다. 그는 젊은 시절 파리에서 익힌 밝은 색으로 고향 브레갈리아 계곡의 풍경을 그렸습니다. 이 아이들 가운데에는 훗날 조각가가 될 알베르토와 그 동생들이 있었을지도 모릅니다.",
+        "1912년, 조반니 자코메티의 집에는 열한 살 알베르토를 맏이로 네 아이가 자라고 있었습니다. 넓은 챙 모자를 쓴 이 아이들이 누구인지 그림은 말하지 않지만, 화가가 가장 가까이서 본 아이들은 자기 아이들이었습니다.",
+        "왼쪽의 파란 원피스 소녀는 두 손을 모으고 하늘을 올려다보고, 다른 아이들은 허리를 굽히거나 풀밭에 엎드려 무언가에 열중합니다. 술래잡기일까요, 숨바꼭질일까요. 얼굴은 몇 번의 붓질로만 남았고, 대신 노랑과 연두의 풀밭, 파랗게 칠한 그늘이 한여름 오후의 열기를 전합니다. 조반니는 파리에서 익힌 밝은 색을 고향 산골로 가져와, 스위스 미술에 새 빛을 들였습니다.",
       ],
-      look: "햇빛이 닿은 곳과 그늘의 색을 비교해 보세요. 그늘마저 밝은 색으로 칠해져 있습니다.",
+      look: "모자 챙 아래 그늘의 색을 보세요. 검정이나 회색이 아니라 파랑과 초록으로 칠해져 있습니다.",
     },
     en: {
       t: [
-        "Children play under the summer sun. Their faces are not drawn in detail; instead, movement, light and the light air of a summer day fill the canvas.",
-        "Giovanni Giacometti, father of the sculptor Alberto, brought the colour of Post-Impressionism to Switzerland. He painted the landscape of his home valley, the Bregaglia, in the bright palette he had learned as a young man in Paris. Among these children, perhaps, were Alberto — the future sculptor — and his siblings.",
+        "In 1912 four children were growing up in Giovanni Giacometti's house, the eldest being eleven-year-old Alberto. The painting does not say who these children in wide-brimmed hats are, but the children a painter sees most closely are his own.",
+        "On the left a girl in a blue dress clasps her hands and looks up at the sky; the others bend over or lie in the grass, absorbed in something. Tag? Hide-and-seek? The faces are only a few strokes; instead, the yellow and lime grass and shadows painted blue carry the heat of a midsummer afternoon. Giovanni brought the bright colour he had learned in Paris back to his mountain valley, and with it new light into Swiss painting.",
       ],
-      look: "Compare the colours in sunlight and in shade. Even the shadows are painted in bright hues.",
+      look: "Look at the shade under the hat brims. It is painted not in black or grey but in blue and green.",
     },
   },
   79: {
@@ -647,17 +647,17 @@ export const docent2: Record<number, Docent> = {
   84: {
     ko: {
       t: [
-        "청동 두상 앞에 서서 두 눈을 번갈아 보세요. 왼쪽 눈은 흐릿하게 가라앉았고, 오른쪽 눈은 그것을 보상하듯 형형하게 빛납니다.",
-        "20대 중반의 알베르토가 아버지 조반니를 빚었습니다. 얼굴 곳곳에 주걱 같은 도구가 지나간 자국이 그대로 남아 있습니다. 파리에서 로댕의 제자 앙투안 부르델에게 배운 알베르토는 이 무렵부터 전통적인 조각 교육을 뒤로하고 자기만의 길을 찾기 시작했습니다. 그 길의 출발점에도 아버지의 얼굴이 있었습니다.",
+        "1927년, 20대 중반의 알베르토는 파리에서 자기 조각을 찾아 헤매고 있었습니다. 여름이면 스위스 스탐파의 고향 집에 돌아왔고, 그곳에서 가장 가까운 모델은 아버지였습니다.",
+        "덩어리째 붙인 점토를 손가락과 도구로 누르고 깎은 자국이 청동에 그대로 굳었습니다. 정수리는 평평하게 눌렸고, 볼과 이마에는 각진 면들이 남았습니다. 그런데 입가와 눈가에는 웃음이 번져 있습니다. 거칠게 다룬 표면 속에서도 아버지 특유의 표정은 놓치지 않았습니다. 옆의 83번은 다섯 해 뒤 아들이 같은 얼굴을 그린 그림입니다.",
       ],
-      look: "좌우 두 눈을 번갈아 보세요. 한 얼굴 안에서 두 가지 시선이 공존합니다.",
+      look: "83번 초상화와 번갈아 보세요. 같은 아버지를 점토로 빚을 때와 붓으로 그릴 때 무엇이 달라지는지 보입니다.",
     },
     en: {
       t: [
-        "Stand before the bronze head and look from one eye to the other. The left eye seems dim and sunken; the right, as if compensating, burns brightly.",
-        "Alberto, in his mid-twenties, modelled his father Giovanni. Marks of the spatula remain all over the face. Trained in Paris under Antoine Bourdelle, Rodin's pupil, Alberto was beginning to leave academic sculpture behind and find his own way — and at the starting point of that path, too, was his father's face.",
+        "In 1927 Alberto, in his mid-twenties, was in Paris searching for his own kind of sculpture. In summer he came home to Stampa in Switzerland, and there the model closest to hand was his father.",
+        "The marks of fingers and tools pressing and paring lumps of clay are frozen in the bronze. The top of the head is pressed flat, and angular planes remain on the cheeks and forehead. Yet a smile spreads around the mouth and eyes: even in this roughly handled surface, he did not miss his father's particular expression. No. 83 nearby is the son's painting of the same face, five years later.",
       ],
-      look: "Look from eye to eye: two different gazes coexist in one face.",
+      look: "Look back and forth with the portrait no. 83. You can see what changes when the same father is modelled in clay or painted with a brush.",
     },
   },
   85: {

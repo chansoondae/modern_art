@@ -360,17 +360,17 @@ export const docent1: Record<number, Docent> = {
   23: {
     ko: {
       t: [
-        "노랑, 또 노랑. 얼굴도 머리카락도 배경도 노란빛에 잠겨 있습니다. 인물과 배경의 경계가 거의 사라져, 초상이라기보다 색의 덩어리처럼 보입니다.",
-        "쿠노 아미에트가 아내 안나, 애칭 안넬을 그렸습니다. 그는 젊은 시절 프랑스 퐁타방에서 고갱 주변 화가들과 어울리며 반 고흐와 세잔의 새로운 색채를 흡수했고, 1906년에는 독일 표현주의 그룹 ‘다리파’에도 참여했습니다. 호들러, 조반니 자코메티와 함께 20세기 초 스위스 모던 아트를 연 화가입니다.",
+        "이 그림을 쿤스트하우스에 기증한 사람은 1부에서 만난 화가 오틸리에 뢰더슈타인입니다. 동료 화가의 그림을 미술관에 선물할 만큼, 아미에트는 당대 화가들 사이에서도 인정받는 이름이었습니다.",
+        "모델은 아내 안나, 애칭 안넬입니다. 장미 장식이 달린 모자를 쓰고 초록 목걸이를 했습니다. 그런데 얼굴도 옷도 배경도 짧은 노란 붓 자국으로 뒤덮여, 사람이 노란 빛 속으로 녹아드는 것 같습니다. 아미에트는 젊은 시절 브르타뉴의 퐁타방에서 고갱 주변 화가들과 어울렸고, 1906년에는 독일 표현주의 그룹 ‘다리파’에 초대받았습니다. 바로 이 그림을 그린 해입니다.",
       ],
-      look: "노란색 안에서 서로 다른 노랑을 몇 가지나 찾을 수 있는지 세어 보세요.",
+      look: "모자의 분홍 장미와 눈가의 청록색을 찾아보세요. 온통 노란 화면에서 그 두 색이 얼굴을 붙잡아 줍니다.",
     },
     en: {
       t: [
-        "Yellow, and more yellow. Face, hair and background are all steeped in it. The line between figure and ground nearly disappears, and the portrait reads almost as a mass of colour.",
-        "Cuno Amiet painted his wife Anna, known as Annel. As a young man he spent time at Pont-Aven among Gauguin's circle, absorbing the new colour of Van Gogh and Cézanne, and in 1906 he joined the German Expressionist group Die Brücke. With Hodler and Giovanni Giacometti he opened the way for Swiss modern art in the early 20th century.",
+        "The person who gave this painting to the Kunsthaus was Ottilie Roederstein, the painter we met in Part 1. That a fellow artist would present his work to the museum says how highly Amiet was regarded among painters of his day.",
+        "The model is his wife Anna, known as Annel, in a hat trimmed with roses and a green necklace. But her face, her clothes and the background are all covered in short yellow strokes, so she seems to dissolve into yellow light. As a young man Amiet had worked among Gauguin's circle at Pont-Aven in Brittany, and in 1906 — the year of this painting — he was invited to join the German Expressionist group Die Brücke.",
       ],
-      look: "Count how many different yellows you can find within the yellow.",
+      look: "Find the pink roses on the hat and the blue-green around the eyes. In a sea of yellow, those two colours hold the face in place.",
     },
   },
   24: {
@@ -472,17 +472,17 @@ export const docent1: Record<number, Docent> = {
   30: {
     ko: {
       t: [
-        "새벽빛이 막 번지기 시작합니다. 쉬고 있던 목동이 하늘을 향해 우는 양의 소리에 천천히 눈을 뜨는 듯합니다. 아직 반쯤은 꿈속에 있는 얼굴입니다.",
-        "퓨즐리는 영국 시인 존 밀턴의 시에 깊이 빠져, 그 시구에서 출발한 연작을 그렸고 이 그림도 그중 한 점입니다. 셰익스피어, 호메로스, 단테도 그의 단골 원천이었습니다. 20세기 초현실주의자들이 무의식을 탐구하기 100년도 더 전에, 그는 이미 잠과 깨어남, 현실과 환상의 경계를 그리고 있었습니다.",
+        "1799년, 퓨즐리는 런던에서 영국 시인 밀턴의 시를 그린 그림 수십 점으로 ‘밀턴 갤러리’라는 전시를 열었습니다. 몇 년을 매달린 큰 계획이었지만 관객은 많지 않았습니다. 이 그림도 그 무렵 밀턴의 시구에서 태어났습니다.",
+        "어둠 속에서 검은 옷의 남자가 몸을 웅크리고, 한 팔로 머리를 받친 채 얼굴을 하늘로 젖혔습니다. 하얗게 빛나는 다리가 앞으로 길게 뻗어 있습니다. 그 뒤에서 양 한 마리가 고개를 쳐들고 웁니다. 하늘은 아직 잿빛이고, 남자는 잠과 깨어남 사이 어딘가에 있습니다. 꿈과 무의식이 미술의 주제가 되기 100년도 더 전의 그림입니다.",
       ],
-      look: "새벽빛이 어디에서 들어오는지 찾아보세요. 잠과 깨어남의 경계가 빛으로 그려져 있습니다.",
+      look: "남자의 얼굴과 뻗은 다리, 두 군데에만 빛이 모여 있습니다. 나머지는 어둠에 맡겨져 있습니다.",
     },
     en: {
       t: [
-        "Dawn light is just beginning to spread. A resting shepherd seems to stir slowly at the cry of a sheep calling skyward — his face still half inside a dream.",
-        "Fuseli was absorbed by the poetry of John Milton and painted a series inspired by his verses; this is one of them. Shakespeare, Homer and Dante were among his other favourite sources. More than a century before the Surrealists explored the unconscious, he was already painting the border between sleep and waking, reality and fantasy.",
+        "In 1799 Fuseli opened a 'Milton Gallery' in London: dozens of paintings illustrating the English poet John Milton. It was a grand project he had worked on for years, but few visitors came. This picture too was born from Milton's verse around that time.",
+        "In the darkness a man in black curls up, propping his head on one arm with his face tilted to the sky. His pale, glowing legs stretch out in front of him. Behind him a sheep raises its head and cries. The sky is still grey, and the man is somewhere between sleep and waking — a painting made more than a century before dreams and the unconscious became subjects for art.",
       ],
-      look: "Find where the dawn light enters. The boundary between sleep and waking is drawn in light.",
+      look: "Light gathers in only two places: the man's face and his outstretched legs. Everything else is left to darkness.",
     },
   },
   31: {
@@ -648,17 +648,17 @@ export const docent1: Record<number, Docent> = {
   41: {
     ko: {
       t: [
-        "서른아홉 살의 화가가 정면에서 우리를 똑바로 봅니다. 군더더기 없는 배경, 단호한 눈빛. 이제 막 자신의 길을 확신한 사람의 얼굴입니다.",
-        "페르디난트 호들러는 스위스를 대표하는 화가로, 평생 100점이 넘는 자화상을 남겼습니다. 화면 오른쪽의 갈색 면은 이젤로 보이는데, 그림에 아주 약간의 깊이만 줍니다. 그림은 결국 평평한 면 위에 그려진다는 것. 호들러는 이 사실을 숨기지 않고 오히려 드러냈습니다. 이제부터 이어지는 호들러의 작품들에서 그 생각이 어떻게 자라는지 따라가 보세요.",
+        "1892년, 호들러는 파리의 한 상징주의 전시에 초대받으며 처음으로 국제 무대에 이름을 알리기 시작했습니다. 서른아홉, 오랜 가난과 무명의 시절을 막 지나던 때의 자화상입니다.",
+        "고개를 살짝 돌린 채 크게 뜬 눈으로 이쪽을 봅니다. 끝을 말아 올린 콧수염과 짙은 턱수염, 꼭 다문 입. 배경은 거의 비워 두었고, 오른쪽에 세로로 긴 갈색 띠 하나만 세웠습니다. 이젤의 기둥으로 보이는 이 띠 덕분에 화면은 깊이를 거의 갖지 않고 평평하게 남습니다. 오른쪽 아래에는 붉은 글씨로 ‘1892 F. Hodler’라고 적었습니다. 호들러는 평생 자화상을 100점 넘게 그렸습니다.",
       ],
-      look: "3부에 걸린 호들러 작품들을 차례로 따라가 보세요. 이 자화상의 화가가 어떻게 풍경과 상징으로 나아갔는지 보입니다.",
+      look: "눈을 마주친 다음 오른쪽 갈색 띠를 보세요. 그 띠 하나가 인물을 화면 앞쪽으로 밀어냅니다.",
     },
     en: {
       t: [
-        "The painter, aged thirty-nine, looks straight at us. A bare background, a resolute gaze — the face of someone who has just become sure of his path.",
-        "Ferdinand Hodler, Switzerland's emblematic painter, made more than a hundred self-portraits over his life. The brown area on the right is probably an easel, adding only the faintest depth. A painting is ultimately made on a flat surface: Hodler did not hide this fact but emphasised it. Follow how that idea grows through the Hodler works that come next.",
+        "In 1892 Hodler was invited to a Symbolist exhibition in Paris and began to make his name on the international stage. This self-portrait shows him at thirty-nine, just emerging from long years of poverty and obscurity.",
+        "Head turned slightly, he looks at us with wide-open eyes: an upturned moustache, a dark beard, a firmly closed mouth. The background is almost empty, apart from a single tall brown band on the right. Probably the upright of an easel, it keeps the picture nearly without depth, flat. In the lower right he wrote '1892 F. Hodler' in red. Over his lifetime Hodler painted more than a hundred self-portraits.",
       ],
-      look: "Follow Hodler's works through Part III in order. You can see how this painter moved toward landscape and symbol.",
+      look: "Meet his eyes, then look at the brown band on the right. That one band pushes the figure towards the front of the picture.",
     },
   },
   42: {
