@@ -9,7 +9,7 @@ type L = Record<Lang, string>;
 
 export type Related =
   | { kind: "work"; no: number; why: L }
-  | { kind: "image"; id: string; title: L; credit: L; license: string; source: string; why: L }
+  | { kind: "image"; id: string; title: L; credit: L; license: string; source?: string; why: L }
   | { kind: "link"; href: string; title: L; why: L };
 
 const w = (no: number, ko: string, en: string): Related => ({ kind: "work", no, why: { ko, en } });
@@ -72,9 +72,9 @@ export const RELATED: Record<number, Related[]> = {
   22: [
     {
       kind: "link",
-      href: "https://www.fraumuenster.ch/",
-      title: { ko: "프라우뮌스터 교회 (샤갈의 스테인드글라스)", en: "Fraumünster church (Chagall's stained glass)" },
-      why: { ko: "저작권 때문에 이미지는 싣지 않습니다", en: "Not reproduced here for copyright reasons" },
+      href: "https://www.zuerich.com/en/visit/attractions/marc-chagalls-church-windows-at-the-fraumunster",
+      title: { ko: "프라우뮌스터의 샤갈 스테인드글라스 (취리히 관광청)", en: "Chagall's stained glass at the Fraumünster (Zürich Tourism)" },
+      why: { ko: "창 사진은 관광청 페이지에서 볼 수 있습니다 (저작권 때문에 여기 싣지 않음)", en: "Photos on the Zürich Tourism page (not reproduced here for copyright reasons)" },
     },
   ],
   23: [
@@ -233,7 +233,31 @@ export const RELATED: Record<number, Related[]> = {
     },
   ],
   63: [w(62, "같은 시기 클레의 그림", "Klee in the same years")],
-  64: [w(67, "남편 한스 아르프의 부조", "A relief by her husband Hans Arp")],
+  64: [
+    {
+      kind: "image",
+      id: "chf50-taeuber-front",
+      title: { ko: "스위스 50프랑 지폐 앞면 (1995년 발행, 제8차 시리즈)", en: "Swiss 50-franc note, front (8th series, issued 1995)" },
+      credit: {
+        ko: "스위스 국립은행 견본(SPECIMEN) · 디자인: 외르크 친츠마이어",
+        en: "Swiss National Bank specimen · Design: Jörg Zintzmeyer",
+      },
+      license: "© Swiss National Bank",
+      why: { ko: "토이버-아르프의 얼굴이 실린 지폐", en: "The note bearing Taeuber-Arp's portrait" },
+    },
+    {
+      kind: "image",
+      id: "chf50-taeuber-back",
+      title: { ko: "스위스 50프랑 지폐 뒷면 (1995년 발행, 제8차 시리즈)", en: "Swiss 50-franc note, reverse (8th series, issued 1995)" },
+      credit: {
+        ko: "스위스 국립은행 견본(SPECIMEN) · 디자인: 외르크 친츠마이어",
+        en: "Swiss National Bank specimen · Design: Jörg Zintzmeyer",
+      },
+      license: "© Swiss National Bank",
+      why: { ko: "그녀의 작품 모티프로 꾸민 뒷면", en: "The reverse, designed with motifs from her work" },
+    },
+    w(67, "남편 한스 아르프의 부조", "A relief by her husband Hans Arp"),
+  ],
   65: [
     {
       kind: "image",
@@ -281,18 +305,21 @@ export const RELATED: Record<number, Related[]> = {
   77: [
     {
       kind: "image",
+      id: "grossmuenster-giacometti",
+      title: { ko: "아우구스토 자코메티, 취리히 그로스뮌스터 성가대석 창, 1933", en: "Augusto Giacometti, choir windows of the Grossmünster, Zurich, 1933" },
+      credit: { ko: "사진: Roland zh / Wikimedia Commons", en: "Photo: Roland zh / Wikimedia Commons" },
+      license: "CC BY-SA 3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Grossm%C3%BCnster_-_Innenansicht_IMG_6436_ShiftN.jpg",
+      why: { ko: "해설에 나오는 아우구스토의 스테인드글라스", en: "Augusto's stained glass mentioned in the guide" },
+    },
+    {
+      kind: "image",
       id: "giacometti-halle",
       title: { ko: "취리히 ‘꽃의 홀’(기거메티 홀), 1923–25", en: "The 'Flower Hall' (Giacometti Hall), Zurich, 1923–25" },
       credit: { ko: "사진: B. Erdoedy", en: "Photo: B. Erdoedy" },
       license: "CC BY-SA 3.0 DE",
       source: cm("Giacometti halle erdoedy.jpg"),
       why: { ko: "아우구스토가 칠한 천장", en: "The ceiling Augusto painted" },
-    },
-    {
-      kind: "link",
-      href: "https://www.fraumuenster.ch/",
-      title: { ko: "프라우뮌스터 교회", en: "Fraumünster church" },
-      why: { ko: "아우구스토의 스테인드글라스가 있는 곳", en: "Home to Augusto's stained glass" },
     },
   ],
   78: [
@@ -318,10 +345,27 @@ export const RELATED: Record<number, Related[]> = {
   ],
   81: [
     {
-      kind: "link",
-      href: "https://en.wikipedia.org/wiki/Banknotes_of_the_Swiss_franc",
-      title: { ko: "스위스 프랑 지폐 (위키백과)", en: "Banknotes of the Swiss franc (Wikipedia)" },
-      why: { ko: "자코메티가 실린 100프랑 지폐", en: "The 100-franc note featuring Giacometti" },
+      kind: "image",
+      id: "chf100-giacometti-front",
+      title: { ko: "스위스 100프랑 지폐 앞면 (1998년 발행, 제8차 시리즈)", en: "Swiss 100-franc note, front (8th series, issued 1998)" },
+      credit: {
+        ko: "스위스 국립은행 견본(SPECIMEN) · 디자인: 외르크 친츠마이어",
+        en: "Swiss National Bank specimen · Design: Jörg Zintzmeyer",
+      },
+      license: "© Swiss National Bank",
+      source: "https://commons.wikimedia.org/wiki/File:CHF100_8_front.jpg",
+      why: { ko: "자코메티의 얼굴이 실린 앞면", en: "The front, with Giacometti's portrait" },
+    },
+    {
+      kind: "image",
+      id: "chf100-giacometti",
+      title: { ko: "스위스 100프랑 지폐 뒷면 (1998년 발행, 제8차 시리즈)", en: "Swiss 100-franc note, reverse (8th series, issued 1998)" },
+      credit: {
+        ko: "스위스 국립은행 견본(SPECIMEN) · 디자인: 외르크 친츠마이어",
+        en: "Swiss National Bank specimen · Design: Jörg Zintzmeyer",
+      },
+      license: "© Swiss National Bank",
+      why: { ko: "자코메티의 가늘고 긴 인물상이 실린 지폐", en: "The note bearing Giacometti's thin, elongated figures" },
     },
   ],
   83: [w(84, "다섯 해 전에 빚은 같은 얼굴", "The same face, modelled five years earlier"), w(79, "아버지가 그린 아들", "The father's painting of his son")],

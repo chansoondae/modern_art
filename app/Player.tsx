@@ -715,10 +715,15 @@ function ImageViewer({ item, lang, onClose }: { item: Extract<Related, { kind: "
         <figcaption>
           <b>{item.title[lang]}</b>
           <span>
-            {item.credit[lang]} · {item.license} ·{" "}
-            <a href={item.source} target="_blank" rel="noopener noreferrer">
-              Wikimedia Commons ↗
-            </a>
+            {item.credit[lang]} · {item.license}
+            {item.source && (
+              <>
+                {" · "}
+                <a href={item.source} target="_blank" rel="noopener noreferrer">
+                  {item.source.includes("wikimedia.org") ? "Wikimedia Commons" : lang === "ko" ? "출처" : "Source"} ↗
+                </a>
+              </>
+            )}
           </span>
         </figcaption>
       </figure>
