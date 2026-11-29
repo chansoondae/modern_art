@@ -2,12 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HIGHLIGHTS, I18N, SECTIONS, SITE, SITE_LABEL, WORKS, pad, type Lang } from "./data";
+import { homePath, workPath } from "./lib/paths";
 import type { Img } from "./Player";
 
 type Tab = "works" | "about" | "info";
 
 type Props = {
   lang: Lang;
+  /** 홈 화면에서는 전시 제목이 페이지의 h1 */
+  home?: boolean;
   tab: Tab;
   current: number;
   images: Record<number, Img>;
@@ -25,7 +28,8 @@ function norm(s: string) {
     .replace(/[\s·.,'’()\-–]/g, "");
 }
 
-export default function Menu({ lang, tab, current, images, onTab, onLang, onClose, onSelect }: Props) {
+export default function Menu({ lang, home = false, tab, current, images, onTab, onLang, onClose, onSelect }: Props) {
+  const PosterTitle = home ? "h1" : "h2";
   const t = I18N[lang];
   const O: Lang = lang === "ko" ? "en" : "ko";
   const [q, setQ] = useState("");
@@ -79,9 +83,19 @@ export default function Menu({ lang, tab, current, images, onTab, onLang, onClos
         <div className="hd-right">
           <div className="lang lang-inv" role="group" aria-label="Language">
             {(["ko", "en"] as Lang[]).map((l) => (
-              <button key={l} aria-pressed={lang === l} onClick={() => onLang(l)}>
+              <a
+                key={l}
+                href={home ? homePath(l) : workPath(l, current)}
+                hrefLang={l}
+                lang={l}
+                aria-current={lang === l ? "true" : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onLang(l);
+                }}
+              >
                 {l.toUpperCase()}
-              </button>
+              </a>
             ))}
           </div>
           <button className="menu-x" onClick={onClose} aria-label={t.close}>
@@ -195,10 +209,15 @@ export default function Menu({ lang, tab, current, images, onTab, onLang, onClos
                   <ol className="rows">
                     {list.map((w) => (
                       <li key={w.no}>
-                        <button
+                        <a
+                          href={workPath(lang, w.no)}
                           className={`row ${w.no === current ? "is-cur" : ""}`}
                           data-no={w.no}
-                          onClick={() => onSelect(w.no)}
+                          onClick={(e) => {
+                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                            e.preventDefault();
+                            onSelect(w.no);
+                          }}
                           aria-current={w.no === current ? "true" : undefined}
                         >
                           <span className="thumb" aria-hidden>
@@ -215,7 +234,7 @@ export default function Menu({ lang, tab, current, images, onTab, onLang, onClos
                               {w.no === current && <em>{t.nowViewing}</em>}
                             </span>
                           </span>
-                        </button>
+                        </a>
                       </li>
                     ))}
                   </ol>
@@ -229,10 +248,10 @@ export default function Menu({ lang, tab, current, images, onTab, onLang, onClos
         {tab === "about" && (
           <div className="about">
             <div className="poster">
-              <h2 className="p-ko" lang="ko">
+              <PosterTitle className="p-ko" lang="ko">
                 <span>모던 아트의</span>
                 <span>탄생</span>
-              </h2>
+              </PosterTitle>
               <p className="p-en" lang="en">
                 <span className="caps">MODERN ART</span>
                 <span className="serif">in Times of Change</span>

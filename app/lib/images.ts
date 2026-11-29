@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import Player, { type Img } from "./Player";
+import type { Img } from "../Player";
 
 /** JPEG · PNG · WebP 파일 머리에서 가로·세로 크기 읽기 (외부 라이브러리 없이) */
 function imageSize(buf: Buffer): [number, number] | null {
@@ -28,26 +28,26 @@ function imageSize(buf: Buffer): [number, number] | null {
   return null;
 }
 
-// public/works/ 안의 "번호 + 아무 이름.확장자" 파일을 작품 번호와 연결 (빌드 시점)
-// 예: "14.jpg", "014-cliff.webp", "73 Magritte.png"
-function loadImages(): Record<number, Img> {
+let cache: Record<number, Img> | null = null;
+
+/** public/works/ 안의 "번호 + 아무 이름.확장자" 파일을 작품 번호와 연결 (빌드 시점). 예: 14.jpg, 073-magritte.webp */
+export function loadImages(): Record<number, Img> {
+  if (cache && process.env.NODE_ENV === "production") return cache;
   const dir = path.join(process.cwd(), "public", "works");
   const map: Record<number, Img> = {};
-  if (!fs.existsSync(dir)) return map;
-  for (const name of fs.readdirSync(dir).sort()) {
-    const m = name.match(/^(\d{1,3})(?!\d)/);
-    if (!m || !/\.(jpe?g|png|webp)$/i.test(name)) continue;
-    const no = Number(m[1]);
-    if (no < 1 || no > 85 || map[no]) continue;
-    let size: [number, number] | null = null;
-    try {
-      size = imageSize(fs.readFileSync(path.join(dir, name)));
-    } catch {}
-    map[no] = { src: `/works/${encodeURIComponent(name)}`, w: size?.[0], h: size?.[1] };
+  if (fs.existsSync(dir)) {
+    for (const name of fs.readdirSync(dir).sort()) {
+      const m = name.match(/^(\d{1,3})(?!\d)/);
+      if (!m || !/\.(jpe?g|png|webp)$/i.test(name)) continue;
+      const no = Number(m[1]);
+      if (no < 1 || no > 85 || map[no]) continue;
+      let size: [number, number] | null = null;
+      try {
+        size = imageSize(fs.readFileSync(path.join(dir, name)));
+      } catch {}
+      map[no] = { src: `/works/${encodeURIComponent(name)}`, w: size?.[0], h: size?.[1] };
+    }
   }
+  cache = map;
   return map;
-}
-
-export default function Page() {
-  return <Player images={loadImages()} />;
 }

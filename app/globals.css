@@ -33,6 +33,10 @@ body {
 html[lang="en"] body { word-break: normal; }
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
+.lang a, .ch-chip, .wk, .row, .dock-side, .up-next { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+.lang a { display: inline-block; padding: 5px 10px; line-height: 1; }
+.lang a[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.lang-inv a[aria-current="true"] { background: var(--paper); color: var(--ink); }
 img { display: block; max-width: 100%; -webkit-user-drag: none; }
 :focus-visible { outline: 2px solid var(--play); outline-offset: 2px; }
 

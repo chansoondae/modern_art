@@ -29,7 +29,8 @@
 - 관람 안내: 기간·장소·교통·관람 시간·관람료, 주최·주관, 공식 홈페이지 링크, 출처 안내
 
 **주소와 기억**
-- `/#no-14` 작품 바로 열기 · `/#works` `/#about` `/#info` 메뉴 탭 바로 열기 · `?lang=en` 영문으로 열기
+- 작품마다 고유 주소: 국문 `/works/14/`, 영문 `/en/works/14/` · 홈 `/`, `/en/`
+- `#works` `#about` `#info`를 붙이면 메뉴 탭이 바로 열림 · 예전 주소 `/#no-14`, `?lang=en`도 새 주소로 바뀌어 열림
 - 휴대폰 '뒤로'로 메뉴를 닫을 수 있습니다.
 - 마지막으로 본 작품과 언어를 기기에 기억합니다. 첫 방문 때는 전시 소개가 먼저 열립니다.
 - **첫 방문 사용법 안내**: 전시 소개를 닫으면 화면을 어둡게 하고 ① ▶ 도슨트 듣기 ② 챕터·작품 슬라이드 ③ 🎧 듣기 설정을 차례로 밝혀 설명합니다(`app/Tour.tsx`). 한 번 보면 다시 뜨지 않으며, `/?tour=1`로 다시 볼 수 있습니다.
@@ -47,8 +48,8 @@ npm run dev        # http://localhost:3000
 NEXT_PUBLIC_SITE_URL=https://배포도메인 npm run build   # → out/ 폴더
 ```
 
-- `out/` 폴더를 그대로 정적 호스팅(Netlify, Vercel, S3, GitHub Pages 등)에 올리면 됩니다.
-- `NEXT_PUBLIC_SITE_URL`은 카카오톡 등 링크 공유 미리보기 이미지(og:image)의 절대 주소에 쓰입니다.
+- `out/` 폴더를 그대로 정적 호스팅(Netlify, Vercel, S3, GitHub Pages 등)에 올리면 됩니다. 페이지는 `works/14/index.html` 형식으로 만들어집니다.
+- **`NEXT_PUBLIC_SITE_URL`은 꼭 지정하세요.** canonical 주소, 사이트맵, robots.txt, 공유 미리보기 이미지(og:image)의 절대 주소에 쓰입니다. 빠뜨리면 모두 `localhost`로 만들어집니다.
 
 > **주의**
 > - 개발 서버를 켠 채 `npm run build`를 하면 `.next` 캐시가 덮어써져 오류가 납니다. 빌드 전에 개발 서버를 끄세요.
@@ -58,7 +59,14 @@ NEXT_PUBLIC_SITE_URL=https://배포도메인 npm run build   # → out/ 폴더
 
 ```
 app/
-  page.tsx        public/works/ 이미지를 작품 번호와 연결하고 가로·세로 크기를 읽음 (빌드 시점)
+  (ko)/           국문 페이지: layout.tsx(lang="ko"), page.tsx(홈 /), works/[no]/page.tsx(/works/14/)
+  (en)/           영문 페이지: layout.tsx(lang="en"), en/page.tsx(/en/), en/works/[no]/page.tsx(/en/works/14/)
+  RootShell.tsx   html 뼈대 · 글꼴 · 공통 메타데이터 · GA4 · GTM
+  robots.ts, sitemap.ts   robots.txt, sitemap.xml (국문·영문 172페이지, hreflang · 이미지 포함)
+  lib/seo.ts      페이지별 제목·설명·canonical·hreflang·OG·Twitter, 구조화 데이터(JSON-LD)
+  lib/pages.tsx   홈·작품 페이지 공통 구성
+  lib/paths.ts    주소 규칙 (/works/14/, /en/works/14/)
+  lib/images.ts   public/works/ 이미지를 작품 번호와 연결하고 가로·세로 크기를 읽음 (빌드 시점)
   Player.tsx      헤더 · 챕터/작품 슬라이드 · 도슨트 플레이어 · 하단 바 · 재생 중 미니 바(속도·이어 듣기)
   Menu.tsx        전체 메뉴 (작품 목록 / 전시 소개 / 관람 안내)
   Tour.tsx        첫 방문 3단계 사용법 안내
@@ -72,7 +80,10 @@ app/
     docent-2.ts   도슨트 해설 No. 44–85
     content.ts    섹션 구성·소개문, 주요작(HIGHLIGHTS), 전시·쿤스트하우스 소개, 관람 안내, 화면 문구(KO/EN)
     types.ts      데이터 타입
+scripts/
+  make_og.py      공유 미리보기 카드(1200×630) 만들기 → public/og/
 public/
+  og/home.jpg, og/works/1–85.jpg   공유 미리보기 카드
   img/hero.jpg    전시 소개 화면의 모네 〈디에프의 절벽〉 (포스터에서 잘라 냄)
   img/poster.jpg  공유 미리보기용 포스터
   works/          작품 이미지 01.jpg – 85.jpg
@@ -133,6 +144,16 @@ public/
 - **섹션 소개문·도슨트 해설:** 공식 해설과 쿤스트하우스 취리히 자료의 사실 정보를 바탕으로 이 페이지를 위해 새로 쓴 글입니다. 공개 전 검토를 권장합니다.
 - **★ 주요작:** 편집 기준의 추천입니다.
 - **관람 정보:** 관람 시간·요금은 확정 정보가 없어 "공식 안내 확인"으로 두었습니다. 확정되면 `content.ts`의 `infoRows`를 수정하세요.
+
+## SEO · 공유 미리보기
+
+- **작품별 페이지 170개 + 홈 2개**를 미리 만들어, 검색엔진이 작품 해설을 그대로 읽습니다. 화면 안에서 작품을 넘기면 주소도 그 작품의 페이지로 바뀝니다.
+- 페이지마다: 제목(`작품명 — 작가 | 모던 아트의 탄생`), 설명(해설 첫 문단), canonical, 국문/영문 hreflang, `<html lang>`.
+- 이동 버튼(챕터·작품 슬라이드, 이전·다음, 다음 작품, 메뉴 목록, KO/EN)은 모두 실제 링크라 검색엔진이 따라갈 수 있습니다.
+- 구조화 데이터(JSON-LD): 홈은 `WebSite` + `ExhibitionEvent`(기간·장소·주최), 작품은 `VisualArtwork`(작가·제작연도·재질·소장처·이미지) + `BreadcrumbList`.
+- **공유 미리보기(OG·Twitter)**: 작품마다 1200×630 카드(작품 이미지 + 번호·제목·작가·전시명)를 첫 이미지로, 작품 원본을 두 번째로 넣었습니다. 카카오톡·페이스북·X에서 잘리지 않습니다.
+  - 카드 다시 만들기: `python3 scripts/make_og.py` (일부만: `python3 scripts/make_og.py 14 73`). 작품 이미지나 제목을 바꾸면 실행하세요.
+- 배포 후: Google Search Console에 사이트를 등록하고 `사이트맵 → https://도메인/sitemap.xml`을 제출하세요. 카카오톡 미리보기가 예전 것으로 남으면 [카카오 공유 디버거](https://developers.kakao.com/tool/debugger/sharing)에서 캐시를 지우세요.
 
 ## 방문 분석 (Google Analytics 4 · Tag Manager)
 

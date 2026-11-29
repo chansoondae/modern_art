@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DOCENT, HIGHLIGHTS, I18N, SECTIONS, WORKS, pad, secOf, type Lang, type Work } from "./data";
+import { parsePath, workPath } from "./lib/paths";
 import Menu from "./Menu";
 import Tour from "./Tour";
 import { forSpeech, sentences, useSpeech, type Seg } from "./useSpeech";
@@ -21,10 +22,25 @@ function track(event: string, params: Record<string, unknown> = {}) {
 type Tab = "works" | "about" | "info";
 const TOTAL = WORKS.length;
 
-export default function Player({ images }: { images: Record<number, Img> }) {
-  const [lang, setLang] = useState<Lang>("ko");
-  const [no, setNo] = useState(1);
-  const [menu, setMenuState] = useState<Tab | null>(null);
+type Props = {
+  images: Record<number, Img>;
+  initialNo?: number;
+  initialLang?: Lang;
+  /** 홈(/ · /en/): 전시 소개가 열린 상태로 시작 */
+  home?: boolean;
+};
+
+/** 링크를 누르면 새 페이지를 불러오지 않고 화면 안에서 이동 (새 탭 열기 등 보조키는 그대로) */
+const inPage = (fn: () => void) => (e: React.MouseEvent) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  fn();
+};
+
+export default function Player({ images, initialNo = 1, initialLang = "ko", home = false }: Props) {
+  const [lang, setLang] = useState<Lang>(initialLang);
+  const [no, setNo] = useState(initialNo);
+  const [menu, setMenuState] = useState<Tab | null>(home ? "about" : null);
   const menuPushed = useRef(false);
   /* 메뉴 열기/닫기 — 주소 해시(#works · #about · #info)와 함께 움직여 휴대폰 ‘뒤로’로 닫을 수 있음 */
   const menuRef = useRef<Tab | null>(null);
@@ -50,8 +66,9 @@ export default function Player({ images }: { images: Record<number, Img> }) {
       if (tab) return setMenuState(tab[1] as Tab);
       menuPushed.current = false;
       setMenuState(null);
-      const m = h.match(/^#no-(\d+)/);
-      if (m && Number(m[1]) >= 1 && Number(m[1]) <= TOTAL) setNo(Number(m[1]));
+      const p = parsePath(location.pathname);
+      if (p.no && p.no >= 1 && p.no <= TOTAL) setNo(p.no);
+      setLang(p.lang);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -71,22 +88,25 @@ export default function Player({ images }: { images: Record<number, Img> }) {
   // 처음 열 때 실제로 보여 줄 작품 번호 — 그 전의 기본값(1번) 조회는 집계하지 않기 위함
   const startRef = useRef<number | null>(null);
 
-  /* 시작: 주소의 #no-14, ?lang=en, 마지막으로 본 작품 복원 */
+  /* 시작: 언어·작품은 주소가 기준(/en/works/14/). 예전 주소(#no-14, ?lang=en)도 받아 줌.
+     홈(/)은 첫 방문이면 전시 소개, 다시 온 사람은 마지막으로 본 작품으로 */
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("lang");
-    const saved = localStorage.getItem("ma-lang");
-    const l = q === "en" || q === "ko" ? q : saved === "en" ? "en" : "ko";
-    setLang(l);
+    if (q === "en" || q === "ko") setLang(q);
     const m = location.hash.match(/^#no-(\d+)/);
     const fromHash = m ? Number(m[1]) : NaN;
+    const visited = !!localStorage.getItem("ma-visited");
     const last = Number(localStorage.getItem("ma-last"));
-    const start = fromHash >= 1 && fromHash <= TOTAL ? fromHash : last >= 1 && last <= TOTAL ? last : 1;
+    let start = initialNo;
+    if (fromHash >= 1 && fromHash <= TOTAL) start = fromHash;
+    else if (home && visited && last >= 1 && last <= TOTAL) start = last;
     setNo(start);
     startRef.current = start;
     const tabHash = location.hash.match(/^#(works|about|info)$/);
     if (tabHash) setMenuState(tabHash[1] as Tab); // #works · #about · #info 로 메뉴 바로 열기
-    else if (!m && !localStorage.getItem("ma-visited")) setMenuState("about"); // 첫 방문은 전시 소개부터
+    else if (home && (visited || m)) setMenuState(null); // 다시 온 사람은 바로 플레이어로
     localStorage.setItem("ma-visited", "1");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /* 첫 방문 사용법 안내: 메뉴·설정이 모두 닫힌 플레이어 화면이 처음 보일 때 한 번. ?tour=1 이면 다시 보기 */
@@ -223,14 +243,22 @@ export default function Player({ images }: { images: Record<number, Img> }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rate]);
 
-  // 메뉴가 닫혀 있을 때 주소는 항상 지금 작품(#no-14)을 가리킴
+  // 메뉴가 닫혀 있을 때 주소는 항상 지금 작품의 페이지(/works/14/, /en/works/14/)를 가리킴
   useEffect(() => {
     if (menu) return;
     const id = setTimeout(() => {
-      if (!/^#(works|about|info)$/.test(location.hash)) history.replaceState(null, "", `${location.pathname}${location.search}#no-${pad(no)}`);
+      if (/^#(works|about|info)$/.test(location.hash)) return;
+      const target = workPath(lang, no);
+      if (location.pathname !== target || location.hash) {
+        const qs = new URLSearchParams(location.search);
+        qs.delete("lang");
+        const search = qs.toString() ? `?${qs}` : "";
+        history.replaceState(null, "", `${target}${search}`);
+      }
+      document.title = `${WORKS[no - 1].title[lang]} — ${WORKS[no - 1].artist[lang]} | ${lang === "ko" ? "모던 아트의 탄생" : "Modern Art in Times of Change"}`;
     }, 60);
     return () => clearTimeout(id);
-  }, [menu, no]);
+  }, [menu, no, lang]);
 
   // 키보드 ← → 스페이스
   useEffect(() => {
@@ -286,9 +314,16 @@ export default function Player({ images }: { images: Record<number, Img> }) {
           </button>
           <div className="lang" role="group" aria-label="Language">
             {(["ko", "en"] as Lang[]).map((l) => (
-              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>
+              <a
+                key={l}
+                href={workPath(l, no)}
+                hrefLang={l}
+                lang={l}
+                aria-current={lang === l ? "true" : undefined}
+                onClick={inPage(() => setLang(l))}
+              >
                 {l.toUpperCase()}
-              </button>
+              </a>
             ))}
           </div>
           <button className="hd-menu" onClick={() => setMenu("works")} aria-label={t.menu} aria-haspopup="dialog">
@@ -306,32 +341,34 @@ export default function Player({ images }: { images: Record<number, Img> }) {
       <nav className="strip" aria-label={t.tabWorks} data-tour="strip">
         <div className="ch-row" ref={chRowRef}>
           {SECTIONS.map((sec) => (
-            <button
+            <a
               key={sec.id}
+              href={workPath(lang, sec.from)}
               className="ch-chip"
               data-on={sec.id === w.sec}
               aria-current={sec.id === w.sec ? "true" : undefined}
               style={{ "--c": sec.color } as React.CSSProperties}
-              onClick={() => (sec.id === w.sec ? null : goTo(sec.from))}
+              onClick={inPage(() => (sec.id === w.sec ? null : goTo(sec.from)))}
             >
               <b>{sec.mark}</b>
               {sec[lang].title}
-            </button>
+            </a>
           ))}
         </div>
         <div className="wk-row" ref={wkRowRef}>
           {WORKS.filter((x) => x.sec === w.sec).map((x) => (
-            <button
+            <a
               key={x.no}
+              href={workPath(lang, x.no)}
               className="wk"
               data-on={x.no === no}
               aria-current={x.no === no ? "true" : undefined}
-              aria-label={`${pad(x.no)} ${x.title[lang]}`}
-              onClick={() => goTo(x.no)}
+              aria-label={`${pad(x.no)} ${x.title[lang]} — ${x.artist[lang]}`}
+              onClick={inPage(() => goTo(x.no))}
             >
-              <span className="wk-img">{images[x.no] ? <img src={images[x.no].src} alt="" loading="lazy" /> : <i>{pad(x.no)}</i>}</span>
+              <span className="wk-img">{images[x.no] ? <img src={images[x.no].src} alt="" loading="lazy" decoding="async" /> : <i>{pad(x.no)}</i>}</span>
               <span className="wk-no">{pad(x.no)}</span>
-            </button>
+            </a>
           ))}
           <span className="wk-count">
             {pad(no)} / {TOTAL}
@@ -352,7 +389,7 @@ export default function Player({ images }: { images: Record<number, Img> }) {
             </span>
             {HIGHLIGHTS.has(no) && <span className="card-hl">★ {lang === "ko" ? "주요작" : "Highlight"}</span>}
           </div>
-          <h1 className="card-title">{w.title[lang]}</h1>
+          {home && menu ? <h2 className="card-title">{w.title[lang]}</h2> : <h1 className="card-title">{w.title[lang]}</h1>}
           <p className="card-alt" lang={O}>
             {w.title[O]}
           </p>
@@ -400,13 +437,13 @@ export default function Player({ images }: { images: Record<number, Img> }) {
 
 
         {next && (
-          <button className="up-next" onClick={() => goTo(next)}>
+          <a className="up-next" href={workPath(lang, next)} rel="next" onClick={inPage(() => goTo(next))}>
             <small>{t.nextWork}</small>
             <span>
               <b>{pad(next)}</b> {WORKS[next - 1].title[lang]}
             </span>
             <em>{WORKS[next - 1].artist[lang]}</em>
-          </button>
+          </a>
         )}
       </main>
 
@@ -453,10 +490,17 @@ export default function Player({ images }: { images: Record<number, Img> }) {
       )}
 
       <nav className="dock" aria-label={t.docent}>
-        <button className="dock-side" onClick={() => step(-1)} disabled={!prev} aria-label={t.prevWork}>
-          <Arrow dir="left" />
-          <span>{t.prevWork}</span>
-        </button>
+        {prev ? (
+          <a className="dock-side" href={workPath(lang, prev)} rel="prev" aria-label={t.prevWork} onClick={inPage(() => step(-1))}>
+            <Arrow dir="left" />
+            <span>{t.prevWork}</span>
+          </a>
+        ) : (
+          <button className="dock-side" disabled aria-label={t.prevWork}>
+            <Arrow dir="left" />
+            <span>{t.prevWork}</span>
+          </button>
+        )}
         <button
           className={`dock-play ${speech.speaking ? "on" : ""}`}
           onClick={togglePlay}
@@ -469,10 +513,17 @@ export default function Player({ images }: { images: Record<number, Img> }) {
           </span>
           <span className="lbl">{speech.speaking ? t.pause : t.play}</span>
         </button>
-        <button className="dock-side" onClick={() => step(1)} disabled={!next} aria-label={t.nextWork}>
-          <Arrow dir="right" />
-          <span>{t.nextWork}</span>
-        </button>
+        {next ? (
+          <a className="dock-side" href={workPath(lang, next)} rel="next" aria-label={t.nextWork} onClick={inPage(() => step(1))}>
+            <Arrow dir="right" />
+            <span>{t.nextWork}</span>
+          </a>
+        ) : (
+          <button className="dock-side" disabled aria-label={t.nextWork}>
+            <Arrow dir="right" />
+            <span>{t.nextWork}</span>
+          </button>
+        )}
       </nav>
 
       {toast && <div className="toast">{toast}</div>}
@@ -492,6 +543,7 @@ export default function Player({ images }: { images: Record<number, Img> }) {
         <Menu
           lang={lang}
           tab={menu}
+          home={home}
           current={no}
           images={images}
           onTab={setMenu}
@@ -499,7 +551,7 @@ export default function Player({ images }: { images: Record<number, Img> }) {
           onClose={() => closeMenu()}
           onSelect={(n) => {
             closeMenu(true);
-            history.replaceState(null, "", `${location.pathname}${location.search}#no-${pad(n)}`);
+            history.replaceState(null, "", workPath(lang, n));
             goTo(n);
           }}
         />
@@ -512,7 +564,14 @@ function ArtFrame({ w, img, lang, noImage }: { w: Work; img?: Img; lang: Lang; n
   if (img)
     return (
       <figure className="frame">
-        <img src={img.src} width={img.w} height={img.h} alt={`${w.artist[lang]}, ${w.title[lang]}`} />
+        <img
+          src={img.src}
+          width={img.w}
+          height={img.h}
+          alt={`${w.artist[lang]}, ${w.title[lang]} (${w.date[lang]})`}
+          fetchPriority="high"
+          decoding="async"
+        />
       </figure>
     );
   return (

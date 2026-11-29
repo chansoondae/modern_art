@@ -1,30 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import { Bitter, Montserrat, Noto_Sans_KR } from "next/font/google";
 import Script from "next/script";
+import type { Lang } from "./data";
+import { SITE_URL } from "./lib/seo";
 import "./globals.css";
 
 const sans = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "700", "900"], variable: "--font-sans", display: "swap" });
 const geo = Montserrat({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-geo", display: "swap" });
 const serif = Bitter({ subsets: ["latin"], weight: ["600", "700"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
-// 공유 미리보기(og:image)는 절대 주소가 필요합니다. 배포 도메인을 NEXT_PUBLIC_SITE_URL 환경변수로 지정하세요.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
 // Google Tag Manager 컨테이너 ID
 const GTM_ID = "GTM-P3G9WX3J";
 // Google Analytics 4 측정 ID (스트림 ID 16439047417)
 const GA_ID = "G-48NFL60JRC";
 
-export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-  title: "모던 아트의 탄생 · 도슨트 | Modern Art in Times of Change",
-  description:
-    "국립중앙박물관 「모던 아트의 탄생: 스위스 쿤스트하우스 취리히 소장품 특별전」(2026.11.27–2027.4.18) 출품작 85점 국문·영문 모바일 도슨트",
-  openGraph: {
-    title: "모던 아트의 탄생 · 모바일 도슨트",
-    description: "스위스 쿤스트하우스 취리히 소장품 특별전 · 2026.11.27 – 2027.4.18 · 국립중앙박물관 특별전시실 1",
-    images: ["/img/poster.jpg"],
-  },
+/** 모든 페이지 공통 메타데이터 — 페이지별 제목·설명·canonical은 각 page.tsx에서 덮어씀 */
+export const baseMetadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: "모던 아트의 탄생",
+  authors: [{ name: "모던 아트의 탄생 모바일 도슨트" }],
+  keywords: [
+    "모던 아트의 탄생",
+    "쿤스트하우스 취리히",
+    "국립중앙박물관 특별전",
+    "도슨트",
+    "오디오 가이드",
+    "Kunsthaus Zürich",
+    "Modern Art in Times of Change",
+    "모네",
+    "호들러",
+    "뭉크",
+    "피카소",
+    "자코메티",
+  ],
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -34,9 +44,10 @@ export const viewport: Viewport = {
   themeColor: "#fbfaf7",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/** 국문(lang="ko")·영문(lang="en") 루트 레이아웃이 함께 쓰는 html 뼈대 */
+export default function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${sans.variable} ${geo.variable} ${serif.variable}`}>
+    <html lang={lang} className={`${sans.variable} ${geo.variable} ${serif.variable}`}>
       <body>
         {/* Google Tag Manager (noscript) */}
         <noscript>
