@@ -332,11 +332,11 @@ export const docent1: Record<number, Docent> = {
   19: {
     ko: {
       t: [
-        "젊은 마티스는 조각의 거장 로댕을 찾아가 자기 드로잉을 보여 준 적이 있습니다. 로댕은 세부를 더 다듬으라고 조언했지만, 마티스는 반대로 갔습니다. 세부를 덜어 내고 덩어리 전체의 리듬을 잡는 쪽으로요. 옆의 24번 로댕과 이 작은 조각을 비교해 보면 그 차이가 보입니다.",
+        "젊은 마티스는 조각의 거장 로댕을 찾아가 자기 드로잉을 보여 준 적이 있습니다. 로댕은 세부를 더 다듬으라고 조언했지만, 마티스는 반대로 갔습니다. 세부를 덜어 내고 덩어리 전체의 리듬을 잡는 쪽으로요. 24번 로댕의 〈청동 시대〉와 이 작은 조각을 비교해 보면 그 차이가 보입니다.",
         "모델은 러시아 출신 화가 올가 미어슨, 파리에서 마티스에게 그림을 배운 제자입니다. 그녀는 이듬해 거꾸로 스승의 초상을 그렸습니다. 무릎을 세우고 앉은 여인이 한 팔을 어깨 쪽으로 올리고 상체를 살짝 비틉니다. 팔다리는 거칠게 뜯고 붙인 그대로이고, 얼굴은 몇 번의 손놀림으로만 남았습니다.",
         "마티스는 그림이 막힐 때면 조각으로 형태를 풀고 다시 그림으로 돌아갔습니다. 손바닥만 한 이 조각은 화가의 실험 노트입니다.",
       ],
-      look: "옆의 24번 로댕 〈청동 시대〉와 표면을 비교해 보세요. 매끈하게 다듬은 몸과, 손자국을 남긴 몸입니다.",
+      look: "24번 로댕 〈청동 시대〉와 표면을 비교해 보세요. 매끈하게 다듬은 몸과, 손자국을 남긴 몸입니다.",
     },
     en: {
       t: [
@@ -692,7 +692,7 @@ export const docent1: Record<number, Docent> = {
   39: {
     ko: {
       t: [
-        "이 초상과 옆의 40번은 같은 사람, 취리히의 수집가 알프레트 뤼치가 쿤스트하우스에 기증했습니다. 뭉크를 사랑한 한 수집가 덕분에 뭉크의 초상 두 점이 이 방에 나란히 걸렸습니다.",
+        "이 초상과 40번 〈헬렌 바르부르크 초상〉은 같은 사람, 취리히의 수집가 알프레트 뤼치가 쿤스트하우스에 기증했습니다. 뭉크를 사랑한 한 수집가 덕분에 뭉크의 초상 두 점이 이번 전시에 함께 왔습니다.",
         "분홍 벽 앞에 회색 양복의 남자가 한 손을 주머니에 넣고 비스듬히 서 있습니다. 뒤로는 책상이, 발밑에는 무늬 카펫이 보이고, 콧수염 아래 입가가 살짝 올라가 있습니다. 모델은 1909년부터 40년 동안 쿤스트하우스를 이끈 관장 빌헬름 바르트만입니다. 1922년 그는 이곳에서 뭉크의 대규모 전시를 열었고, 이듬해 뭉크에게 자신의 초상을 부탁했습니다.",
         "바르트만은 동시대 작가들을 과감하게 사들였습니다. 이번 전시에 걸린 많은 그림이 그의 결정에서 출발했습니다. 말하자면 이 전시의 숨은 주인공입니다.",
       ],
@@ -700,7 +700,7 @@ export const docent1: Record<number, Docent> = {
     },
     en: {
       t: [
-        "This portrait and no. 40 beside it were both given to the Kunsthaus by the same Zurich collector, Alfred Rütschi. Thanks to one man's love of Munch, two of his portraits hang side by side here.",
+        "This portrait and no. 40, Portrait of Ellen Warburg, were both given to the Kunsthaus by the same Zurich collector, Alfred Rütschi. Thanks to one man's love of Munch, two of his portraits have come to this exhibition together.",
         "Against a pink wall a man in a grey suit stands at an angle, a hand in his pocket, with a desk behind and a patterned rug underfoot; beneath his moustache the corners of his mouth lift slightly. He is Wilhelm Wartmann, director of the Kunsthaus for forty years from 1909. In 1922 he staged a major Munch exhibition here, and the following year he asked Munch for his portrait.",
         "Wartmann boldly bought the art of his contemporaries; many pictures in this exhibition began with his decisions. He is, in a sense, the hidden protagonist of this show.",
       ],

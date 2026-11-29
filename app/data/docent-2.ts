@@ -171,17 +171,17 @@ export const docent2: Record<number, Docent> = {
       t: [
         "1924년 마지막 날 밤, 바젤의 젊은 화가 몇이 모여 표현주의 그룹 ‘로트-블라우’, 우리말로 ‘빨강-파랑’을 만들었습니다. 그 중심에 알베르트 뮐러가 있었습니다. 그는 2년 뒤 스물아홉 살로 세상을 떠났습니다.",
         "검은 단발머리 소녀의 얼굴이 초록, 파랑, 분홍의 색면으로 나뉘었습니다. 어깨와 팔에는 노랑과 빨강의 줄무늬가, 주위에는 짙은 붉은 선이 거칠게 그어졌고, 왼쪽 아래에는 노란 꽃이 피었습니다. 뮐러와 동료들은 다보스의 키르히너를 찾아가 함께 지내며 그림을 배웠습니다.",
-        "옆의 키르히너 그림들과 나란히 보면, 스승에게서 배운 강렬한 색이 제자의 손에서 더 거칠고 빠른 붓질로 바뀐 것이 보입니다. 짧은 생애가 남긴 속도입니다.",
+        "50번과 51번 키르히너 그림과 비교해 보면, 스승에게서 배운 강렬한 색이 제자의 손에서 더 거칠고 빠른 붓질로 바뀐 것이 보입니다. 짧은 생애가 남긴 속도입니다.",
       ],
-      look: "옆의 50번, 51번 키르히너 작품과 색 쓰는 방식을 비교해 보세요. 배운 것과 새로 더한 것이 함께 보입니다.",
+      look: "50번, 51번 키르히너 작품과 색 쓰는 방식을 비교해 보세요. 배운 것과 새로 더한 것이 함께 보입니다.",
     },
     en: {
       t: [
         "On the last night of 1924 a few young Basel painters founded the Expressionist group Rot-Blau — 'Red-Blue'. At its centre was Albert Müller, who died two years later at twenty-nine.",
         "The face of a girl with a black bob is divided into planes of green, blue and pink; yellow and red stripes run over her shoulders and arms, dark red lines are slashed around her, and a yellow flower blooms at lower left. Müller and his friends visited Kirchner in Davos, stayed with him and learned to paint alongside him.",
-        "Next to Kirchner's pictures you can see how the master's vivid colour became rougher, faster brushwork in the pupil's hand — the speed of a short life.",
+        "Compared with Kirchner's pictures (nos. 50 and 51), you can see how the master's vivid colour became rougher, faster brushwork in the pupil's hand — the speed of a short life.",
       ],
-      look: "Compare the use of colour with Kirchner's nos. 50 and 51 nearby: what was learned, and what was added.",
+      look: "Compare the use of colour with Kirchner's nos. 50 and 51: what was learned, and what was added.",
     },
   },
   54: {
@@ -711,7 +711,7 @@ export const docent2: Record<number, Docent> = {
       t: [
         "알베르토 자코메티는 파리 몽파르나스의 작은 작업실에서 40년 가까이 일했습니다. 몇 평 남짓한 방에 석고 가루가 쌓였고, 부자가 된 뒤에도 그곳을 떠나지 않았습니다. 그 작업실에서 그는 아버지를 거듭 떠올렸습니다.",
         "1932년, 서른 살의 알베르토가 예순넷의 아버지 조반니를 그렸습니다. 조반니는 이듬해 세상을 떠났습니다. 푸른 배경, 회청색 셔츠, 회색 양복. 차가운 색들 한가운데서 얼굴만 붉은 선으로 촘촘히 그어졌습니다. 붓으로 면을 칠하기보다 선을 겹쳐 형태를 쌓았는데, 조각가가 소묘를 하듯 그린 얼굴입니다.",
-        "앞에서 아버지가 아들을 그렸다면, 이번엔 아들의 차례입니다. 옆의 84번 청동 두상은 다섯 해 전 같은 얼굴을 빚은 것입니다.",
+        "앞에서 아버지가 아들을 그렸다면, 이번엔 아들의 차례입니다. 84번 청동 두상은 다섯 해 전 같은 얼굴을 빚은 것입니다.",
       ],
       look: "얼굴을 이루는 붉은 선의 방향을 따라가 보세요. 이마와 볼, 수염에서 선의 결이 저마다 다릅니다.",
     },
@@ -719,7 +719,7 @@ export const docent2: Record<number, Docent> = {
       t: [
         "Alberto Giacometti worked for nearly forty years in a tiny studio in Montparnasse, Paris — a few square metres thick with plaster dust, which he never left even after becoming rich. In that studio he returned to his father again and again.",
         "In 1932 Alberto, thirty, painted his sixty-four-year-old father Giovanni, who died the following year. Blue background, blue-grey shirt, grey suit; amid these cool colours only the face is built of dense red lines. Instead of painting areas, he layered lines to build the form — a face drawn the way a sculptor sketches.",
-        "Earlier the father painted the son; now it is the son's turn. The bronze head no. 84 nearby is the same face, modelled five years before.",
+        "Earlier the father painted the son; now it is the son's turn. The bronze head no. 84 is the same face, modelled five years before.",
       ],
       look: "Follow the direction of the red lines in the face. Forehead, cheeks and beard each have their own grain.",
     },

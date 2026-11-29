@@ -6,9 +6,23 @@ import type { Lang } from "./data";
 export type Seg = { key: string | null; text: string };
 
 /** 화면 문장을 음성 합성기가 자연스럽게 읽도록 다듬기 */
-export function forSpeech(t: string) {
+/** 화면 글자는 그대로 두고, 국문 음성으로만 바꿔 읽을 표기 (작품 속 서명·날짜 등) */
+const SAY_KO: [RegExp, string][] = [
+  [/F\. VALLOTTON 05/g, "에프 발로통 공오"],
+  [/1892 F\. Hodler/g, "1892 에프 호들러"],
+  [/HR 17/g, "에이치알 십칠"],
+  [/(^|[^\d])3-20(?!\d)/g, "$1삼 이십"],
+  [/K 56/g, "케이 오십육"],
+];
+
+export function forSpeech(t: string, lang?: Lang) {
+  if (lang === "ko") for (const [re, say] of SAY_KO) t = t.replace(re, say);
   return t
     .replace(/[〈〉《》‘’“”「」『』]/g, "")
+    // 이니셜 뒤 마침표(F. Hodler)에서 문장이 끊기지 않도록
+    .replace(/\b([A-Z])\.\s+(?=[A-Z])/g, "$1 ")
+    .replace(/…(?=[가-힣])/g, "") // “네포무세노…로” → “네포무세노로”
+    .replace(/…/g, ", ")
     .replace(/(\d+)\s*[–-]\s*(\d+)\s*년/g, "$1년부터 $2년")
     .replace(/\s*[—–]\s*/g, ", ")
     .replace(/·/g, ", ")

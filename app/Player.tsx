@@ -82,7 +82,30 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   const [tour, setTour] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   /** 함께 보기에서 연 외부 이미지 (크게 보기) */
-  const [viewer, setViewer] = useState<Extract<Related, { kind: "image" }> | null>(null);
+  const [viewer, setViewerState] = useState<Extract<Related, { kind: "image" }> | null>(null);
+  const viewerPushed = useRef(false);
+  /* 크게 보기 열기/닫기 — 메뉴처럼 주소 기록(#view)과 함께 움직여 휴대폰 ‘뒤로’로 닫힘 */
+  const openViewer = useCallback((r: Extract<Related, { kind: "image" }>) => {
+    history.pushState(null, "", `${location.pathname}${location.search}#view`);
+    viewerPushed.current = true;
+    setViewerState(r);
+  }, []);
+  const closeViewer = useCallback(() => {
+    // 배경·✕·ESC가 한 번에 겹쳐 불려도 ‘뒤로’는 한 번만
+    if (viewerPushed.current) {
+      viewerPushed.current = false;
+      history.back(); // popstate에서 닫힘
+    } else setViewerState(null);
+  }, []);
+  useEffect(() => {
+    const onPop = () => {
+      if (location.hash === "#view") return;
+      viewerPushed.current = false;
+      setViewerState(null);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   const pendingPlay = useRef(false);
   const t = I18N[lang];
   const w = WORKS[no - 1];
@@ -182,10 +205,10 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
             : forSpeech(`Number ${w.no}. ${w.title.en}, by ${w.artist.en}.`),
       },
     ];
-    d.t.forEach((p, i) => sentences(forSpeech(p)).forEach((x) => segs.push({ key: `p${i}`, text: x })));
+    d.t.forEach((p, i) => sentences(forSpeech(p, lang)).forEach((x) => segs.push({ key: `p${i}`, text: x })));
     if (d.look) {
       segs.push({ key: "look", text: t.look + "." });
-      sentences(forSpeech(d.look)).forEach((x) => segs.push({ key: "look", text: x }));
+      sentences(forSpeech(d.look, lang)).forEach((x) => segs.push({ key: "look", text: x }));
     }
     return segs;
   }, [w, d, lang, t.look]);
@@ -441,7 +464,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
             }}
             onImage={(r) => {
               track("see_also_image", { work_no: no, id: r.id });
-              setViewer(r);
+              openViewer(r);
             }}
           />
         ) : null}
@@ -591,7 +614,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
         />
       )}
 
-      {viewer && <ImageViewer item={viewer} lang={lang} onClose={() => setViewer(null)} />}
+      {viewer && <ImageViewer item={viewer} lang={lang} onClose={closeViewer} />}
 
       {menu && (
         <Menu
@@ -698,14 +721,29 @@ function SeeAlso({
 
 /** 외부 이미지 크게 보기 — 출처·라이선스 함께 표시. 배경·ESC로 닫기 */
 function ImageViewer({ item, lang, onClose }: { item: Extract<Related, { kind: "image" }>; lang: Lang; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    // 열릴 때 닫기 버튼으로 초점, 닫힐 때 원래 누른 버튼으로 되돌림. Tab은 닫기 버튼과 출처 링크 사이에서만 돎
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab") return;
+      const box = closeRef.current?.closest(".iv");
+      const items = box ? Array.from(box.querySelectorAll<HTMLElement>("a[href], button")) : [];
+      if (!items.length) return;
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : i === items.length - 1 ? 0 : i + 1;
+      e.preventDefault();
+      items[next].focus();
+    };
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      opener?.focus?.();
     };
   }, [onClose]);
   return (
@@ -727,7 +765,7 @@ function ImageViewer({ item, lang, onClose }: { item: Extract<Related, { kind: "
           </span>
         </figcaption>
       </figure>
-      <button className="iv-x" onClick={onClose} aria-label={lang === "ko" ? "닫기" : "Close"}>
+      <button ref={closeRef} className="iv-x" onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label={lang === "ko" ? "닫기" : "Close"}>
         ✕
       </button>
     </div>
