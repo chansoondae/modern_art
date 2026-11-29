@@ -7,16 +7,22 @@ export type Seg = { key: string | null; text: string };
 
 /** 화면 문장을 음성 합성기가 자연스럽게 읽도록 다듬기 */
 /** 화면 글자는 그대로 두고, 국문 음성으로만 바꿔 읽을 표기 (작품 속 서명·날짜 등) */
-const SAY_KO: [RegExp, string][] = [
+const SAY_KO: [RegExp, string | ((m: string, ...g: string[]) => string)][] = [
   [/F\. VALLOTTON 05/g, "에프 발로통 공오"],
   [/1892 F\. Hodler/g, "1892 에프 호들러"],
   [/HR 17/g, "에이치알 십칠"],
   [/(^|[^\d])3-20(?!\d)/g, "$1삼 이십"],
   [/K 56/g, "케이 오십육"],
+  // 로마 숫자: 제목 끝의 I·II·VIII 등 (예: 〈걷는 사람 I〉, 〈베니스의 여인 VIII〉)를 아라비아 숫자로
+  [/ (VIII|VII|VI|IV|V|III|II|I)(?=[〉,.\s]|$)/g, (_: string, r: string) => " " + ROMAN[r]],
 ];
+const ROMAN: Record<string, string> = { I: "1", II: "2", III: "3", IV: "4", V: "5", VI: "6", VII: "7", VIII: "8" };
 
 export function forSpeech(t: string, lang?: Lang) {
-  if (lang === "ko") for (const [re, say] of SAY_KO) t = t.replace(re, say);
+  if (lang === "ko") for (const [re, say] of SAY_KO) t = t.replace(re, say as string);
+  // 영문: “no. 13”의 마침표에서 문장이 끊기지 않도록
+  if (lang === "en") t = t.replace(/\bDr\.\s+/g, "Doctor ");
+  if (lang === "en") t = t.replace(/\b(N|n)o(s?)\.\s*(?=\d)/g, (_m, n, s) => (n === "N" ? "N" : "n") + (s ? "umbers " : "umber "));
   return t
     .replace(/[〈〉《》‘’“”「」『』]/g, "")
     // 이니셜 뒤 마침표(F. Hodler)에서 문장이 끊기지 않도록
@@ -27,6 +33,7 @@ export function forSpeech(t: string, lang?: Lang) {
     .replace(/\s*[—–]\s*/g, ", ")
     .replace(/·/g, ", ")
     .replace(/\(([^)]*)\)/g, ", $1, ")
+    .replace(/\s+,/g, ",")
     .replace(/\s*,\s*(,\s*)+/g, ", ")
     .replace(/,\s*([.?!])/g, "$1")
     .replace(/\s{2,}/g, " ")
@@ -35,7 +42,8 @@ export function forSpeech(t: string, lang?: Lang) {
 
 /** 문장 단위로 쪼개기 — 크롬의 ‘긴 문장 15초 후 끊김’을 피하고 읽는 위치를 표시하기 위함 */
 export function sentences(t: string) {
-  return t.split(/(?<=[.?!])\s+/).filter(Boolean);
+  // 정규식 뒤돌아보기(lookbehind)를 쓰지 않음 — iOS 16.3 이하 Safari에서는 문법 오류로 앱 전체가 멈춤
+  return (t.match(/[^.?!]+(?:[.?!]+["'”’)]*|$)/g) ?? []).map((x) => x.trim()).filter(Boolean);
 }
 
 function pickVoice(lang: Lang) {

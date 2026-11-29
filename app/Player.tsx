@@ -290,8 +290,8 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
         key: null,
         text:
           lang === "ko"
-            ? forSpeech(`${w.no}번. ${w.artist.ko}, ${w.title.ko}.`)
-            : forSpeech(`Number ${w.no}. ${w.title.en}, by ${w.artist.en}.`),
+            ? forSpeech(`${w.no}번. ${w.artist.ko}, ${w.title.ko}.`, "ko")
+            : forSpeech(`Number ${w.no}. ${w.title.en}, by ${w.artist.en}.`, "en"),
       },
     ];
     d.t.forEach((p, i) => sentences(forSpeech(p, lang)).forEach((x) => segs.push({ key: `p${i}`, text: x })));

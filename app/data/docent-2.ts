@@ -26,7 +26,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "1915년 1월, 호들러는 연인 발랑틴 고데다렐을 암으로 잃었습니다. 그는 그녀가 병들어 숨을 거두기까지의 모습을 수십 점의 그림과 드로잉으로 남겼습니다. 사랑하는 사람의 죽음을 끝까지 지켜본 기록입니다. 그리고 같은 해, 다시 산을 그렸습니다.",
-        "푸른 산 하나가 화면을 거의 다 차지합니다. 아래쪽은 하얀 안개 띠가 산자락을 지웠고, 위로는 연한 노란빛 하늘이 깔렸습니다. 그래서 산이 땅에 붙어 있지 않고 구름 위로 떠오른 것처럼 보입니다. 바위도 나무도 사라지고 남은 것은 윤곽과 푸른색의 겹뿐입니다.",
+        "푸른 산 하나가 화면을 거의 다 차지합니다. 아래쪽은 하얀 안개 띠가 산자락을 지웠고, 위로는 연한 노란빛 하늘이 깔렸습니다. 그래서 산이 땅에 붙어 있지 않고 구름 위로 떠오른 것처럼 보입니다. 바위도 나무도 사라지고 남은 것은 윤곽과 푸른색의 겹뿐입니다. 이렇게 대상을 알아볼 수 있는 최소한까지 덜어 내는 과정을 ‘단순화’라고 하는데, 그 끝에 ‘추상’이 있습니다.",
         "호들러가 여름마다 머물던 발레주 몬타나에서 본 산입니다. 풍경이 점점 단순해져 추상에 가까워지던 말년, 그는 3년 뒤 세상을 떠났습니다.",
       ],
       look: "산 아래 안개 띠를 손으로 가린다고 상상해 보세요. 그 띠가 산을 하늘로 띄우고 있다는 걸 알 수 있습니다.",
@@ -34,7 +34,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "In January 1915 Hodler lost his companion Valentine Godé-Darel to cancer. He recorded her illness and death in dozens of paintings and drawings — a record of watching a loved one die, to the very end. That same year, he painted the mountains again.",
-        "A single blue mountain fills nearly the whole canvas. Below, a band of white mist erases its foot; above lies a pale yellow sky, so the mountain seems not to rest on the ground but to rise above the clouds. Rocks and trees are gone; only outline and layers of blue remain.",
+        "A single blue mountain fills nearly the whole canvas. Below, a band of white mist erases its foot; above lies a pale yellow sky, so the mountain seems not to rest on the ground but to rise above the clouds. Rocks and trees are gone; only outline and layers of blue remain. Stripping a subject down to the bare minimum needed to recognise it is called simplification — and at its end lies abstraction.",
         "This is the view from Montana in the Valais, where Hodler spent his summers. In these last years his landscapes grew ever simpler, close to abstraction. He died three years later.",
       ],
       look: "Imagine covering the band of mist with your hand. You'll see it is what lifts the mountain into the sky.",
@@ -80,7 +80,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "오스카 코코슈카는 이 그림을 그린 이듬해부터 작곡가 말러의 미망인 알마 말러와 격정적인 사랑에 빠졌습니다. 그녀가 떠난 뒤 그는 알마를 실물 크기로 본뜬 인형을 주문해 함께 오페라에 데려갔다는 일화까지 남겼습니다. 빈 미술계의 악명 높은 반항아였지요.",
-        "1911년 스물다섯의 그가 400년 전 뒤러의 판화 〈기사, 죽음, 악마〉를 다시 그렸습니다. 다만 악마 자리에 천사를 넣었습니다. 오른쪽에 붉은 깃털을 단 기사가 말을 타고, 왼쪽에서 천사가 한 팔을 높이 들어 어딘가를 가리킵니다. 그리고 왼쪽 아래 어둠 속에 해골 같은 얼굴이 숨어 있습니다.",
+        "1911년 스물다섯의 그가 400년 전 뒤러의 판화 〈기사, 죽음, 악마〉를 다시 그렸습니다. 다만 악마 자리에 천사를 넣었습니다. 오른쪽에 붉은 깃털을 단 기사가 말을 타고, 왼쪽에서 천사가 한 팔을 높이 들어 어딘가를 가리킵니다. 그리고 왼쪽 아래 어둠 속에 해골 같은 얼굴이 숨어 있습니다. 형태를 일그러뜨리고 색을 격렬하게 써서 내면의 감정을 드러내는 이런 그림을 ‘표현주의’라고 합니다.",
         "모든 형상이 짙은 초록 속 물감 조각으로 녹아들어, 처음엔 무엇이 그려졌는지 잘 보이지 않습니다. 천사의 손짓을 따라가면, 그 길 끝에 죽음이 서 있습니다.",
       ],
       look: "왼쪽 아래 어둠 속에서 해골 얼굴을 찾아보세요. 찾고 나면 천사의 손짓이 다르게 보입니다.",
@@ -88,7 +88,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "The year after this painting, Oskar Kokoschka began a tempestuous affair with Alma Mahler, the composer's widow. After she left him he commissioned a life-size doll in her likeness — and reportedly took it to the opera. He was Vienna's notorious enfant terrible.",
-        "In 1911, aged twenty-five, he reworked Dürer's engraving Knight, Death and the Devil, made four centuries earlier — but put an angel where the devil had been. On the right a knight with a red plume sits on his horse; on the left an angel raises an arm high, pointing somewhere. And in the darkness at lower left a skull-like face lies hidden.",
+        "In 1911, aged twenty-five, he reworked Dürer's engraving Knight, Death and the Devil, made four centuries earlier — but put an angel where the devil had been. On the right a knight with a red plume sits on his horse; on the left an angel raises an arm high, pointing somewhere. And in the darkness at lower left a skull-like face lies hidden. Distorting form and using colour violently to reveal inner feeling like this is called Expressionism.",
         "Every figure melts into patches of paint within the deep green, so at first it is hard to see what is there. Follow the angel's gesture, and at the end of the road stands death.",
       ],
       look: "Find the skull in the darkness at lower left. Once you do, the angel's gesture looks different.",
@@ -116,7 +116,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "키르히너는 자기 작품의 제작 연도를 일부러 앞당겨 적은 것으로 유명합니다. 새로운 양식을 자기가 먼저 시작했다는 것을 보여 주고 싶었던 거지요. 미술사가들은 지금도 그의 연도를 하나하나 따져 봅니다.",
-        "그런 그가 직접 남긴 기록이 왼쪽 아래 귀퉁이의 작은 손글씨입니다. 1935년 이 그림을 쿤스트하우스 취리히에 기증하면서 써 넣은 것으로 보입니다. 호숫가 테라스에서 검은 옷의 남자가 먼 곳을 가리키고, 연분홍 옷의 여인이 그쪽을 봅니다. 아이는 장난감 배를 띄우고, 검은 개가 어슬렁거립니다. 호수에는 스위스 국기를 단 증기선이 떠 있습니다.",
+        "그런 그가 직접 남긴 기록이 왼쪽 아래 귀퉁이의 작은 손글씨입니다. 1935년 이 그림을 쿤스트하우스 취리히에 기증하면서 써 넣은 것으로 보입니다. 호숫가 테라스에서 검은 옷의 남자가 먼 곳을 가리키고, 연분홍 옷의 여인이 그쪽을 봅니다. 아이는 장난감 배를 띄우고, 검은 개가 어슬렁거립니다. 호수에는 스위스 국기를 단 증기선이 떠 있습니다. 이렇게 굵은 윤곽선으로 색면을 가두는 방식을 ‘클루아조니즘’이라고 합니다. 칸막이 사이에 유약을 채우는 칠보 공예에서 따온 이름입니다.",
         "인물마다 초록 윤곽선을 둘러 오려 붙인 듯 또렷합니다. 베를린의 불안한 거리를 그리던 화가가 다보스에 정착한 뒤 그린, 느긋한 스위스의 일요일입니다.",
       ],
       look: "인물들을 둘러싼 초록 윤곽선을 따라가 보세요. 배경과 인물을 갈라 장면을 포스터처럼 선명하게 만듭니다.",
@@ -124,7 +124,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "Kirchner was notorious for backdating his own works — he wanted to show he had started new styles first. Art historians still check his dates one by one.",
-        "A record he did leave honestly is the small handwriting in the bottom left corner, apparently added when he gave this painting to the Kunsthaus Zürich in 1935. On a lakeside terrace a man in black points into the distance; a woman in pale pink looks that way. A child floats a toy boat, a black dog wanders, and a steamer flying the Swiss flag crosses the lake.",
+        "A record he did leave honestly is the small handwriting in the bottom left corner, apparently added when he gave this painting to the Kunsthaus Zürich in 1935. On a lakeside terrace a man in black points into the distance; a woman in pale pink looks that way. A child floats a toy boat, a black dog wanders, and a steamer flying the Swiss flag crosses the lake. Enclosing areas of colour within bold outlines like this is called cloisonnism, after cloisonné enamel, where colour is poured between metal partitions.",
         "Every figure is outlined in green, crisp as a cut-out. A relaxed Swiss Sunday, painted by the man who had once depicted the anxious streets of Berlin, after he settled in Davos.",
       ],
       look: "Trace the green outlines around the figures. They separate people from background and make the scene as clear as a poster.",
@@ -152,7 +152,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "1914년 4월, 튀니지를 함께 여행한 파울 클레는 일기에 이렇게 썼습니다. “색이 나를 사로잡았다. 나와 색은 하나다. 나는 화가다.” 그 여행의 동반자가 바로 아우구스트 마케였습니다.",
-        "마케는 1913년 가을부터 스위스 툰 호숫가 힐터핑엔에 살았고, 튀니지에서 돌아와 이 그림을 그렸습니다. 왼쪽에 낙타, 가운데 흑백 얼룩소, 아래에 엎드린 소 한 마리. 둘레로 야자수와 선인장, 짙은 숲이 투명한 색 조각으로 겹칩니다. 유럽의 소와 아프리카의 낙타가 한 풀밭에 있는, 어디에도 없는 낙원입니다.",
+        "마케는 1913년 가을부터 스위스 툰 호숫가 힐터핑엔에 살았고, 튀니지에서 돌아와 이 그림을 그렸습니다. 왼쪽에 낙타, 가운데 흑백 얼룩소, 아래에 엎드린 소 한 마리. 둘레로 야자수와 선인장, 짙은 숲이 투명한 색 조각으로 겹칩니다. 유럽의 소와 아프리카의 낙타가 한 풀밭에 있는, 어디에도 없는 낙원입니다. 마케는 칸딘스키, 프란츠 마르크와 함께 독일 표현주의 그룹 ‘청기사’에서 활동했습니다.",
         "그해 여름 전쟁이 터졌고, 마케는 9월 프랑스 전선에서 스물일곱 살로 전사했습니다. 이 밝은 색은 그가 남긴 마지막 봄입니다.",
       ],
       look: "삼각형 색 조각이 겹친 부분을 찾아보세요. 겹친 자리마다 새 색이 생겨, 화면 전체가 빛나는 유리처럼 보입니다.",
@@ -160,7 +160,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "In April 1914, on a trip to Tunisia, Paul Klee wrote in his diary: 'Colour has taken possession of me. Colour and I are one. I am a painter.' His travelling companion was August Macke.",
-        "Macke had been living at Hilterfingen on Lake Thun since autumn 1913, and painted this after returning from Tunisia. A camel on the left, a black-and-white cow in the middle, another lying below; palms, cacti and dark woods overlap around them in translucent patches of colour. A European cow and an African camel in one meadow: a paradise that exists nowhere.",
+        "Macke had been living at Hilterfingen on Lake Thun since autumn 1913, and painted this after returning from Tunisia. A camel on the left, a black-and-white cow in the middle, another lying below; palms, cacti and dark woods overlap around them in translucent patches of colour. A European cow and an African camel in one meadow: a paradise that exists nowhere. Macke belonged to the German Expressionist group Der Blaue Reiter (The Blue Rider), with Kandinsky and Franz Marc.",
         "That summer war broke out, and in September Macke was killed on the French front, aged twenty-seven. These bright colours are the last spring he left behind.",
       ],
       look: "Find where the triangular patches overlap. Each overlap creates a new colour, so the surface glows like glass.",
@@ -173,7 +173,7 @@ export const docent2: Record<number, Docent> = {
         "검은 단발머리 소녀의 얼굴이 초록, 파랑, 분홍의 색면으로 나뉘었습니다. 어깨와 팔에는 노랑과 빨강의 줄무늬가, 주위에는 짙은 붉은 선이 거칠게 그어졌고, 왼쪽 아래에는 노란 꽃이 피었습니다. 뮐러와 동료들은 다보스의 키르히너를 찾아가 함께 지내며 그림을 배웠습니다.",
         "50번과 51번 키르히너 그림과 비교해 보면, 스승에게서 배운 강렬한 색이 제자의 손에서 더 거칠고 빠른 붓질로 바뀐 것이 보입니다. 짧은 생애가 남긴 속도입니다.",
       ],
-      look: "50번, 51번 키르히너 작품과 색 쓰는 방식을 비교해 보세요. 배운 것과 새로 더한 것이 함께 보입니다.",
+      look: "소녀의 얼굴에서 초록, 파랑, 분홍이 나뉘는 경계를 따라가 보세요. 얼굴 하나가 세 가지 빛으로 나뉘어 있습니다.",
     },
     en: {
       t: [
@@ -181,7 +181,7 @@ export const docent2: Record<number, Docent> = {
         "The face of a girl with a black bob is divided into planes of green, blue and pink; yellow and red stripes run over her shoulders and arms, dark red lines are slashed around her, and a yellow flower blooms at lower left. Müller and his friends visited Kirchner in Davos, stayed with him and learned to paint alongside him.",
         "Compared with Kirchner's pictures (nos. 50 and 51), you can see how the master's vivid colour became rougher, faster brushwork in the pupil's hand — the speed of a short life.",
       ],
-      look: "Compare the use of colour with Kirchner's nos. 50 and 51: what was learned, and what was added.",
+      look: "Trace the borders where green, blue and pink divide the girl's face. One face is split into three lights.",
     },
   },
   54: {
@@ -209,7 +209,7 @@ export const docent2: Record<number, Docent> = {
         "탁자 위에 왼쪽부터 짙은 갈색 기타, 유리잔, 초록 과일이 담긴 흰 그릇, 악보 같은 종이가 놓였습니다. 뒤로는 빨강과 하늘색, 청록의 띠가 벽처럼 섰습니다. 기타 몸통은 옆에서 본 모양인데 소리구멍은 정면에서 본 듯하고, 유리잔은 위에서 본 입구와 옆에서 본 몸통이 한 윤곽에 겹칩니다. 여러 시점을 한 화면에 합치는 이것이 ‘종합적 입체주의’입니다.",
         "같은 1924년, 피카소는 발레 무대 장치를 디자인하며 고전풍 인물화도 그리고 있었습니다. 전혀 다른 두 언어를 동시에 쓰던 화가의 한 장면입니다.",
       ],
-      look: "유리잔을 보세요. 위에서 본 입구와 옆에서 본 몸통이 한 윤곽 안에 함께 들어 있습니다.",
+      look: "빨간 벽과 하늘색 띠가 만나는 곳을 보세요. 평평한 색면들이 겹치는 순서만으로 앞뒤 공간을 만들어 냅니다.",
     },
     en: {
       t: [
@@ -217,7 +217,7 @@ export const docent2: Record<number, Docent> = {
         "On the table, from the left: a dark brown guitar, a glass, a white bowl of green fruit, a sheet like music; behind them, bands of red, sky blue and teal stand like a wall. The guitar's body is seen from the side, its sound hole from the front; the glass combines a rim seen from above with a body seen from the side. Combining viewpoints in one picture like this is Synthetic Cubism.",
         "In the same year, 1924, Picasso was designing ballet sets and painting classical-style figures too — a painter writing in two entirely different languages at once.",
       ],
-      look: "Look at the glass: a rim seen from above and a body seen from the side share one outline.",
+      look: "Look where the red wall meets the sky-blue band. Flat planes of colour create front and back purely by the order in which they overlap.",
     },
   },
   56: {
@@ -242,7 +242,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "1961년, 조르주 브라크는 살아 있는 화가로는 처음으로 루브르 박물관에서 전시를 열었습니다. 그런데 그가 처음 배운 일은 그림이 아니라 집 칠하기였습니다. 아버지와 할아버지가 장식 도장공이었고, 브라크도 붓으로 나무결과 대리석 무늬를 흉내 내는 기술부터 익혔습니다.",
-        "그 솜씨를 이 그림에서 찾아보세요. 아래쪽 회백색 벽난로의 표면이 대리석처럼 얼룩져 있습니다. 그 선반 위에 기타, 초록 포도가 담긴 과일 그릇, 종이와 책이 겹쳐 놓였습니다. 화면은 어두운 갈색, 검정, 초록으로 가라앉아 있고, 사물들은 곡선을 그리며 서로 포개집니다.",
+        "그 솜씨를 이 그림에서 찾아보세요. 아래쪽 회백색 벽난로의 표면이 대리석처럼 얼룩져 있습니다. 그 선반 위에 기타, 초록 포도가 담긴 과일 그릇, 종이와 책이 겹쳐 놓였습니다. 화면은 어두운 갈색, 검정, 초록으로 가라앉아 있고, 사물들은 곡선을 그리며 서로 포개집니다. 이렇게 실제 재료처럼 보이게 속이는 그림 기법을 ‘트롱프뢰유’, 우리말로 ‘눈속임 그림’이라고 합니다.",
         "피카소와 함께 입체주의를 만든 지 20년. 1920년대의 브라크는 벽난로와 작은 탁자를 소재로 연작을 그리며, 엄격한 분석 대신 차분하고 따뜻한 화면을 택했습니다.",
       ],
       look: "왼쪽 아래 벽난로 표면의 얼룩무늬를 가까이서 보세요. 붓으로 그린 대리석입니다.",
@@ -250,7 +250,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "In 1961 Georges Braque became the first living painter to have an exhibition at the Louvre. Yet the first trade he learned was house painting: his father and grandfather were decorators, and Braque began by learning to imitate wood grain and marble with a brush.",
-        "Find that skill here. The off-white mantelpiece below is mottled like marble. On its shelf a guitar, a bowl of green grapes, papers and a book overlap. The picture settles into dark browns, black and green, and objects fold over one another in curves.",
+        "Find that skill here. The off-white mantelpiece below is mottled like marble. On its shelf a guitar, a bowl of green grapes, papers and a book overlap. The picture settles into dark browns, black and green, and objects fold over one another in curves. Painting that tricks the eye into seeing a real material like this is called trompe-l'œil.",
         "Twenty years after inventing Cubism with Picasso, the Braque of the 1920s painted series on mantelpieces and small tables, choosing calm, warm surfaces over strict analysis.",
       ],
       look: "Look closely at the mottled mantelpiece at lower left. It is marble painted with a brush.",
@@ -314,7 +314,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "파울 클레는 화가가 되기 전 바이올린 연주자였고, 베른 시립 오케스트라에서 연주하기도 했습니다. 그리고 아들 펠릭스를 위해 광대, 유령, 악마 같은 손 인형을 50점 가까이 직접 만들어 주었습니다. 이 광대도 그 인형 극장의 친척처럼 보입니다.",
-        "검붉은 바탕은 물감을 여러 겹 올려 거칠게 일어난 표면입니다. 그 위에 가는 붉은 선으로 둥근 얼굴, 뾰족한 고깔모자, 양옆에 늘어진 술 장식이 그려졌습니다. 오른쪽에는 집과 화살표 같은 기호가, 아래에는 작은 십자가가 떠 있습니다. 클레는 1920년 이렇게 썼습니다. “예술은 보이는 것을 재현하는 것이 아니라 보이게 만드는 것이다.”",
+        "검붉은 바탕은 물감을 여러 겹 올려 거칠게 일어난 표면입니다. 그 위에 가는 붉은 선으로 둥근 얼굴, 뾰족한 고깔모자, 양옆에 늘어진 술 장식이 그려졌습니다. 오른쪽에는 집과 화살표 같은 기호가, 아래에는 작은 십자가가 떠 있습니다. 클레는 1920년 이렇게 썼습니다. “예술은 보이는 것을 재현하는 것이 아니라 보이게 만드는 것이다.” 클레는 이런 그림을 그리는 일을 ‘선을 산책시키는 것’이라고 표현했습니다. 미리 정하지 않고 선이 가는 대로 따라가며 형태를 찾는다는 뜻입니다.",
         "독일 바우하우스에서 가르치던 1927년의 그림입니다. 몇 개의 선으로 조립한 얼굴이, 제목처럼 깊은 어둠 속에서 우리를 봅니다.",
       ],
       look: "바탕을 비스듬히 보세요. 거친 물감 표면 때문에 얼굴 선이 긁어서 낸 자국처럼 보입니다.",
@@ -322,7 +322,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "Before becoming a painter Paul Klee was a violinist who played with Bern's city orchestra. He also made nearly fifty hand puppets for his son Felix — clowns, ghosts, devils. This clown looks like a relative from that puppet theatre.",
-        "The dark red ground is built up in many layers into a rough surface, with a round face, pointed cap and dangling tassels drawn in thin red lines; signs like a house and arrows float on the right, a small cross below. In 1920 Klee wrote: 'Art does not reproduce the visible, but makes visible.'",
+        "The dark red ground is built up in many layers into a rough surface, with a round face, pointed cap and dangling tassels drawn in thin red lines; signs like a house and arrows float on the right, a small cross below. In 1920 Klee wrote: 'Art does not reproduce the visible, but makes visible.' Klee called drawing like this ‘taking a line for a walk’ — following where the line goes, rather than planning the form in advance.",
         "Painted in 1927 while he was teaching at the Bauhaus in Germany, this face assembled from a few lines looks at us out of deep darkness, as the title says.",
       ],
       look: "Look at the ground from an angle. The rough paint makes the lines look scratched in.",
@@ -332,18 +332,18 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "1939년 한 해 동안 클레는 1,200점이 넘는 작품을 만들었습니다. 평생 가장 많이 그린 해였습니다. 피부와 장기가 굳어 가는 병에 걸린 지 4년째, 그는 남은 시간과 싸우듯 그렸습니다.",
-        "주황 바탕 위에 커다란 베이지색 형상이 서 있습니다. 주황 선으로 나뉜 조각들이 맞물려 나무 같기도, 웅크린 거인 같기도 합니다. 그리고 왼쪽 아래 구석에 막대기 같은 작은 사람 하나가 서 있습니다. 이 작은 인물이 사냥꾼일까요? 그렇다면 그는 이 거대한 나무 앞에서 너무 작습니다. 둘레에는 초록과 하늘색의 둥근 형태들이 떠 있습니다.",
+        "주황 바탕 위에 커다란 베이지색 형상이 서 있습니다. 주황 선으로 나뉜 조각들이 맞물려 나무 같기도, 웅크린 거인 같기도 합니다. 그리고 왼쪽 아래 구석에 막대기 같은 작은 사람 하나가 서 있습니다. 이 작은 인물이 사냥꾼일까요? 그렇다면 그는 이 거대한 나무 앞에서 너무 작습니다. 둘레에는 초록과 하늘색의 둥근 형태들이 떠 있습니다. 어린이 그림이나 옛 문명의 미술처럼 꾸밈없고 원초적인 표현에서 힘을 얻는 경향을 ‘원시주의’라고 합니다.",
         "말년의 클레는 선이 굵어지고 형태가 단순해졌습니다. 아이 그림처럼 보이지만, 수십 년의 훈련 끝에 도달한 단순함입니다.",
       ],
-      look: "왼쪽 아래 구석의 작은 사람을 찾아보세요. 그를 찾고 나면 큰 형상이 더 크게 보입니다.",
+      look: "주황 선 하나를 골라 어디서 시작해 어디로 이어지는지 따라가 보세요. 큰 형상 전체가 선 몇 가닥으로 엮여 있습니다.",
     },
     en: {
       t: [
         "In 1939 Klee made more than 1,200 works — the most of any year in his life. Four years into an illness that was stiffening his skin and organs, he painted as if racing against time.",
-        "On an orange ground stands a large beige form whose pieces, divided by orange lines, interlock like a tree or a crouching giant. And in the bottom left corner stands a tiny stick-like person. Is this the hunter? If so, he is very small before this huge tree. Rounded shapes in green and sky blue float around them.",
+        "On an orange ground stands a large beige form whose pieces, divided by orange lines, interlock like a tree or a crouching giant. And in the bottom left corner stands a tiny stick-like person. Is this the hunter? If so, he is very small before this huge tree. Rounded shapes in green and sky blue float around them. Drawing strength from the unpolished, elemental expression of children's art or ancient cultures is called primitivism.",
         "In his last years Klee's lines thickened and his forms simplified. It looks like a child's drawing, but it is a simplicity reached after decades of training.",
       ],
-      look: "Find the little person in the bottom left corner. Once you do, the big form looks even bigger.",
+      look: "Pick one orange line and follow where it starts and where it goes. The whole large form is woven from a few lines.",
     },
   },
   63: {
@@ -368,7 +368,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "1995년부터 스위스 50프랑 지폐에는 소피 토이버-아르프의 얼굴이 실렸습니다. 지폐에 오른 몇 안 되는 여성 예술가입니다. 그녀는 화가이자 직물 디자이너, 무용수, 인형 제작자, 건축 실내 디자이너였습니다.",
-        "세로로 긴 세 화면이 나란히 걸렸습니다. 세 화면 모두 맨 위에 뒤집힌 삼각형이 있고, 그 아래로 갈색, 베이지, 파랑, 검정의 띠가 가로세로로 맞물립니다. 같은 규칙인데 색의 배치만 조금씩 바뀝니다. 토이버는 1916년부터 취리히 공예학교에서 직물을 가르쳤습니다. 실을 엮는 격자의 질서가 그대로 그림의 질서가 되었습니다.",
+        "세로로 긴 세 화면이 나란히 걸렸습니다. 세 화면 모두 맨 위에 뒤집힌 삼각형이 있고, 그 아래로 갈색, 베이지, 파랑, 검정의 띠가 가로세로로 맞물립니다. 같은 규칙인데 색의 배치만 조금씩 바뀝니다. 토이버는 1916년부터 취리히 공예학교에서 직물을 가르쳤습니다. 실을 엮는 격자의 질서가 그대로 그림의 질서가 되었습니다. 삼각형과 사각형 같은 기본 도형과 색만으로 화면을 짜는 미술을 ‘기하학적 추상’이라고 합니다.",
         "1958년 이 그림을 쿤스트하우스에 기증한 사람은 남편 한스 아르프입니다. 1943년 아내를 사고로 잃은 뒤, 그는 평생 그녀의 작업을 알리는 데 힘썼습니다.",
       ],
       look: "세 화면 맨 위의 삼각형을 먼저 비교하고, 그 아래 파란 띠가 어디로 옮겨 가는지 따라가 보세요.",
@@ -376,7 +376,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "From 1995 Sophie Taeuber-Arp's face appeared on the Swiss 50-franc note — one of very few women artists ever to appear on a banknote. She was a painter, textile designer, dancer, puppet-maker and interior designer.",
-        "Three tall panels hang side by side, each topped by an inverted triangle, with bands of brown, beige, blue and black interlocking below. Same rule; only the colours shift. From 1916 Taeuber taught textiles at the Zurich school of applied arts, and the order of the woven grid became the order of her paintings.",
+        "Three tall panels hang side by side, each topped by an inverted triangle, with bands of brown, beige, blue and black interlocking below. Same rule; only the colours shift. From 1916 Taeuber taught textiles at the Zurich school of applied arts, and the order of the woven grid became the order of her paintings. Art built only from basic shapes such as triangles and rectangles, and colour, is called geometric abstraction.",
         "The person who gave this work to the Kunsthaus in 1958 was her husband Hans Arp. After losing her in an accident in 1943, he spent the rest of his life making her work known.",
       ],
       look: "Compare the triangles at the top of the three panels, then follow where the blue band moves.",
@@ -386,7 +386,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "바실리 칸딘스키는 원래 법학자였습니다. 서른 살에 대학 교수 자리를 제안받았지만 거절하고, 그림을 배우러 뮌헨으로 떠났습니다. 모네의 〈건초 더미〉를 보고 무엇이 그려졌는지보다 색 자체에 압도된 경험이 그를 움직였다고 합니다.",
-        "밝은 바탕 위로 가는 검은 선들이 휙휙 지나가고, 왼쪽 아래 파란 원, 오른쪽 노란 점, 아래 분홍 원이 흩어져 있습니다. 그리고 가운데, 붉은 테두리에 싸인 큰 검은 덩어리가 자리 잡았습니다. 칸딘스키는 색을 들으면 소리가, 소리를 들으면 색이 떠오른다고 말했습니다. 그에게 그림은 눈으로 듣는 음악이었습니다.",
+        "밝은 바탕 위로 가는 검은 선들이 휙휙 지나가고, 왼쪽 아래 파란 원, 오른쪽 노란 점, 아래 분홍 원이 흩어져 있습니다. 그리고 가운데, 붉은 테두리에 싸인 큰 검은 덩어리가 자리 잡았습니다. 칸딘스키는 색을 들으면 소리가, 소리를 들으면 색이 떠오른다고 말했습니다. 그에게 그림은 눈으로 듣는 음악이었습니다. 이렇게 한 감각이 다른 감각을 함께 불러일으키는 현상을 ‘공감각’이라고 합니다.",
         "그는 검정을 모든 소리가 끝난 뒤의 침묵에 견주었습니다. 1921년, 모스크바를 떠나 독일 바우하우스로 가기 직전의 그림입니다.",
       ],
       look: "검은 얼룩 둘레의 붉은 테두리를 보세요. 검정이 바탕과 바로 맞닿지 않도록 붉은빛이 한 겹 감싸고 있습니다.",
@@ -394,7 +394,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "Wassily Kandinsky was originally a lawyer. At thirty he turned down a university professorship and left for Munich to study painting — moved, it is said, by seeing Monet's Haystacks and being overwhelmed less by the subject than by colour itself.",
-        "Thin black lines sweep across a light ground; a blue circle lies at lower left, a yellow dot at right, a pink circle below. And in the middle, wrapped in a red halo, sits a large black mass. Kandinsky said colours made him hear sounds and sounds made him see colours. For him painting was music for the eyes.",
+        "Thin black lines sweep across a light ground; a blue circle lies at lower left, a yellow dot at right, a pink circle below. And in the middle, wrapped in a red halo, sits a large black mass. Kandinsky said colours made him hear sounds and sounds made him see colours. For him painting was music for the eyes. One sense triggering another like this is called synaesthesia.",
         "He likened black to the silence after every sound has ended. This was painted in 1921, just before he left Moscow for the Bauhaus in Germany.",
       ],
       look: "Look at the red halo around the black spot. A layer of red keeps the black from touching the ground directly.",
@@ -404,7 +404,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "콘스탄틴 브랑쿠시는 1903년 루마니아를 떠나 상당 부분을 걸어서 파리까지 갔다고 전해집니다. 몇 해 뒤 로댕의 작업실에 들어갔지만 한 달 남짓 만에 나왔습니다. “큰 나무 그늘에서는 아무것도 자라지 않는다”면서요.",
-        "그리고 로댕과 정반대로, 덜어 내는 쪽으로 걸었습니다. 달걀처럼 매끈한 금빛 머리가 옆으로 누웠습니다. 감은 눈과 입술은 표면이 살짝 꺼진 자리로만 남았고, 오른쪽 뒤통수에만 머리카락 결이 가늘게 새겨졌습니다. 브랑쿠시는 같은 잠든 얼굴을 대리석, 석고, 청동으로 거듭 만들며 점점 단순하게 다듬었습니다.",
+        "그리고 로댕과 정반대로, 덜어 내는 쪽으로 걸었습니다. 달걀처럼 매끈한 금빛 머리가 옆으로 누웠습니다. 감은 눈과 입술은 표면이 살짝 꺼진 자리로만 남았고, 오른쪽 뒤통수에만 머리카락 결이 가늘게 새겨졌습니다. 브랑쿠시는 같은 잠든 얼굴을 대리석, 석고, 청동으로 거듭 만들며 점점 단순하게 다듬었습니다. 브랑쿠시는 “실재하는 것은 겉모습이 아니라 사물의 본질”이라고 말했습니다. 대상을 그 본질만 남도록 줄여 가는 이런 조각을 ‘추상 조각’이라고 합니다.",
         "훗날 그의 다른 조각 〈공간 속의 새〉는 미국 세관에서 ‘예술품이 아니라 금속 덩어리’라며 관세가 매겨졌고, 재판 끝에 예술로 인정받았습니다. 이 매끈함은 그만큼 새로웠습니다.",
       ],
       look: "조각 주위를 천천히 돌아보세요. 거울처럼 광을 낸 표면에 전시장의 빛과 우리 모습이 미끄러지듯 비칩니다.",
@@ -412,7 +412,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "Constantin Brancusi is said to have left Romania in 1903 and travelled much of the way to Paris on foot. A few years later he joined Rodin's studio — and left after about a month, remarking that nothing grows in the shade of great trees.",
-        "Then he went in the opposite direction from Rodin: towards taking away. A golden head, smooth as an egg, lies on its side; the closed eyes and lips are only slight hollows, and fine strands of hair are incised only at the back on the right. Brancusi made this sleeping face again and again in marble, plaster and bronze, simplifying each time.",
+        "Then he went in the opposite direction from Rodin: towards taking away. A golden head, smooth as an egg, lies on its side; the closed eyes and lips are only slight hollows, and fine strands of hair are incised only at the back on the right. Brancusi made this sleeping face again and again in marble, plaster and bronze, simplifying each time. Brancusi said: ‘What is real is not the external form, but the essence of things.’ Sculpture that reduces a subject to its essence like this is called abstract sculpture.",
         "Later, his Bird in Space was taxed by US customs as 'a lump of metal, not art' — and recognised as art only after a court case. This smoothness was that new.",
       ],
       look: "Walk slowly around it. On the mirror-polished surface, the gallery's light and our reflections slide past.",
@@ -422,7 +422,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "한스 아르프는 독일군 징집을 피하려고 취리히의 독일 영사관에서 미친 척을 했다고 합니다. 서류의 모든 칸에 자기 생년월일만 적고, 그 숫자들을 더해 보이기까지 했다지요. 그는 무사히 풀려났고, 그 장난기는 그대로 다다가 되었습니다.",
-        "1916년 취리히 카바레 볼테르에서 시작된 다다, 아르프는 그 창립 멤버입니다. 이 작품은 벽에 거는 나무 부조입니다. 회색, 분홍, 은빛 반점이 박힌 나무 조각들이 몇 겹으로 포개졌고, 오른쪽 위에는 손가락을 펼친 장갑 같은 형태가 붙었습니다. 아르프는 윤곽을 그리고 목수에게 그대로 잘라 달라고 맡긴 뒤 조립해 칠했습니다.",
+        "1916년 취리히 카바레 볼테르에서 시작된 다다, 아르프는 그 창립 멤버입니다. 이 작품은 벽에 거는 나무 부조입니다. 회색, 분홍, 은빛 반점이 박힌 나무 조각들이 몇 겹으로 포개졌고, 오른쪽 위에는 손가락을 펼친 장갑 같은 형태가 붙었습니다. 아르프는 윤곽을 그리고 목수에게 그대로 잘라 달라고 맡긴 뒤 조립해 칠했습니다. 아르프는 종이 조각을 떨어뜨려 놓인 대로 붙이는 실험도 했습니다. 이렇게 작가의 의도 대신 우연에 맡기는 방법을 ‘우연의 법칙’이라고 불렀습니다.",
         "작가의 손재주를 뽐내는 대신, 형태가 저절로 생겨나듯 두는 것. 그것이 아르프가 찾은 다다의 방식이었습니다. 5부는 이렇게, 전쟁이 무너뜨린 세계를 비웃는 웃음에서 시작합니다.",
       ],
       look: "옆으로 비스듬히 서서 보세요. 겹친 나무판의 두께가 작은 그림자를 만들어 평면이 입체가 됩니다.",
@@ -430,7 +430,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "To avoid being drafted into the German army, Hans Arp reportedly feigned madness at the German consulate in Zurich — writing his date of birth in every box on the form, then adding up the numbers. He was released, and that mischief went straight into Dada.",
-        "Dada began at Zurich's Cabaret Voltaire in 1916, and Arp was a founding member. This is a wooden relief for the wall: pieces of wood painted grey, pink and silver-speckled, layered several deep, with a glove-like shape with spread fingers at upper right. Arp drew the outlines, had a carpenter cut them, then assembled and painted them.",
+        "Dada began at Zurich's Cabaret Voltaire in 1916, and Arp was a founding member. This is a wooden relief for the wall: pieces of wood painted grey, pink and silver-speckled, layered several deep, with a glove-like shape with spread fingers at upper right. Arp drew the outlines, had a carpenter cut them, then assembled and painted them. Arp also dropped scraps of paper and glued them where they fell — a method he called working ‘according to the laws of chance’.",
         "Not showing off the artist's skill, but letting forms appear as if by themselves — that was Arp's Dada. Part 5 begins like this, with laughter mocking a world the war had destroyed.",
       ],
       look: "Stand to one side and look at an angle. The stacked boards cast small shadows, turning flat into solid.",
@@ -457,7 +457,7 @@ export const docent2: Record<number, Docent> = {
   69: {
     ko: {
       t: [
-        "카메라 없이 찍은 사진, ‘샤도그래프’라는 이름은 다다의 시인 트리스탄 차라가 크리스티안 샤트의 이름을 따 붙인 것입니다. 1919년 제네바에서 샤트는 인화지 위에 버스표, 실, 천 조각을 올려 빛을 쬐는 실험을 시작했습니다. 이 그림도 바로 그해에 그렸습니다.",
+        "카메라 없이 찍은 사진, ‘샤도그래프’라는 이름은 다다의 시인 트리스탄 차라가 크리스티안 샤트의 이름을 따 붙인 것입니다. 1919년 제네바에서 샤트는 인화지 위에 전차표, 실, 천 조각을 올려 빛을 쬐는 실험을 시작했습니다. 이 그림도 바로 그해에 그렸습니다.",
         "가운데서 소용돌이와 톱니 모양이 빙글빙글 돌고, 위쪽에는 별처럼 터지는 빛이 번집니다. 왼쪽에는 가면 같은 얼굴이, 오른쪽 아래에는 손으로 입가를 가린 남자가 있고, 노란 줄 몇 가닥이 위에서 아래로 늘어졌습니다. 제목처럼 무언가가 한 곳에서 다른 곳으로 옮겨 가는 순간의 에너지입니다.",
         "놀라운 건 그다음입니다. 샤트는 몇 년 뒤 사진처럼 차갑고 매끈한 초상화로 독일 ‘신즉물주의’를 대표하는 화가가 됩니다. 이 소용돌이와 정반대 쪽으로 간 셈입니다.",
       ],
@@ -548,7 +548,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "르네 마그리트에게는 따로 작업실이 없었습니다. 브뤼셀 집 식당 한쪽에 이젤을 세우고, 정장에 넥타이를 맨 채 회사원처럼 정해진 시간에 그렸습니다. 가장 기묘한 그림을 그린 화가가 가장 평범하게 살았던 셈입니다.",
-        "해 질 녘 푸른 하늘 아래 큰 나무 한 그루가 들판에 서 있습니다. 뒤로는 안개 낀 숲, 앞으로는 풀밭과 흰 돌들. 그런데 초승달이 나뭇잎 덩어리 앞, 잎 사이에 떠 있습니다. 달은 나무보다 한참 멀리 있어야 하는데 말이지요. 마그리트가 바꾼 것은 앞과 뒤의 순서 하나뿐입니다.",
+        "해 질 녘 푸른 하늘 아래 큰 나무 한 그루가 들판에 서 있습니다. 뒤로는 안개 낀 숲, 앞으로는 풀밭과 흰 돌들. 그런데 초승달이 나뭇잎 덩어리 앞, 잎 사이에 떠 있습니다. 달은 나무보다 한참 멀리 있어야 하는데 말이지요. 마그리트가 바꾼 것은 앞과 뒤의 순서 하나뿐입니다. 평범한 장면을 아주 사실적으로 그리면서 한 가지만 이상하게 비트는 이런 그림을 ‘마술적 사실주의’라고 부르기도 합니다.",
         "그는 그림을 완성한 뒤 친구 시인들과 모여 제목을 정하곤 했고, 그림과 엉뚱하게 어긋나는 이름을 즐겼습니다. 〈9월 16일〉이 무슨 날인지는 그림 어디에도 나오지 않습니다.",
       ],
       look: "달 주변의 잎사귀를 보세요. 달이 잎을 가리고 있나요, 잎이 달을 가리고 있나요?",
@@ -556,7 +556,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "René Magritte had no studio of his own. He set up his easel in a corner of the dining room at home in Brussels and painted at regular hours in a suit and tie, like an office worker. The painter of the strangest pictures lived the most ordinary life.",
-        "Under a blue evening sky a large tree stands in a field, with misty woods behind and grass and white stones in front. But the crescent moon hangs in front of the mass of leaves — though it should be far behind the tree. All Magritte changed was the order of near and far.",
+        "Under a blue evening sky a large tree stands in a field, with misty woods behind and grass and white stones in front. But the crescent moon hangs in front of the mass of leaves — though it should be far behind the tree. All Magritte changed was the order of near and far. Painting an ordinary scene with great realism while twisting just one thing is sometimes called magic realism.",
         "He often chose titles after finishing a painting, together with poet friends, and enjoyed names that sat oddly against the image. Nothing in the picture tells us what happened on the sixteenth of September.",
       ],
       look: "Look at the leaves around the moon. Is the moon covering the leaves, or the leaves the moon?",
@@ -620,7 +620,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "조반니 자코메티는 3부의 세간티니와 가까운 친구였습니다. 1899년 세간티니가 산 위 오두막에서 세상을 떠날 때 곁을 지킨 사람 가운데 하나였고, 숨을 거둔 친구의 모습을 그림으로 남겼습니다.",
-        "이 그림은 그로부터 13년 뒤, 1912년의 여름입니다. 그 무렵 그의 집에는 열한 살 알베르토를 맏이로 네 아이가 자라고 있었습니다. 왼쪽의 파란 원피스 소녀는 두 손을 모으고 하늘을 올려다보고, 다른 아이들은 허리를 굽히거나 풀밭에 엎드려 무언가에 열중합니다. 얼굴은 몇 번의 붓질로만 남았습니다.",
+        "이 그림은 그로부터 13년 뒤, 1912년의 여름입니다. 그 무렵 그의 집에는 열한 살 알베르토를 맏이로 네 아이가 자라고 있었습니다. 왼쪽의 파란 원피스 소녀는 두 손을 모으고 하늘을 올려다보고, 다른 아이들은 허리를 굽히거나 풀밭에 엎드려 무언가에 열중합니다. 얼굴은 몇 번의 붓질로만 남았습니다. 파리에서 공부한 조반니는 반 고흐와 세잔 같은 ‘후기 인상주의’ 화가들의 밝은 색과 힘 있는 붓질을 받아들였습니다.",
         "대신 노랑과 연두의 풀밭, 파랗게 칠한 그늘이 한여름 오후의 열기를 전합니다. 파리에서 익힌 밝은 색을 고향 산골에 들여온 화가의 여름입니다.",
       ],
       look: "모자 챙 아래 그늘의 색을 보세요. 검정이나 회색이 아니라 파랑과 초록으로 칠해져 있습니다.",
@@ -628,7 +628,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "Giovanni Giacometti was a close friend of Segantini from Part 3. When Segantini died in a mountain hut in 1899, Giovanni was among those at his side, and he made a picture of his friend after death.",
-        "This painting is from thirteen years later, the summer of 1912, when four children were growing up in his house, the eldest being eleven-year-old Alberto. On the left a girl in a blue dress clasps her hands and looks up at the sky; the others bend or lie in the grass, absorbed in something. The faces are only a few strokes.",
+        "This painting is from thirteen years later, the summer of 1912, when four children were growing up in his house, the eldest being eleven-year-old Alberto. On the left a girl in a blue dress clasps her hands and looks up at the sky; the others bend or lie in the grass, absorbed in something. The faces are only a few strokes. Trained in Paris, Giovanni took up the bright colour and vigorous brushwork of Post-Impressionists such as Van Gogh and Cézanne.",
         "Instead, yellow and lime grass and shadows painted blue carry the heat of a midsummer afternoon — the summer of a painter who brought the bright colours of Paris home to his mountain valley.",
       ],
       look: "Look at the shade under the hat brims. It is painted not in black or grey but in blue and green.",
@@ -638,7 +638,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "알베르토 자코메티의 대부는 2부 23번의 화가 쿠노 아미에트입니다. 아버지 조반니의 평생 친구였지요. 자코메티 집안에서 아이는 태어날 때부터 화가들 사이에서 자랐습니다.",
-        "1923년, 스물두 살의 알베르토가 파리에서 조각가 부르델에게 배우던 무렵입니다. 왼쪽에는 은발의 어머니 안네타가 옆모습으로 앉았고, 오른쪽의 아들은 손에 도구를 쥐고 어머니를 바라봅니다. 두 사람 사이 뒤편에 희미한 초록빛 얼굴이 보이는데, 알베르토가 빚고 있는 두상으로 보입니다. 배경의 주황과 노랑 붓질이 불꽃처럼 일렁입니다.",
+        "1923년, 스물두 살의 알베르토가 파리에서 조각가 부르델에게 배우던 무렵입니다. 왼쪽에는 은발의 어머니 안네타가 옆모습으로 앉았고, 오른쪽의 아들은 손에 도구를 쥐고 어머니를 바라봅니다. 두 사람 사이 뒤편에 희미한 초록빛 얼굴이 보이는데, 알베르토가 빚고 있는 두상으로 보입니다. 배경의 주황과 노랑 붓질이 불꽃처럼 일렁입니다. 이렇게 물감을 두껍게 올려 붓 자국이 도드라지게 하는 기법을 ‘임파스토’라고 합니다.",
         "알베르토는 평생 어머니를 가장 중요한 모델로 삼았습니다. 파리에서 이름을 얻은 뒤에도, 해마다 스탐파의 어머니 곁으로 돌아갔습니다.",
       ],
       look: "어머니의 실제 옆얼굴과 뒤쪽의 초록빛 두상을 번갈아 보세요. 같은 사람이 두 가지 모습으로 그림에 들어 있습니다.",
@@ -646,7 +646,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "Alberto Giacometti's godfather was Cuno Amiet, the painter of no. 23 in Part 2 and his father Giovanni's lifelong friend. In the Giacometti household, a child grew up among painters from birth.",
-        "This is 1923, when twenty-two-year-old Alberto was studying in Paris under the sculptor Bourdelle. On the left his silver-haired mother Annetta sits in profile; on the right her son holds a tool and looks at her. Between them, further back, a faint greenish face appears — apparently the head Alberto is modelling. Orange and yellow strokes flicker like flames behind.",
+        "This is 1923, when twenty-two-year-old Alberto was studying in Paris under the sculptor Bourdelle. On the left his silver-haired mother Annetta sits in profile; on the right her son holds a tool and looks at her. Between them, further back, a faint greenish face appears — apparently the head Alberto is modelling. Orange and yellow strokes flicker like flames behind. Applying paint thickly so the brushstrokes stand out like this is called impasto.",
         "All his life Alberto took his mother as his most important model. Even after making his name in Paris, he went back to her in Stampa every year.",
       ],
       look: "Look back and forth between the mother's real profile and the greenish head behind. The same person appears twice, in two forms.",
@@ -673,16 +673,16 @@ export const docent2: Record<number, Docent> = {
   81: {
     ko: {
       t: [
-        "1998년부터 스위스 100프랑 지폐에는 알베르토 자코메티의 얼굴과 그의 가늘고 긴 조각이 실렸습니다. 스위스에서 가장 비싼 지폐에 오른 조각가입니다. 이 여인상은 그 대표 양식이 완성된 시기의 작품입니다.",
-        "1956년 베네치아 비엔날레 프랑스관에 그는 서 있는 여인상 연작을 내놓았습니다. 하나의 점토 인물을 계속 고쳐 가며 그 단계들을 석고로 떠 남겼다고 전해집니다. 받침대 위의 커다란 발, 선처럼 가는 몸, 아주 작은 머리. 팔은 몸에 붙어 따로 보이지 않습니다. 표면에는 손가락으로 누르고 뜯어낸 자국이 그대로 남았습니다.",
+        "1998년부터 스위스 100프랑 지폐 앞면에는 알베르토 자코메티의 얼굴이, 뒷면에는 그의 가늘고 긴 인물상들이 실렸습니다. 스위스 사람들은 지갑 속에서 매일 자코메티를 만나는 셈입니다. 이 여인상은 그 대표 양식이 완성된 시기의 작품입니다.",
+        "1956년 베네치아 비엔날레 프랑스관에 그는 서 있는 여인상 연작을 내놓았습니다. 하나의 점토 인물을 계속 고쳐 가며 그 단계들을 석고로 떠 남겼다고 전해집니다. 받침대 위의 커다란 발, 선처럼 가는 몸, 아주 작은 머리. 팔은 몸에 붙어 따로 보이지 않습니다. 표면에는 손가락으로 누르고 뜯어낸 자국이 그대로 남았습니다. 철학자 장폴 사르트르는 자코메티의 인물을 두고 글을 쓰며, 그 속에서 홀로 서 있는 인간의 모습을 보았습니다. 그래서 그의 조각은 흔히 ‘실존주의’와 함께 이야기됩니다.",
         "자코메티는 사람을 멀찍이서 볼 때 실제로 눈에 들어오는 모습을 만들고 싶어 했습니다. 거리를 두고 본 사람은 이렇게 가늘고 작아집니다.",
       ],
       look: "조각 앞으로 천천히 다가가 보세요. 가까워져도 인물은 커지지 않고 여전히 저만치 서 있는 것처럼 보입니다.",
     },
     en: {
       t: [
-        "From 1998 Switzerland's 100-franc note carried Alberto Giacometti's face and one of his thin, elongated sculptures — a sculptor on the country's highest-value note. This figure dates from the time that signature style reached maturity.",
-        "At the 1956 Venice Biennale he showed a series of standing women in the French Pavilion. He is said to have kept reworking a single clay figure, casting successive stages in plaster. Huge feet on a base, a body thin as a line, a tiny head, arms pressed to the body; the surface keeps every mark of fingers pressing and tearing.",
+        "From 1998 Switzerland's 100-franc note carried Alberto Giacometti's face on the front and his thin, elongated figures on the back — the Swiss meet Giacometti in their wallets every day. This figure dates from the time that signature style reached maturity.",
+        "At the 1956 Venice Biennale he showed a series of standing women in the French Pavilion. He is said to have kept reworking a single clay figure, casting successive stages in plaster. Huge feet on a base, a body thin as a line, a tiny head, arms pressed to the body; the surface keeps every mark of fingers pressing and tearing. The philosopher Jean-Paul Sartre wrote about Giacometti's figures and saw in them the human being standing alone — which is why his sculpture is often discussed alongside existentialism.",
         "Giacometti wanted to make people as they actually appear when seen from a distance — and at a distance, a person becomes this thin and small.",
       ],
       look: "Walk slowly towards the sculpture. Even as you approach, she does not grow; she still seems to stand far away.",
@@ -692,7 +692,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "자코메티는 이 작품이 우연에서 태어났다고 말했습니다. 작업실 바닥에 흩어져 있던 인물상들을 정리하다가, 그것들이 어린 시절 고향 숲의 나무와 바위처럼 놓인 것을 보았다는 것입니다. 그 배치를 그대로 받침대 위에 옮겼습니다.",
-        "받침대 위에 가늘고 곧은 일곱 인물이 서 있고, 오른쪽에 커다란 머리 하나가 놓였습니다. 키가 다르고 서로의 간격도 제각각인데, 아무도 서로 닿지 않습니다. 제목은 〈숲〉. 사람들인데 나무처럼, 나무인데 사람처럼 보입니다.",
+        "받침대 위에 가늘고 곧은 일곱 인물이 서 있고, 오른쪽에 커다란 머리 하나가 놓였습니다. 키가 다르고 서로의 간격도 제각각인데, 아무도 서로 닿지 않습니다. 제목은 〈숲〉. 사람들인데 나무처럼, 나무인데 사람처럼 보입니다. 여러 인물을 한 받침 위에 함께 세운 조각을 ‘군상’이라고 합니다.",
         "받침대는 이제 조각을 받치는 받침이 아니라, 인물들이 함께 서 있는 하나의 장소가 됩니다. 사람 사이의 거리, 그것이 이 조각의 진짜 재료입니다.",
       ],
       look: "인물 사이의 빈 공간을 보세요. 그 거리가 인물만큼 중요하게 만들어져 있습니다.",
@@ -700,7 +700,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "Giacometti said this work was born by chance. Tidying figures scattered on his studio floor, he saw they stood like the trees and rocks of the forest near his childhood home — and transferred that arrangement to a base.",
-        "Seven thin, upright figures stand on the base, with a large head on the right. They differ in height and spacing, and none of them touches another. The title is The Forest: people who look like trees, trees that look like people.",
+        "Seven thin, upright figures stand on the base, with a large head on the right. They differ in height and spacing, and none of them touches another. The title is The Forest: people who look like trees, trees that look like people. A sculpture that sets several figures together on one base is called a group.",
         "The base is no longer a support but a place where the figures stand together. The distance between people is this sculpture's real material.",
       ],
       look: "Look at the empty space between the figures. The distances are made as carefully as the figures themselves.",
@@ -710,7 +710,7 @@ export const docent2: Record<number, Docent> = {
     ko: {
       t: [
         "알베르토 자코메티는 파리 몽파르나스의 작은 작업실에서 40년 가까이 일했습니다. 몇 평 남짓한 방에 석고 가루가 쌓였고, 부자가 된 뒤에도 그곳을 떠나지 않았습니다. 그 작업실에서 그는 아버지를 거듭 떠올렸습니다.",
-        "1932년, 서른 살의 알베르토가 예순넷의 아버지 조반니를 그렸습니다. 조반니는 이듬해 세상을 떠났습니다. 푸른 배경, 회청색 셔츠, 회색 양복. 차가운 색들 한가운데서 얼굴만 붉은 선으로 촘촘히 그어졌습니다. 붓으로 면을 칠하기보다 선을 겹쳐 형태를 쌓았는데, 조각가가 소묘를 하듯 그린 얼굴입니다.",
+        "1932년, 서른 살의 알베르토가 예순넷의 아버지 조반니를 그렸습니다. 조반니는 이듬해 세상을 떠났습니다. 푸른 배경, 회청색 셔츠, 회색 양복. 차가운 색들 한가운데서 얼굴만 붉은 선으로 촘촘히 그어졌습니다. 붓으로 면을 칠하기보다 선을 겹쳐 형태를 쌓았는데, 조각가가 소묘를 하듯 그린 얼굴입니다. 가는 선을 여러 겹 나란히 긋거나 엇갈려 그어 명암과 형태를 만드는 기법을 ‘해칭’이라고 합니다.",
         "앞에서 아버지가 아들을 그렸다면, 이번엔 아들의 차례입니다. 84번 청동 두상은 다섯 해 전 같은 얼굴을 빚은 것입니다.",
       ],
       look: "얼굴을 이루는 붉은 선의 방향을 따라가 보세요. 이마와 볼, 수염에서 선의 결이 저마다 다릅니다.",
@@ -718,7 +718,7 @@ export const docent2: Record<number, Docent> = {
     en: {
       t: [
         "Alberto Giacometti worked for nearly forty years in a tiny studio in Montparnasse, Paris — a few square metres thick with plaster dust, which he never left even after becoming rich. In that studio he returned to his father again and again.",
-        "In 1932 Alberto, thirty, painted his sixty-four-year-old father Giovanni, who died the following year. Blue background, blue-grey shirt, grey suit; amid these cool colours only the face is built of dense red lines. Instead of painting areas, he layered lines to build the form — a face drawn the way a sculptor sketches.",
+        "In 1932 Alberto, thirty, painted his sixty-four-year-old father Giovanni, who died the following year. Blue background, blue-grey shirt, grey suit; amid these cool colours only the face is built of dense red lines. Instead of painting areas, he layered lines to build the form — a face drawn the way a sculptor sketches. Building light, shade and form from many fine parallel or crossing lines is called hatching.",
         "Earlier the father painted the son; now it is the son's turn. The bronze head no. 84 is the same face, modelled five years before.",
       ],
       look: "Follow the direction of the red lines in the face. Forehead, cheeks and beard each have their own grain.",
