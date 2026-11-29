@@ -24,33 +24,33 @@ export const docent1: Record<number, Docent> = {
   2: {
     ko: {
       t: [
-        "화면 위쪽을 가득 메운 하얀 얼음덩어리부터 보세요. 그리고 그 아래, 개미처럼 작은 사람들을 찾아보세요. 이 대비가 그림의 전부라 해도 좋습니다.",
-        "사진기가 없던 18세기 후반, 영국의 한 자연과학자가 알프스 빙하를 기록하려고 취리히의 화가 뷔스트에게 그림을 맡겼습니다. 화가는 빙하 앞에서 열흘 넘게 스케치한 뒤 이 그림을 완성했습니다. 과학 자료로 시작된 그림이었지만, 결과는 기록 이상이었습니다. 아름다움과 두려움이 한꺼번에 밀려오는 이 감정을 사람들은 ‘숭고’라 불렀고, 이는 곧 낭만주의 풍경화의 중심이 됩니다.",
+        "1부의 첫 그림입니다. 화면 위쪽 3분의 2는 구름 낀 하늘이고, 그 아래로 하얀 빙하가 골짜기를 따라 흘러내립니다. 빙하가 끝나는 바닥 가까이에 아주 작은 사람 몇이 서 있습니다. 그 크기 차이가 곧 사람이 느낀 알프스의 크기입니다.",
+        "18세기 후반, 영국의 자연과학자 존 스트레인지가 이 빙하를 기록해 달라고 취리히의 화가 뷔스트에게 부탁했습니다. 사진이 없던 시절, 그림이 곧 관측 자료였습니다. 그로부터 250년이 지난 지금, 론 빙하는 기후 변화로 그림 속 자리에서 한참 위로 물러났습니다. 이 그림은 이제 사라진 풍경의 증언이기도 합니다.",
       ],
-      look: "빙하 앞 사람들을 손가락 끝으로 가리듯 찾아보세요. 사람이 작을수록 얼음은 커집니다. 오늘날 이 빙하는 그림보다 훨씬 뒤로 물러나 있습니다.",
+      look: "빙하 끝자락 아래의 작은 사람들을 찾아보세요. 그들이 선 자리까지 얼음이 내려와 있던 시절의 풍경입니다.",
     },
     en: {
       t: [
-        "Start with the white mass of ice that fills the upper canvas. Then look below it for the people, small as ants. That contrast is almost the whole painting.",
-        "In the late 18th century, before photography, an English naturalist commissioned the Zurich painter Wüest to record an Alpine glacier. The artist sketched on site for well over a week before completing the canvas. It began as scientific documentation, but it became something more: the mix of wonder and fear that people called 'the sublime', soon the heart of Romantic landscape painting.",
+        "The first picture of Part 1. The upper two-thirds of the canvas is cloudy sky; below it a white glacier pours down the valley. Near the bottom, where the ice ends, stand a few tiny people. That difference in scale is the size of the Alps as people felt it.",
+        "In the late eighteenth century the English naturalist John Strange asked the Zurich painter Wüest to record this glacier. Before photography, a painting was the observation. Some 250 years later, climate change has pushed the Rhone Glacier far back up the valley from where it appears here. The painting is now also a witness to a vanished landscape.",
       ],
-      look: "Find the tiny figures before the ice — the smaller they are, the larger the glacier grows. Today the real glacier has retreated far behind this point.",
+      look: "Find the small figures below the end of the glacier. This is a time when the ice still came down to where they stand.",
     },
   },
   3: {
     ko: {
       t: [
-        "먹구름이 막 걷히고, 한 줄기 햇살이 골짜기에 떨어집니다. 그 빛이 비추는 곳을 따라가 보세요. 부러진 소나무, 그리고 반쯤 무너진 오두막이 나옵니다.",
-        "제네바에서 활동한 칼람은 스위스 낭만주의 풍경화를 대표하는 화가이자, 다음 세대 화가들을 여럿 길러 낸 스승이었습니다. 그는 재난 그 자체보다 재난이 지나간 직후의 고요를 택했습니다. 한쪽 구석의 작은 부부는 살아남은 안도를 전하면서, 동시에 인간이 이 거대한 자연 앞에서 얼마나 작은지를 일깨웁니다.",
+        "1부 끝에서 만날 13번 쥔트의 스승이 바로 알렉상드르 칼람입니다. 제네바에서 활동한 그는 알프스 풍경으로 유럽 전역에 이름을 날렸고, 그의 석판화는 알프스를 여행하는 사람들의 기념품이 되었습니다.",
+        "왼쪽에는 바위가 굴러 내려와 소나무가 꺾이고 오두막이 무너졌습니다. 그런데 오른쪽 먼 골짜기에서는 구름이 걷히고 눈 덮인 봉우리에 햇빛이 듭니다. 한 화면 안에 폭풍과 그 뒤의 맑음이 함께 있습니다. 가운데 작은 두 사람이 그 경계에 서 있습니다. 칼람은 폭풍이 치는 순간보다, 막 지나간 뒤의 숨 고르는 시간을 골랐습니다.",
       ],
-      look: "어둠과 빛이 갈리는 경계를 따라가 보세요. 화가는 빛을 손전등처럼 써서 우리 눈을 오두막과 사람에게 데려갑니다.",
+      look: "왼쪽의 부서진 오두막에서 오른쪽의 빛나는 봉우리로 시선을 옮겨 보세요. 어둠에서 빛으로 이어지는 길이 보입니다.",
     },
     en: {
       t: [
-        "The storm clouds are just lifting, and a single shaft of sunlight drops into the valley. Follow where it lands: a snapped pine, then a half-collapsed hut.",
-        "Geneva-based Calame was the leading Swiss Romantic landscape painter and the teacher of many who came after him. He chose not the disaster itself but the silence right after it. The small couple in the corner carry the relief of survival — and remind us how small people are before such forces.",
+        "Alexandre Calame was the teacher of Zünd, whose forest (no. 13) closes Part 1. Based in Geneva, he became famous across Europe for his Alpine views, and his lithographs became souvenirs for travellers to the Alps.",
+        "On the left, rocks have crashed down, snapping pines and wrecking a hut. Yet far off in the valley on the right the clouds are parting and sunlight touches a snowy peak. Storm and clearing share one canvas, and two small figures stand on the boundary between them. Calame chose not the moment of the storm but the breathing space just after it.",
       ],
-      look: "Trace the border between dark and light. Calame uses the sunlight like a torch to lead your eye to the hut and the people.",
+      look: "Move your eyes from the wrecked hut on the left to the shining peak on the right. A path runs from darkness into light.",
     },
   },
   4: {
@@ -104,17 +104,17 @@ export const docent1: Record<number, Docent> = {
   7: {
     ko: {
       t: [
-        "한 남자가 아이들에게 둘러싸여 있습니다. 품에 안긴 아이, 옷자락을 붙든 아이, 뒤에서 지켜보는 아이. 모두 전쟁으로 부모를 잃은 고아들입니다.",
-        "1798년 프랑스군이 스위스 중부 니트발덴을 휩쓴 뒤, 교육자 페스탈로치는 스탄스에서 이 아이들을 맡아 돌보았습니다. 그는 아이를 가르칠 대상이 아니라 존중할 인격으로 본 근대 교육의 선구자입니다. 화가 앙커는 아이들을 품은 여인으로 그려지던 ‘자애’의 전통적인 도상을 이 남성 교육자에게 옮겨 왔습니다. 인간의 존엄을 지키는 나라, 스위스가 스스로 그리고 싶었던 자화상이기도 합니다.",
+        "아치형 문간에 한 남자가 서 있습니다. 품에는 잠든 아이를 안았고, 양옆에서 두 소년이 그의 옷자락 곁에 붙어 섰습니다. 문밖으로 보이는 건물은 지붕이 없고 뼈대만 남았습니다. 불탄 마을입니다.",
+        "1798년 프랑스군이 스위스 중부 니트발덴을 침공했고, 스탄스 마을은 불타 수많은 아이가 부모를 잃었습니다. 이듬해 교육자 하인리히 페스탈로치가 이곳에 고아원을 열어 몇 달 동안 아이들과 먹고 자며 가르쳤습니다. 아이를 존중받아야 할 한 사람으로 대한 그의 방식은 근대 교육의 출발점이 되었습니다. 앙커는 그로부터 70년 뒤 이 장면을 그렸고, 쿤스트하우스는 그림이 완성된 지 2년 만에 이것을 사들였습니다.",
       ],
-      look: "아이들 얼굴을 하나씩 살펴보세요. 불안한 얼굴, 기대는 얼굴, 안도하는 얼굴이 섞여 있습니다.",
+      look: "문 안쪽의 따뜻한 빛과 바깥의 뿌연 폐허를 비교해 보세요. 문턱 하나가 두 세계를 가릅니다.",
     },
     en: {
       t: [
-        "A man is surrounded by children — one held in his arms, one clutching his coat, one watching from behind. All of them were orphaned by war.",
-        "After French troops swept through Nidwalden in central Switzerland in 1798, the educator Pestalozzi took in these children at Stans. He was a pioneer of modern education who saw a child not as someone to be drilled but as a person to be respected. Anker borrowed the traditional image of Charity — usually a woman sheltering children — and gave it to this male teacher. It is also a self-portrait of the nation Switzerland wished to be: one that protects human dignity.",
+        "A man stands in an arched doorway, a sleeping child in his arms, two boys pressed close at his sides. Through the door we see a building with no roof — only a skeleton remains. It is a burnt-out village.",
+        "In 1798 French troops invaded Nidwalden in central Switzerland; the village of Stans burned and many children lost their parents. The next year the educator Heinrich Pestalozzi opened an orphanage there, living, eating and teaching alongside the children for several months. Treating each child as a person deserving respect, his method became a starting point of modern education. Anker painted the scene seventy years later, and the Kunsthaus bought it just two years after it was finished.",
       ],
-      look: "Read the children's faces one by one: anxiety, dependence and relief sit side by side.",
+      look: "Compare the warm light inside the door with the hazy ruin outside. A single threshold divides two worlds.",
     },
   },
   8: {
@@ -232,129 +232,129 @@ export const docent1: Record<number, Docent> = {
   15: {
     ko: {
       t: [
-        "보랏빛 강물 위로 다리가 희미하게 걸려 있습니다. 아치 몇 개는 안개 속으로 녹아 버렸습니다. 다리 너머 하늘에 공장 굴뚝의 연기가 피어오릅니다.",
-        "모네는 1899년부터 1904년 사이 런던을 오가며 100점 가까운 런던 풍경을 남겼습니다. 당시 세계 최대의 산업도시였던 런던의 짙은 안개와 매연은 많은 사람에게 골칫거리였지만, 모네에게는 빛을 실험할 최고의 조건이었습니다. 산업 시대의 공기마저 아름다움의 재료가 된 것입니다.",
+        "모네는 런던 템스강 변 사보이 호텔에 방을 잡고, 창밖의 워털루 다리를 그렸습니다. 빛이 몇 분마다 바뀌었기 때문에 캔버스를 여러 개 늘어놓고, 빛이 바뀔 때마다 그 시간에 맞는 캔버스로 옮겨 가며 그렸다고 합니다.",
+        "이 그림에서 다리는 거의 지워졌습니다. 회녹색 안개 속에 아치 몇 개가 희미하게 떠 있을 뿐이고, 그 아래 강물 위로 주황과 분홍의 빛이 길게 번집니다. 모네는 현장에서 시작한 그림들을 프랑스 지베르니의 작업실로 가져가 몇 해에 걸쳐 마무리했고, 1904년 파리에서 런던 연작을 한꺼번에 선보였습니다.",
       ],
-      look: "전시의 첫 그림, 1번 〈국회의사당, 석양〉을 떠올려 보세요. 같은 강, 같은 화가인데 시간과 공기가 다릅니다.",
+      look: "1번 〈국회의사당, 석양〉을 떠올려 보세요. 같은 템스강인데, 이번에는 형태보다 공기가 주인공입니다.",
     },
     en: {
       t: [
-        "A bridge hangs faintly over a violet river; some of its arches have melted into the mist. Beyond it, factory smoke rises into the sky.",
-        "Between 1899 and 1904 Monet made nearly a hundred views of London. The thick fog and smoke of what was then the world's largest industrial city were a nuisance to most people — but for Monet they were perfect conditions for experimenting with light. Even industrial air became a material for beauty.",
+        "Monet took a room at the Savoy Hotel on the Thames and painted Waterloo Bridge from the window. Because the light changed every few minutes, he is said to have lined up several canvases and moved from one to the next as the hour changed.",
+        "Here the bridge has almost vanished: a few arches float faintly in a grey-green haze, while orange and pink light spreads in long streaks across the river below. Monet took the canvases begun on the spot back to his studio in Giverny, finished them over several years, and showed the London series together in Paris in 1904.",
       ],
-      look: "Recall the very first painting, No. 1, Houses of Parliament. Same river, same painter — a different hour and a different air.",
+      look: "Remember no. 1, Houses of Parliament, Sunset. The same Thames — but this time the air, not the form, is the subject.",
     },
   },
   16: {
     ko: {
       t: [
-        "붉은 지붕, 초록 들판, 그리고 화면을 가로지르는 푸른 언덕. 세 가지 색 띠가 차곡차곡 쌓여 있습니다. 원근이나 깊이를 따지기 전에 색의 배열이 먼저 눈에 들어옵니다.",
-        "프랑스 나비파 화가 에두아르 뷔야르가 1900년 동료 펠릭스 발로통을 찾아 스위스에 머물 때 그린 풍경입니다. 나비파에게 그림은 무엇보다 ‘정해진 질서로 색을 배치한 평평한 면’이었습니다. 이 그림은 훗날 한스 슐러 박사가 프랑스 근대 회화를 대거 기증할 때 쿤스트하우스 취리히에 들어왔고, 스위스 화가들이 파리의 새 미술을 직접 볼 수 있는 창이 되었습니다.",
+        "캔버스가 아니라 판지에 그렸습니다. 판지는 물감을 빨아들여 표면이 번들거리지 않고 보송보송합니다. 뷔야르와 나비파 친구들이 즐겨 쓰던 재료로, 색이 프레스코 벽화처럼 차분하게 가라앉습니다.",
+        "아래쪽 비탈은 진한 초록, 가운데 나무와 들판은 연두, 멀리 언덕은 짙은 파랑, 그리고 그 위 하늘은 연한 살구빛입니다. 곳곳에 붉은 지붕이 점처럼 박혀 있습니다. 1900년 뷔야르는 스위스 로잔 근처에 머물던 친구 발로통을 찾아갔고, 그때 이 풍경을 그렸습니다. 1920년 한스 슐러의 유증으로 쿤스트하우스에 들어온 프랑스 그림 가운데 한 점입니다.",
       ],
-      look: "색면과 색면이 맞닿는 경계를 따라가 보세요. 원근법 대신 색의 배치가 공간을 만듭니다.",
+      look: "가로로 쌓인 색 띠를 아래에서 위로 세어 보세요. 붉은 지붕 몇 점이 리듬을 끊어 줍니다.",
     },
     en: {
       t: [
-        "Red roofs, green fields and a blue hill running across the canvas — three bands of colour stacked one on top of another. Before you think about depth, it is the arrangement of colour you notice.",
-        "The French Nabi painter Édouard Vuillard made this view in 1900 while visiting his friend Félix Vallotton in Switzerland. For the Nabis a painting was above all a flat surface covered with colours in a certain order. The work later came to the Kunsthaus Zürich in Dr Hans Schuler's large bequest of modern French paintings, giving Swiss artists a direct window onto new art from Paris.",
+        "This is painted on cardboard, not canvas. Cardboard soaks up the paint, leaving a matt, velvety surface rather than a sheen. A favourite material of Vuillard and his Nabi friends, it lets colour settle quietly, like a fresco.",
+        "The slope at the bottom is deep green, the trees and fields in the middle lime, the distant hills dark blue, and the sky above a pale apricot. Red roofs are dotted here and there. In 1900 Vuillard visited his friend Vallotton, who was staying near Lausanne, and painted this view then. It is one of the French paintings that came to the Kunsthaus in 1920 through Hans Schuler's bequest.",
       ],
-      look: "Trace the edges where one colour field meets another. Placement of colour, not perspective, builds the space.",
+      look: "Count the horizontal bands of colour from bottom to top. A few red roofs break the rhythm.",
     },
   },
   17: {
     ko: {
       t: [
-        "한 발로 선 무용수가 다른 발을 들어 발바닥을 들여다봅니다. 무대 위의 우아한 포즈가 아니라, 연습이 끝난 뒤 쥐가 난 발을 살피는 듯한 평범한 순간입니다.",
-        "드가는 그림만큼이나 밀랍으로 작은 조각을 빚으며 몸의 움직임을 연구했습니다. 그 조각들은 생전에 거의 공개되지 않았고, 그가 세상을 떠난 뒤 작업실에서 무더기로 발견되어 청동으로 주조되었습니다. 이 작품도 그중 하나입니다. 이상적인 몸 대신, 균형을 잡느라 긴장한 진짜 몸이 여기 있습니다.",
+        "1917년 드가가 세상을 떠난 뒤, 작업실에서 밀랍과 점토로 빚은 작은 인물상이 150점 가까이 발견되었습니다. 대부분 생전에 한 번도 공개하지 않은 것들이었습니다. 그중 70여 점이 청동으로 떠졌고, 이 무용수도 그 하나입니다.",
+        "왼쪽 다리 하나로 서서, 오른발을 앞으로 끌어올려 손으로 잡고 발바닥을 들여다봅니다. 다른 팔은 옆으로 뻗어 균형을 잡습니다. 표면은 매끈하게 다듬지 않아 손가락으로 누른 자국이 그대로입니다. 말년에 시력이 나빠진 드가에게 손으로 만지며 만드는 조각은 그림 못지않게 중요한 작업이었습니다.",
       ],
-      look: "조각 주위를 천천히 한 바퀴 돌아보세요. 각도마다 무게중심이 다른 곳에 있습니다.",
+      look: "조각 주위를 천천히 돌아보세요. 각도가 바뀔 때마다 몸이 기울고 버티는 방향이 달라집니다.",
     },
     en: {
       t: [
-        "Standing on one leg, a dancer lifts the other foot to inspect its sole. This is not an elegant stage pose but an ordinary moment — perhaps checking a sore foot after rehearsal.",
-        "Degas studied movement as much in small wax figures as in paint. He rarely showed them in his lifetime; after his death dozens were found in his studio and cast in bronze, this one among them. Instead of an idealised body, here is a real one, tense with the effort of balance.",
+        "After Degas died in 1917, nearly 150 small figures in wax and clay were found in his studio — most of them never shown in his lifetime. Some seventy were later cast in bronze, and this dancer is one of them.",
+        "Standing on her left leg, she pulls her right foot up in front of her, holds it in her hand and peers at the sole, her other arm stretched out for balance. The surface is unpolished, still marked by pressing fingers. For Degas, whose eyesight failed in later years, sculpture made by touch was as important as painting.",
       ],
-      look: "Walk slowly around the sculpture. From every angle the centre of gravity sits somewhere new.",
+      look: "Walk slowly around the figure. With each new angle the body leans and braces in a different direction.",
     },
   },
   18: {
     ko: {
       t: [
-        "울창한 나무 그늘 아래 가족이 모여 있습니다. 누군가는 이야기를 나누고, 아이들은 놀이에 빠져 있습니다. 그런데 사람과 나뭇잎이 어디서부터 나뉘는지 경계가 흐릿합니다.",
-        "피에르 보나르가 프랑스 남동부 르 그랑렁의 가족 별장에서 어머니와 여동생, 조카들을 그린 그림입니다. 여름 햇살이 사람과 탁자와 나뭇잎을 똑같이 감싸 안습니다. 거창한 사건 없이도 일상의 행복이 그림이 될 수 있다는 것, 그리고 그 행복을 색으로 전할 수 있다는 것을 보나르는 보여 주었습니다.",
+        "르 그랑렁은 프랑스 남동부 이제르 지방의 작은 마을로, 보나르의 집안 별장이 있던 곳입니다. 보나르는 해마다 여름이면 이곳에 와서 가족을 그렸습니다.",
+        "화면 가운데 무늬 있는 짙은 옷의 여인이 서 있고, 그 둘레로 분홍 옷의 아이들이 뛰어다닙니다. 왼쪽에는 둥근 탁자, 그 아래 풀밭에는 한 사람이 엎드려 있고, 맨 앞에는 꽃밭이 노랗고 붉게 번집니다. 뒤쪽 나무 사이로도 작은 인물들이 보입니다. 누구도 화면 한가운데서 주인공이 되지 않습니다. 사람도 나무도 꽃도, 여름 빛 속에서 똑같은 무게를 갖습니다.",
       ],
-      look: "화면 속 사람을 모두 세어 보세요. 나뭇잎과 빛 속에 숨은 인물이 더 있습니다.",
+      look: "가장 뒤쪽 나무 그늘에서 사람을 찾아보세요. 앞쪽보다 더 작게, 빛 속에 섞여 있습니다.",
     },
     en: {
       t: [
-        "A family gathers in the deep shade of the trees — some talking, the children lost in play. Yet it is hard to say where the people end and the leaves begin.",
-        "Pierre Bonnard painted his mother, sister and nieces and nephews at the family house in Le Grand-Lemps in south-eastern France. Summer sunlight wraps people, table and foliage alike. Bonnard showed that everyday happiness, without any grand event, could be a subject — and that colour itself could carry that happiness.",
+        "Le Grand-Lemps is a small village in the Isère region of south-eastern France, where Bonnard's family had a country house. Every summer he came here and painted his family.",
+        "In the centre stands a woman in a dark patterned dress, with children in pink running around her. On the left is a round table; below it someone lies on the grass; in front, a flowerbed blazes yellow and red. Small figures can be seen among the trees at the back too. No one takes centre stage. People, trees and flowers all carry the same weight in the summer light.",
       ],
-      look: "Count all the people. More of them are hiding in the leaves and light than you first see.",
+      look: "Look for people in the shade of the trees at the very back. They are smaller, blended into the light.",
     },
   },
   19: {
     ko: {
       t: [
-        "앉아 있는 여인의 몸이 살짝 비틀려 있습니다. 팔과 다리의 표면은 매끈하게 다듬지 않아 손가락 자국이 남은 듯 거칩니다.",
-        "화가로 더 유명한 마티스에게 조각은 형태를 실험하는 또 하나의 작업대였습니다. 모델은 파리에서 그에게 그림을 배우던 러시아 출신 화가 올가 미어슨입니다. 마티스는 아름답게 다듬는 대신 몸을 단단한 덩어리로 압축했습니다. 그 결과 작은 조각 하나가 주변 공간까지 팽팽하게 당깁니다.",
+        "모델 올가 미어슨은 러시아 출신 화가로, 파리에서 마티스에게 그림을 배웠습니다. 그녀는 이듬해 거꾸로 스승 마티스의 초상을 그리기도 했습니다. 서로가 서로의 모델이 된 셈입니다.",
+        "무릎을 세우고 앉은 여인이 한 팔을 어깨 쪽으로 올리고 상체를 살짝 비틀었습니다. 손바닥만 한 크기인데, 덩어리는 묵직합니다. 팔다리의 표면은 거칠게 뜯고 붙인 그대로이고, 얼굴은 몇 번의 손놀림으로만 남았습니다. 마티스는 평생 수십 점의 조각을 만들었습니다. 그림에서 막힐 때면 조각으로 형태를 풀고, 다시 그림으로 돌아갔습니다.",
       ],
-      look: "옆의 20번 〈마고〉와 함께 보세요. 조각과 회화에서 마티스가 형태를 단순하게 줄이는 방식이 닮았습니다.",
+      look: "옆의 20번 〈마고〉와 번갈아 보세요. 같은 시기의 마티스가 붓과 손으로 형태를 얼마나 비슷하게 줄였는지 보입니다.",
     },
     en: {
       t: [
-        "The seated woman's body twists slightly. The surfaces of her arms and legs are left rough, as if still carrying the marks of fingers.",
-        "Better known as a painter, Matisse used sculpture as another workbench for testing form. His model was Olga Meerson, a Russian-born painter studying with him in Paris. Rather than polishing the body into beauty, he compressed it into a firm mass — and this small figure pulls the surrounding space taut.",
+        "The model, Olga Meerson, was a Russian-born painter who studied with Matisse in Paris. The following year she in turn painted a portrait of Matisse — each became the other's model.",
+        "A woman sits with her knees up, one arm raised towards her shoulder, her torso slightly twisted. It is small enough to hold, yet the mass feels heavy. The limbs keep their roughly torn and added surfaces; the face is just a few touches of the hand. Matisse made dozens of sculptures in his life. When painting stalled, he worked out form in sculpture, then went back to the canvas.",
       ],
-      look: "View it with No. 20, Margot, nearby. Matisse simplifies form in sculpture and painting in strikingly similar ways.",
+      look: "Look back and forth with no. 20, Margot. You can see how similarly Matisse reduced form, with brush and with hand, in the same years.",
     },
   },
   20: {
     ko: {
       t: [
-        "소녀의 얼굴에 빛과 그늘이 대담한 색으로 거침없이 얹혀 있습니다. 머리카락은 바닷바람에 흩날리는 듯하고, 뒤로는 수평선 한 줄이 지나갑니다.",
-        "마티스가 ‘마고’라고 부르던 딸 마르그리트입니다. 색을 마음껏 풀어놓던 야수주의 시기의 빠른 붓질이 소녀에게 생기를 불어넣습니다. 이 그림에는 쿤스트하우스 취리히의 이야기도 담겨 있습니다. 1925년 이곳 국제 미술전에 걸렸다가 미술관이 사들였는데, 마티스와 피카소, 뭉크 같은 동시대 작가들을 일찍부터 받아들인 미술관의 안목을 보여 줍니다.",
+        "마티스의 딸 마르그리트는 어린 시절 큰 병을 앓아 목에 수술 자국이 남았습니다. 그래서 아버지의 그림 속 그녀는 목에 리본이나 스카프를 두른 모습이 많습니다. 이 그림에서도 초록 스카프 끝을 두 손으로 가슴께에 쥐고 있습니다.",
+        "커다란 초록 모자가 얼굴 위로 기울었고, 그 아래로 분홍빛 얼굴이 옆을 봅니다. 배경에는 연푸른 바다와 수평선 한 줄. 붓질은 빠르고, 몇 군데는 캔버스가 그대로 비칩니다. 야수주의가 막 이름을 얻은 1906년, 열두 살 딸을 그린 그림입니다. 1925년 쿤스트하우스의 국제 미술전에 걸렸다가 미술관이 사들였습니다.",
       ],
-      look: "얼굴과 머리카락의 붓질 속도를 비교해 보세요. 머뭇거림 없는 붓이 소녀의 생기를 만듭니다.",
+      look: "모자의 초록과 얼굴의 분홍이 맞닿는 곳을 보세요. 정반대의 두 색이 서로를 더 밝게 만듭니다.",
     },
     en: {
       t: [
-        "Light and shadow are laid across the girl's face in bold, unexpected colour. Her hair seems tossed by sea wind, and a single horizon line runs behind her.",
-        "This is Marguerite, the daughter Matisse called 'Margot'. The quick brushwork of his Fauve years, when colour was set free, brings her to life. The picture also tells a story about the Kunsthaus: shown at its international exhibition in 1925 and bought afterwards, it reflects how early the museum embraced contemporaries like Matisse, Picasso and Munch.",
+        "Matisse's daughter Marguerite suffered a serious illness as a child that left a scar on her neck, so in her father's paintings she often wears a ribbon or scarf at the throat. Here too she holds the ends of a green scarf to her chest with both hands.",
+        "A huge green hat tilts over her face, and beneath it her pink face looks to the side. Behind her: pale blue sea and a single horizon line. The brushwork is fast; in places the bare canvas shows through. It was painted in 1906, just as Fauvism had got its name, when she was twelve. After hanging in the Kunsthaus's international exhibition of 1925, it was bought by the museum.",
       ],
-      look: "Compare the speed of the brush in her face and hair — strokes without hesitation give her that vitality.",
+      look: "Look where the green of the hat meets the pink of the face. Two opposite colours make each other brighter.",
     },
   },
   21: {
     ko: {
       t: [
-        "튜브에서 바로 짜낸 듯한 빨강, 파랑, 노랑이 강물과 하늘과 강변 마을을 한데 엮습니다. 물감이 두껍게 올라와 있어 화면이 들끓는 것처럼 보입니다.",
-        "모리스 드 블라맹크가 파리 서쪽 근교 르 페크 마을을 흐르는 센강을 그렸습니다. 그는 마티스, 드랭과 함께 ‘야수’라는 별명을 얻은 화가로, 이 그림은 야수주의가 가장 뜨겁던 1906년에 그려졌습니다. 여기서 색은 자연을 묘사하지 않습니다. 화가의 흥분을 그대로 터뜨립니다.",
+        "블라맹크는 정식 미술 교육을 받지 않았습니다. 자전거 경주 선수였고, 바이올린을 켜서 생계를 꾸리기도 했습니다. 르 페크 바로 옆 마을 샤투에서 친구 앙드레 드랭과 작업실을 함께 쓰며 독학으로 그림을 익혔습니다.",
+        "화면 가운데 파란 하우스보트가 강가에 매여 있고, 그 뒤로 붉은 아치의 다리가 강을 건넵니다. 강물은 분홍, 흰색, 파랑의 짧은 붓질로 일렁이고, 앞쪽 강둑은 빨강과 초록으로 들끓습니다. 1905년 파리 살롱에서 이런 그림들을 본 비평가가 ‘야수들’이라 부른 뒤, 그 말이 이 무리의 이름이 되었습니다.",
       ],
-      look: "그림 옆에서 비스듬히 보세요. 물감 덩어리의 두께에 붓질 하나하나의 속도가 남아 있습니다.",
+      look: "다리의 붉은 아치와 그 그림자를 비교해 보세요. 그림자마저 강한 색으로 칠해져 있습니다.",
     },
     en: {
       t: [
-        "Reds, blues and yellows that look squeezed straight from the tube bind river, sky and riverside village together. The paint sits so thick the canvas seems to boil.",
-        "Maurice de Vlaminck painted the Seine at Le Pecq, just west of Paris. With Matisse and Derain he earned the nickname 'wild beasts', and this picture dates from 1906, the height of Fauvism. Here colour does not describe nature; it releases the painter's excitement.",
+        "Vlaminck had no formal art training. He had been a racing cyclist and earned a living playing the violin. He taught himself to paint while sharing a studio with his friend André Derain in Chatou, the village right next to Le Pecq.",
+        "In the centre a blue houseboat is moored at the bank, and behind it a bridge with red arches crosses the river. The water ripples in short strokes of pink, white and blue, and the bank in front seethes with red and green. After a critic saw paintings like this at a Paris salon in 1905 and called their makers 'wild beasts' — fauves — the name stuck to the group.",
       ],
-      look: "View it at an angle from the side. The ridges of paint preserve the speed of every stroke.",
+      look: "Compare the bridge's red arches with their reflections. Even the reflections are painted in strong colour.",
     },
   },
   22: {
     ko: {
       t: [
-        "창문이 활짝 열려 있고, 그 너머로 초록빛 섬 풍경과 바다가 펼쳐집니다. 샤갈의 그림인데, 이번에는 하늘을 나는 연인도, 거꾸로 선 집도 보이지 않습니다.",
-        "샤갈에게 창문은 보통 그리운 고향 마을로 통하는 문이었습니다. 하지만 1924년 여름, 아내 벨라와 딸 이다와 함께 프랑스 브르타뉴의 브레아섬에서 지낼 때 그는 창밖의 실제 풍경을 그렸습니다. 혁명과 이주를 거친 끝에 가족과 함께 맞은 평온한 계절. 그 행복이 부드럽고 몽환적인 색에 배어 있습니다.",
+        "1923년, 샤갈은 혁명 뒤 러시아를 떠나 베를린을 거쳐 파리로 돌아왔습니다. 이듬해 여름, 아내 벨라와 딸 이다와 함께 브르타뉴 앞바다의 작은 섬 브레아에서 휴가를 보냈습니다.",
+        "창문 두 짝이 활짝 열렸고, 그 너머로 초록 언덕과 붉은 지붕, 언덕 위의 탑, 그리고 멀리 바다가 보입니다. 하늘 한가운데 파란 구름 한 덩이가 떠 있습니다. 창틀과 벽은 흰색과 파랑이 뭉개진 붓질로 칠해져, 실내와 바깥이 서로 스며듭니다. 하늘을 나는 연인도 소도 없는, 샤갈로서는 드물게 조용한 그림입니다.",
       ],
-      look: "창틀 안쪽 실내와 바깥 풍경의 색 온도를 비교해 보세요. 어느 쪽이 더 따뜻한가요?",
+      look: "창틀 안쪽 벽의 흰색과 바깥 언덕의 초록을 번갈아 보세요. 경계가 단단하지 않고 부드럽게 녹아 있습니다.",
     },
     en: {
       t: [
-        "A window stands wide open, and beyond it lie the green island and the sea. It is a Chagall — yet this time there are no flying lovers or upside-down houses.",
-        "For Chagall a window was usually a doorway back to the village he longed for. But in the summer of 1924, staying on the Isle of Bréhat in Brittany with his wife Bella and daughter Ida, he painted the real view outside. After revolution and emigration, here was a peaceful season with his family, and that happiness soaks the soft, dreamlike colour.",
+        "In 1923 Chagall left post-revolutionary Russia and returned to Paris by way of Berlin. The next summer he spent a holiday with his wife Bella and daughter Ida on Bréhat, a small island off the coast of Brittany.",
+        "Two casements stand wide open; beyond them are green hills, red roofs, a tower on a hill and the sea in the distance. A single blue cloud floats in the middle of the sky. The window frame and walls are painted in smudged strokes of white and blue, so inside and outside seep into each other. With no flying lovers and no cows, it is an unusually quiet Chagall.",
       ],
-      look: "Compare the colour temperature inside the window frame and outside it. Which feels warmer?",
+      look: "Look back and forth between the white of the inner wall and the green of the hills outside. The boundary is not hard but softly melted.",
     },
   },
   23: {
@@ -408,17 +408,17 @@ export const docent1: Record<number, Docent> = {
   26: {
     ko: {
       t: [
-        "허리에 손을 얹은 남자가 우리를 똑바로 봅니다. 눈빛에서 자신감이 넘칩니다. 붓 자국은 거의 보이지 않고, 윤곽선은 칼로 자른 듯 또렷합니다.",
-        "로잔에서 태어난 펠릭스 발로통은 서른이 되기 전, 파리의 거리와 군중을 날카로운 흑백 대비로 잡아낸 목판화로 단숨에 이름을 알렸습니다. 이후 나비파와 어울리면서도 누구와도 닮지 않은 자기만의 길을 걸었습니다. 흐릿한 빛을 좇던 인상주의와 정반대로, 그는 선명함을 택했습니다.",
+        "발로통은 그림만 그린 것이 아니었습니다. 미술 비평을 쓰고, 희곡을 쓰고, 소설도 세 편 남겼습니다. 날카로운 관찰과 차가운 유머는 그의 글에도 그림에도 똑같이 흐릅니다.",
+        "초록 배경 앞에 남색 양복, 무늬 있는 나비넥타이, 한 손은 허리에 얹었습니다. 몸은 정면으로 섰지만 눈은 살짝 옆에서 우리를 가늠합니다. 붓 자국은 거의 보이지 않고, 윤곽은 종이를 오린 듯 또렷합니다. 오른쪽 위에 ‘F. VALLOTTON 05’라고 적었습니다. 마흔 무렵, 파리에서 화가로 자리를 굳힌 시기의 자화상입니다.",
       ],
-      look: "매끈한 표면을 1번과 14번 모네 그림의 붓질과 비교해 보세요. 같은 시대, 정반대의 선택입니다.",
+      look: "허리에 얹은 손가락을 보세요. 얼굴만큼 꼼꼼하게, 하나하나 또렷하게 그려져 있습니다.",
     },
     en: {
       t: [
-        "A man with his hand on his hip looks straight at us with confidence. Brushstrokes are barely visible, and the outlines are crisp as if cut with a knife.",
-        "Lausanne-born Félix Vallotton made his name before thirty with woodcuts that caught Paris streets and crowds in sharp black and white. He later moved among the Nabis but followed a path like no one else's. Where the Impressionists chased blurred light, he chose clarity.",
+        "Vallotton did not only paint. He wrote art criticism and plays, and left three novels. The sharp observation and cool humour run through his writing and his pictures alike.",
+        "Against a green background: a navy suit, a patterned bow tie, one hand on his hip. His body faces us squarely, but his eyes size us up from slightly to the side. Brushstrokes are almost invisible, and the outlines are crisp as cut paper. At upper right he wrote 'F. VALLOTTON 05'. A self-portrait at about forty, when he had firmly established himself as a painter in Paris.",
       ],
-      look: "Compare this smooth surface with Monet's brushwork in Nos. 1 and 14 — the same era, opposite choices.",
+      look: "Look at the fingers resting on his hip. They are painted as carefully and crisply as the face.",
     },
   },
   27: {
@@ -440,17 +440,17 @@ export const docent1: Record<number, Docent> = {
   28: {
     ko: {
       t: [
-        "험준한 바위산, 완만하게 흘러내리는 설원, 길게 뻗은 빙하. 분명 알프스인데, 지도에서 이곳을 찾을 수는 없습니다.",
-        "발로통은 실제 풍경을 그대로 옮기지 않고, 기억과 스케치를 바탕으로 다시 짜 맞춘 ‘구성된 풍경’을 즐겨 그렸습니다. 특정 장소를 알아볼 단서는 일부러 지웠습니다. 그래서 이 산은 어느 한 곳이 아니라 꿈에서 본 알프스처럼 보입니다. 시간이 멈춘 듯 조용하고, 조금은 쓸쓸합니다.",
+        "1부의 2번 뷔스트 〈론 빙하〉와 이 그림 사이에는 150년 가까운 시간이 있습니다. 같은 알프스의 얼음을 그렸지만, 하나는 기록이고 하나는 꿈에 가깝습니다.",
+        "가운데 골짜기를 청록빛 빙하가 물결무늬를 그리며 채우고 있습니다. 양옆으로는 회색 바위 능선과 둥근 눈 더미, 그 뒤로는 끝없이 이어지는 봉우리의 바다가 펼쳐집니다. 사람도 나무도 길도 없습니다. 발로통은 기억과 스케치로 장면을 다시 짜는 화가였고, 이 산도 지도에서 찾을 수 있는 어느 한 곳이 아닙니다. 매끈한 면과 또렷한 경계 덕분에 얼음은 차갑다 못해 조금 비현실적으로 보입니다.",
       ],
-      look: "1부의 4번 콜러 〈주스텐 고개의 빙하〉를 떠올려 보세요. 같은 알프스를 60여 년 사이에 전혀 다르게 보고 있습니다.",
+      look: "빙하 위의 물결무늬를 따라가 보세요. 얼어붙은 강이 아직 흐르고 있는 것처럼 보입니다.",
     },
     en: {
       t: [
-        "Jagged rock peaks, gently sloping snowfields, a long glacier tongue. Clearly the Alps — but you won't find this spot on any map.",
-        "Vallotton liked to paint 'composed landscapes', reassembled from memory and sketches rather than copied from a single view. He deliberately removed any clue to a real location, so this mountain looks less like a place than an Alps seen in a dream: still, as though time has stopped, and a little lonely.",
+        "Nearly 150 years separate this picture from no. 2 in Part 1, Wüest's Rhone Glacier. Both show Alpine ice, but one is a record and the other is closer to a dream.",
+        "A turquoise glacier fills the valley in the middle, patterned with ripples. On either side are grey ridges and rounded drifts of snow, and beyond them a sea of peaks stretching on and on. No people, no trees, no paths. Vallotton rebuilt scenes from memory and sketches, and this mountain is not a single place you could find on a map. With its smooth planes and sharp edges, the ice looks so cold it becomes slightly unreal.",
       ],
-      look: "Recall Koller's Glacier on the Susten Pass (No. 4) in Part I. The same Alps, seen completely differently some sixty years apart.",
+      look: "Follow the ripples on the glacier. The frozen river seems to be still flowing.",
     },
   },
   29: {
@@ -504,33 +504,33 @@ export const docent1: Record<number, Docent> = {
   32: {
     ko: {
       t: [
-        "책상 앞에 앉은 학자가 펜을 쥔 채 잠시 고개를 들었습니다. 생각을 정리하다 누군가 부르는 소리에 돌아본 듯한 순간입니다.",
-        "그림 속 인물은 고대 그리스 미술을 ‘고귀한 단순함과 고요한 위대함’이라 정의한 미술사학자 요한 요아힘 빙켈만입니다. 그는 이 초상을 자신을 그린 그림 가운데 최고로 꼽았습니다. 화가는 스위스 쿠르 태생의 앙겔리카 카우프만으로, 당시 이제 막 스물을 넘긴 나이였습니다. 여러 언어에 능통했던 그는 유럽 문화계의 스타가 되었고, 1768년 영국 왕립미술아카데미가 생길 때 단 두 명의 여성 창립 회원 가운데 한 명이 되었습니다.",
+        "1764년 로마. 빙켈만이 대표작 『고대 미술사』를 펴낸 바로 그해에, 스물세 살의 화가 앙겔리카 카우프만이 그를 그렸습니다. 학자가 자기 생애의 책을 막 끝낸 순간을 남긴 초상입니다.",
+        "펼친 책 위에 깃펜을 든 채 학자가 고개를 들어 먼 곳을 봅니다. 노란 스카프를 느슨하게 두르고, 책 아래에는 고대 부조가 새겨진 판이 놓였습니다. 붉은 천이 책상을 덮었습니다. 스위스 쿠르에서 태어난 카우프만은 아버지에게 그림을 배워 젊어서부터 유럽 곳곳에서 초상을 주문받았고, 훗날 런던에서 영국 왕립미술아카데미의 창립 회원이 되었습니다.",
       ],
-      look: "펜을 쥔 손과 책상 위 소품을 보세요. 이 사람이 ‘글 쓰는 학자’임을 알려 주는 단서들입니다.",
+      look: "책 아래 놓인 고대 부조를 찾아보세요. 이 사람이 무엇을 연구했는지 알려 주는 단서입니다.",
     },
     en: {
       t: [
-        "A scholar at his desk, pen in hand, has just looked up — as if someone called his name mid-thought.",
-        "The sitter is Johann Joachim Winckelmann, the art historian who defined Greek art as 'noble simplicity and quiet grandeur'. He considered this the finest portrait ever made of him. The painter, Chur-born Angelika Kauffmann, was then barely in her twenties. Fluent in several languages, she became a star of European culture, and in 1768 she was one of just two women among the founding members of the Royal Academy in London.",
+        "Rome, 1764. In the very year Winckelmann published his major work, the History of the Art of Antiquity, the twenty-three-year-old painter Angelica Kauffmann portrayed him — a scholar caught just as he had finished the book of his life.",
+        "Quill in hand over an open book, he lifts his head and gazes into the distance. A yellow scarf is loosely draped around him; beneath the book lies a tablet carved with an ancient relief; red cloth covers the desk. Born in Chur, Switzerland, Kauffmann learned to paint from her father, received portrait commissions across Europe while still young, and later became a founding member of the Royal Academy in London.",
       ],
-      look: "Look at the hand holding the pen and the objects on the desk — clues that this is a man of writing.",
+      look: "Find the ancient relief under the book. It is the clue to what this man studied.",
     },
   },
   33: {
     ko: {
       t: [
-        "물가에 반은 사람, 반은 말인 켄타우로스가 서 있습니다. 덥수룩한 털과 우람한 몸집인데, 하는 일은 뜻밖에도 물속 물고기를 가만히 들여다보는 것입니다.",
-        "바젤 태생의 아르놀트 뵈클린은 신화 속 존재들을 자연의 기운이 사람 모양을 한 것처럼 그렸습니다. 숲의 거칠음과 물가의 고요가 이 한 존재 안에 함께 있습니다. 그의 그림은 ‘뵈클린 열풍’이라는 말이 생길 만큼 인기를 끌었고, 훗날 데 키리코와 초현실주의 화가들에게도 큰 영향을 주었습니다. 5부에서 그 흔적을 다시 만나게 됩니다.",
+        "바젤 출신의 아르놀트 뵈클린은 19세기 말 독일어권에서 가장 사랑받은 화가였습니다. 그의 그림 〈죽음의 섬〉의 복제화는 집집마다 걸렸고, 5부의 달리까지 그를 좋아했습니다.",
+        "켄타우로스가 바닷가 모래밭에 엎드려 있습니다. 위는 덥수룩한 수염의 사내, 아래는 흰 얼룩이 있는 갈색 말의 몸. 한쪽 팔꿈치를 괴고 몸을 앞으로 내밀어 물가를 들여다봅니다. 둘레에는 마른 갈대와 자갈이 흩어져 있습니다. 신화 속 괴물이지만, 하는 일은 물고기 구경입니다. 뵈클린은 신화의 존재를 이렇게 숨 쉬는 동물처럼, 조금은 우습게 그렸습니다.",
       ],
-      look: "켄타우로스의 시선 끝을 따라 물속을 보세요. 거친 존재의 조용한 호기심이 이 그림의 핵심입니다.",
+      look: "켄타우로스의 얼굴 표정을 보세요. 무섭기보다 무언가에 홀린 아이처럼 보입니다.",
     },
     en: {
       t: [
-        "A centaur — half man, half horse — stands at the water's edge. Shaggy and massive, he is doing something unexpected: quietly watching the fish below.",
-        "Basel-born Arnold Böcklin painted mythical beings as though they were the forces of nature taking human form; the wildness of the forest and the stillness of the water live together in this one creature. His paintings were so popular that people spoke of 'Böcklin fever', and they later deeply influenced de Chirico and the Surrealists — you will meet those traces again in Part V.",
+        "Arnold Böcklin of Basel was the best-loved painter in the German-speaking world at the end of the nineteenth century. Reproductions of his Isle of the Dead hung in countless homes, and even Dalí, in Part 5, admired him.",
+        "A centaur lies on the sand by the sea: above, a man with a shaggy beard; below, the brown body of a horse with a white patch. Propped on one elbow, he leans forward to peer at the water's edge, among dry reeds and pebbles. A monster from myth — whose occupation is watching fish. Böcklin painted mythical beings like this, as breathing animals, and a little comic.",
       ],
-      look: "Follow the centaur's gaze into the water. The quiet curiosity of a rough creature is the heart of the picture.",
+      look: "Look at the centaur's expression. He seems less frightening than spellbound, like a child.",
     },
   },
   34: {
@@ -584,17 +584,17 @@ export const docent1: Record<number, Docent> = {
   37: {
     ko: {
       t: [
-        "알프스의 맑은 샘 앞에 벌거벗은 젊은 여인이 서서 물을 내려다봅니다. 그런데 물속에는 그녀의 모습만 비치는 것이 아닙니다. 기묘한 뱀 같은 존재가 웅크리고 있습니다.",
-        "이 그림의 제목은 처음에 〈비너스의 샘〉이었다가 〈악의 샘〉으로, 마지막에 〈허영〉으로 바뀌었습니다. 제목이 바뀌는 만큼 해석도 흔들립니다. 세간티니는 물감을 섞지 않고 가는 선으로 나란히 칠하는 분할주의 기법으로 고산의 투명한 빛을 표현했습니다. 상징주의의 주제와 독창적인 기법이 만난 그의 대표작입니다.",
+        "세간티니는 1894년부터 엥가딘의 말로야에 살았습니다. 해발 1,800미터의 고원, 맑은 공기 속에서 그는 알프스의 빛을 가는 색선으로 쪼개어 그렸습니다.",
+        "초록 고원의 작은 샘가에서, 붉은 머리를 늘어뜨린 벌거벗은 여인이 허리를 숙여 물을 들여다봅니다. 바위 위에는 흰 천이 걸쳐 있고, 왼쪽에는 붉은 알프스 장미가 피었습니다. 그런데 어두운 물속에 용 같기도 하고 뱀 같기도 한 생물이 웅크리고 있습니다. 여인은 그것을 보고 있을까요, 자기 모습만 보고 있을까요? 제목은 〈허영〉입니다.",
       ],
-      look: "가까이 가서 물감의 결을 보세요. 섞지 않은 가는 색선들이 멀리서는 반짝이는 빛으로 합쳐집니다.",
+      look: "가까이 가서 풀밭을 보세요. 가는 색선이 수없이 나란히 그어져, 멀리서는 반짝이는 빛으로 합쳐집니다.",
     },
     en: {
       t: [
-        "A young nude woman stands at a clear Alpine spring, looking down. But the water reflects more than her image: a strange serpent-like creature lies coiled within.",
-        "The painting was first titled Venus's Spring, then The Spring of Evil, and finally Vanity — and as the title shifted, so did its meaning. Segantini rendered the transparent mountain light with Divisionism, laying unmixed colours side by side in fine strokes. Symbolist theme and original technique meet in one of his masterpieces.",
+        "From 1894 Segantini lived at Maloja in the Engadine, a high plateau at 1,800 metres. In that clear air he painted Alpine light split into fine threads of colour.",
+        "At a small spring on a green plateau, a naked woman with long red hair bends over to look into the water. A white cloth hangs over the rock, and red alpine roses bloom at the left. But in the dark water crouches a creature somewhere between a dragon and a serpent. Is she looking at it, or only at herself? The title is Vanity.",
       ],
-      look: "Look closely at the paint. Unmixed threads of colour merge into shimmering light from a distance.",
+      look: "Go close and look at the meadow. Countless fine lines of colour run side by side and merge into glittering light from a distance.",
     },
   },
   38: {
@@ -616,33 +616,33 @@ export const docent1: Record<number, Docent> = {
   39: {
     ko: {
       t: [
-        "정장 차림의 남자가 우리를 정면으로 봅니다. 그런데 입가에 장난기가 살짝 걸려 있습니다. 권위 있는 초상화라기보다, 오래 알고 지낸 친구를 그린 듯합니다.",
-        "그림 속 인물은 1909년부터 1949년까지 40년 동안 쿤스트하우스 취리히를 이끈 초대 관장 빌헬름 바르트만입니다. 1922년 그가 뭉크의 대규모 전시를 연 뒤, 뭉크에게 직접 이 초상을 부탁했습니다. 바르트만은 피카소와 뭉크 같은 동시대 작가들을 과감히 소개했고, 그 덕분에 쿤스트하우스는 노르웨이 밖에서 손꼽히는 뭉크 소장처가 되었습니다. 이번 전시의 많은 작품이 그의 안목에서 출발했습니다.",
+        "이 초상과 옆의 40번은 같은 사람, 알프레트 뤼치가 쿤스트하우스에 기증했습니다. 뭉크를 사랑한 취리히의 수집가 덕분에, 이 전시실에서 뭉크의 초상 두 점이 나란히 걸릴 수 있었습니다.",
+        "분홍 벽 앞에 회색 양복의 남자가 한 손을 주머니에 넣고 비스듬히 서 있습니다. 뒤로는 책상이, 발밑에는 무늬 카펫이 보입니다. 콧수염 아래 입가가 살짝 올라가 있습니다. 모델은 1909년부터 40년 동안 쿤스트하우스를 이끈 관장 빌헬름 바르트만입니다. 1922년 이곳에서 뭉크의 큰 전시를 연 그는, 이듬해 뭉크에게 자신의 초상을 부탁했습니다.",
       ],
-      look: "입가의 장난기와 곧은 시선을 함께 보세요. 화가와 관장 사이의 친밀함이 느껴집니다.",
+      look: "벽에 흩어진 초록 붓 자국과 양복의 회색을 비교해 보세요. 배경이 인물보다 더 들떠 있습니다.",
     },
     en: {
       t: [
-        "A man in a suit faces us squarely — but a hint of mischief plays at his mouth. It feels less like an official portrait than a picture of an old friend.",
-        "This is Wilhelm Wartmann, the Kunsthaus Zürich's first director, who led it for forty years from 1909 to 1949. After he staged a major Munch exhibition in 1922, he asked Munch himself for this portrait. Wartmann boldly championed contemporaries like Picasso and Munch, making the Kunsthaus one of the most important Munch collections outside Norway. Many works in this exhibition began with his eye.",
+        "This portrait and no. 40 next to it were both given to the Kunsthaus by the same man, Alfred Rütschi. Thanks to this Zurich collector who loved Munch, two of his portraits can hang side by side here.",
+        "Against a pink wall a man in a grey suit stands at an angle, one hand in his pocket, with a desk behind him and a patterned rug at his feet. Beneath his moustache, the corners of his mouth lift slightly. The sitter is Wilhelm Wartmann, who directed the Kunsthaus for forty years from 1909. After staging a major Munch exhibition here in 1922, he asked Munch for his portrait the following year.",
       ],
-      look: "Take in the playful mouth and the steady gaze together — you can feel the closeness between painter and director.",
+      look: "Compare the green marks scattered on the wall with the grey of the suit. The background is livelier than the man.",
     },
   },
   40: {
     ko: {
       t: [
-        "섬세한 드레스를 입은 젊은 여인이 실물 크기로 꼿꼿이 서 있습니다. 자세는 품위 있지만, 시선은 살짝 비껴가고 두 손은 불안한 듯 포개져 있습니다.",
-        "뭉크는 겉모습을 그리면서 마음까지 그리려 했습니다. 인물 뒤의 배경을 보세요. 고요한 자세와 달리 붓질이 물결처럼 출렁입니다. 마치 그녀의 속마음이 바깥으로 번져 나온 것처럼요. 이렇게 감정을 색과 붓질로 드러내는 방식은 이후 독일 표현주의 화가들에게 큰 영향을 주었습니다.",
+        "실물 크기의 전신 초상입니다. 뭉크는 1900년대 들어 인물을 실물 크기로, 머리부터 발끝까지 세워 그리는 전신 초상을 여러 점 남겼습니다. 그림 앞에 서면 그녀와 같은 높이에서 마주 보게 됩니다.",
+        "흰 드레스의 젊은 여인이 정면을 보고 섰습니다. 높은 깃, 가느다란 허리, 두 손은 배 앞에서 가만히 포개졌습니다. 그런데 바닥은 갈색으로 기울어지고, 등 뒤 벽은 연두와 노랑의 긴 붓질로 술렁입니다. 단정한 몸과 들뜬 배경. 그 사이의 어긋남이 이 사람의 긴장을 대신 말해 줍니다.",
       ],
-      look: "인물 바로 뒤 배경의 붓 방향을 보세요. 몸은 멈춰 있는데 배경은 흔들립니다.",
+      look: "흰 드레스 아랫단을 보세요. 바닥에 닿는 부분이 흐릿하게 풀려 있어, 그녀가 조금 떠 있는 듯 보입니다.",
     },
     en: {
       t: [
-        "A young woman in a delicate gown stands upright, life-size. Her posture is dignified, but her gaze slips aside and her folded hands seem uneasy.",
-        "Munch tried to paint the mind through the outward figure. Look at the background behind her: unlike her still pose, the brushwork surges like waves, as if her inner state were spilling outward. This way of revealing emotion through colour and stroke deeply influenced the German Expressionists who followed.",
+        "This is a life-size, full-length portrait. From the 1900s Munch painted a number of full-length portraits, standing figures from head to toe at life size. In front of it you meet her eye at the same height.",
+        "A young woman in a white dress faces us: high collar, slim waist, hands quietly folded in front. Yet the floor tilts in brown, and the wall behind her stirs with long strokes of lime and yellow. A composed body and a restless background — the gap between them speaks for her tension.",
       ],
-      look: "Watch the direction of the strokes just behind her. The body is still; the background trembles.",
+      look: "Look at the hem of the white dress. Where it meets the floor it dissolves, so she seems to float a little.",
     },
   },
   41: {
@@ -680,17 +680,17 @@ export const docent1: Record<number, Docent> = {
   43: {
     ko: {
       t: [
-        "개울인데, 물보다 돌이 먼저 보입니다. 둥근 돌, 각진 돌, 푸르스름한 돌, 붉은 돌이 마치 무늬처럼 바닥을 채웁니다. 그 뒤로 푸른 산 하나가 화면을 가로지릅니다.",
-        "베른 고지대 툰 호숫가 마을 라이시겐 근처의 개울입니다. 호들러는 풍경도 엄격한 수직과 수평의 질서로 정리했습니다. 자연을 반복되는 무늬의 카펫처럼 다룬 점에서는, 1904년 빈 분리파 전시에 초대되어 클림트와 교류했던 흔적도 엿보입니다.",
+        "이 그림을 그린 1904년, 호들러는 빈 분리파 전시에 30여 점을 내걸어 큰 성공을 거두었습니다. 오랜 무명 끝에 쉰 살이 넘어 찾아온 명성이었습니다.",
+        "화면 아래 절반이 돌입니다. 회색, 분홍, 파랑, 황토색의 둥근 돌들이 개울 바닥을 빈틈없이 채우고, 그 사이로 물이 가늘게 흐릅니다. 위로는 잎이 듬성듬성한 가는 나무줄기들이 세로로 서고, 그 뒤로 푸른 산이 가로로 길게 누웠습니다. 툰 호숫가 마을 라이시겐 근처의 개울입니다. 돌 하나하나가 따로 그려졌는데도, 전체는 하나의 무늬처럼 읽힙니다.",
       ],
-      look: "돌 하나하나의 윤곽선을 보세요. 자연의 돌이 반복되는 문양처럼 정리되어 있습니다.",
+      look: "가로로 누운 산과 세로로 선 나무줄기를 함께 보세요. 수평과 수직이 화면을 엮고 있습니다.",
     },
     en: {
       t: [
-        "It is a brook, yet you see the stones before the water: round ones, angular ones, bluish ones, reddish ones, filling the bed like a pattern. Behind them a blue mountain crosses the canvas.",
-        "This stream runs near Leissigen, a village on Lake Thun in the Bernese Oberland. Hodler organised even landscape with a strict order of verticals and horizontals. Treating nature like a carpet of repeating motifs also hints at his contact with Klimt after he was invited to the Vienna Secession exhibition in 1904.",
+        "In 1904, the year of this painting, Hodler showed some thirty works at the Vienna Secession and scored a great success — fame that came after long obscurity, when he was already over fifty.",
+        "The lower half of the picture is stone. Rounded stones in grey, pink, blue and ochre fill the streambed, with water trickling thinly between them. Above, slender trunks with sparse leaves stand upright, and behind them a blue mountain lies stretched out horizontally. This is a stream near Leissigen on Lake Thun. Each stone is painted separately, yet the whole reads as a single pattern.",
       ],
-      look: "Trace the outline of each stone — nature arranged into a repeating pattern.",
+      look: "Look at the horizontal mountain and the upright trunks together. Horizontal and vertical weave the picture together.",
     },
   },
 };

@@ -87,17 +87,17 @@ export const docent2: Record<number, Docent> = {
   49: {
     ko: {
       t: [
-        "산봉우리와 하늘, 그 아래 마을이 소용돌이치는 붓질에 휩싸여 있습니다. 바람이 산을 훑고 지나가는 소리가 들리는 듯합니다.",
-        "앞의 48번과 같은 화가가 36년 뒤에 그린 그림입니다. 두꺼운 물감은 사라지고, 수채화처럼 맑고 빠른 색이 자리를 잡았습니다. 두 차례의 세계대전과 망명을 겪은 오스트리아 출신 코코슈카는 스위스를 ‘영혼의 고향’이라 불렀고, 레만 호숫가 빌뇌브에서 생애 마지막 27년을 보냈습니다.",
+        "쿤스트하우스는 이 그림을 그린 바로 그해, 1947년에 사들였습니다. 두 번의 세계대전과 망명을 거친 화가에게 스위스는 가장 먼저 손을 내민 곳 가운데 하나였습니다.",
+        "초록 산 두 개가 우뚝 솟고, 그 아래 골짜기에 마을이 빽빽하게 들어섰습니다. 오른쪽에는 뾰족한 교회 첨탑이 보입니다. 붓질은 빠르고 가볍고, 하늘과 산과 마을이 같은 속도로 흔들립니다. 48번을 그린 젊은 코코슈카는 두꺼운 물감을 짓이겼는데, 36년 뒤의 그는 물감을 얇게 펴서 빛이 통하게 했습니다. 그는 생애 마지막 27년을 스위스에서 보냈습니다.",
       ],
-      look: "45번 호들러의 〈아침의 산봉우리〉를 떠올려 보세요. 같은 몬타나를 한 사람은 고요로, 한 사람은 움직임으로 그렸습니다.",
+      look: "45번 호들러의 〈아침의 산봉우리〉를 떠올려 보세요. 같은 발레주의 산을 한 사람은 고요로, 한 사람은 움직임으로 그렸습니다.",
     },
     en: {
       t: [
-        "Peaks, sky and the village below are caught up in swirling brushwork. You can almost hear the wind sweeping across the mountains.",
-        "The same painter as No. 48, thirty-six years later. The thick paint is gone, replaced by quick, clear colour like watercolour. Austrian-born Kokoschka, who lived through two world wars and exile, called Switzerland his 'spiritual home' and spent the last twenty-seven years of his life at Villeneuve on Lake Geneva.",
+        "The Kunsthaus bought this painting in 1947, the very year it was made. For a painter who had been through two world wars and exile, Switzerland was among the first places to reach out.",
+        "Two green mountains rise steeply, with a village packed into the valley below and a pointed church spire on the right. The brushwork is fast and light, and sky, mountains and village all tremble at the same speed. The young Kokoschka of no. 48 kneaded thick paint; thirty-six years later he spread it thinly and let the light through. He spent the last twenty-seven years of his life in Switzerland.",
       ],
-      look: "Recall Hodler's Mountain Peaks in the Morning (No. 45). The same Montana, painted once as stillness and once as motion.",
+      look: "Think of Hodler's Mountain Peaks in the Morning (no. 45). The same Valais mountains — one painter saw stillness, the other movement.",
     },
   },
   50: {
@@ -215,17 +215,17 @@ export const docent2: Record<number, Docent> = {
   57: {
     ko: {
       t: [
-        "벽난로 선반 위에 이것저것 놓여 있습니다. 기타, 과일 그릇, 책, 악보. 하지만 처음엔 사물보다 부드러운 곡선과 갈색, 회색, 초록의 차분한 면들이 먼저 보입니다.",
-        "조르주 브라크는 피카소와 거의 함께 입체주의를 만든 화가입니다. 두 사람은 한때 ‘한 밧줄에 묶인 등반가’라 불릴 만큼 가까이 작업했습니다. 1928년의 이 그림에서는 초기의 엄격한 분석 대신 곡선과 질감이 부드럽게 어우러집니다. 우리는 형태를 하나씩 눈으로 따라가며, 흩어진 사물을 머릿속에서 다시 조립하게 됩니다.",
+        "조르주 브라크의 아버지와 할아버지는 집을 칠하고 꾸미는 장식 도장공이었습니다. 브라크도 처음에는 그 일을 배웠고, 나무결과 대리석 무늬를 붓으로 흉내 내는 기술을 익혔습니다. 이 그림의 벽난로에서 그 솜씨를 찾아볼 수 있습니다.",
+        "아래쪽 회백색 벽난로의 표면은 대리석처럼 얼룩져 있습니다. 그 선반 위에 기타, 초록 포도가 담긴 과일 그릇, 종이와 책이 겹쳐 놓였습니다. 화면은 어두운 갈색, 검정, 초록으로 가라앉아 있고, 사물들은 곡선을 그리며 서로 포개집니다. 1920년대 브라크는 벽난로와 작은 탁자를 소재로 한 연작을 여러 점 그렸습니다. 피카소와 함께 입체주의를 만든 지 20년, 그의 그림은 한결 차분하고 따뜻해졌습니다.",
       ],
-      look: "벽난로 선반의 윤곽을 먼저 찾아보세요. 그 위의 사물들이 차례로 드러납니다.",
+      look: "왼쪽 아래 벽난로 표면의 얼룩무늬를 가까이서 보세요. 붓으로 그린 대리석입니다.",
     },
     en: {
       t: [
-        "Things are set out on a mantelpiece: a guitar, a fruit bowl, a book, sheet music. But at first you notice soft curves and calm planes of brown, grey and green more than the objects themselves.",
-        "Georges Braque invented Cubism almost hand in hand with Picasso; the two once worked so closely they likened themselves to roped-together mountaineers. In this 1928 painting, the strict analysis of the early years gives way to gentle curves and textures. Following each form with our eyes, we reassemble the scattered objects in our minds.",
+        "Georges Braque's father and grandfather were decorative house painters. Braque first trained in the trade too, learning to imitate wood grain and marble with a brush — a skill you can spot in this painting's mantelpiece.",
+        "The off-white mantelpiece below is mottled like marble. On its shelf, a guitar, a bowl of green grapes, papers and a book overlap. The picture settles into dark browns, black and green, and objects fold over one another in curves. In the 1920s Braque painted a series of works on mantelpieces and small tables. Twenty years after inventing Cubism with Picasso, his painting had become calmer and warmer.",
       ],
-      look: "Find the outline of the mantelpiece first, and the objects on it will appear one by one.",
+      look: "Look closely at the mottled surface of the mantelpiece at lower left. It is marble painted with a brush.",
     },
   },
   58: {
@@ -247,33 +247,33 @@ export const docent2: Record<number, Docent> = {
   59: {
     ko: {
       t: [
-        "굵은 검은 윤곽선, 원통과 원과 직선, 빨강과 노랑과 파랑. 화면이 공장의 엔진처럼 맞물려 돌아갑니다.",
-        "페르낭 레제는 피스톤과 톱니바퀴 같은 기계 부품에서 새로운 아름다움을 보았습니다. 제1차 세계대전의 참호에서 대포의 금속 부품을 보며 그 생각이 굳어졌다고 합니다. 이런 시각을 ‘기계 미학’이라 부릅니다. 레제는 입체주의를 현대 도시와 산업의 에너지로 넓힌 화가입니다.",
+        "1924년, 페르낭 레제는 영화도 만들었습니다. 〈기계적 발레〉라는 제목의 짧은 실험 영화로, 냄비와 기계 부품, 사람의 눈이 리듬에 맞춰 반복해서 움직입니다. 같은 해에 그린 이 그림도 그 리듬을 닮았습니다.",
+        "회색 그러데이션으로 둥글게 칠한 원통들이 금속처럼 빛나고, 그 사이를 검은 띠와 빨강, 노랑, 분홍, 하늘색의 평평한 면이 가로지릅니다. 가운데에는 구멍 세 개가 뚫린 작은 판, 오른쪽에는 달걀 모양이 보입니다. 어떤 기계인지는 알 수 없습니다. 레제에게 중요한 것은 기계의 쓰임이 아니라, 매끈한 금속과 반복되는 부품이 주는 현대의 박자였습니다.",
       ],
-      look: "원통과 원, 직선만으로 된 형태를 찾아보세요. 기계를 그렸지만 리듬은 음악처럼 느껴집니다.",
+      look: "입체감이 있는 회색 원통과 평평한 색면을 구분해 보세요. 두 가지가 번갈아 놓이며 박자를 만듭니다.",
     },
     en: {
       t: [
-        "Heavy black outlines; cylinders, circles and straight lines; red, yellow and blue. The canvas meshes and turns like a factory engine.",
-        "Fernand Léger saw a new beauty in machine parts such as pistons and gears — an idea he said took hold in the trenches of the First World War, looking at the metal of artillery. This vision is called the 'machine aesthetic'. Léger extended Cubism into the energy of the modern city and industry.",
+        "In 1924 Fernand Léger also made a film: Ballet mécanique, a short experimental work in which saucepans, machine parts and a human eye move in repeating rhythms. This painting from the same year shares that beat.",
+        "Cylinders shaded in grey gradients gleam like metal, while black bands and flat planes of red, yellow, pink and sky blue cut across them. In the middle is a small plate with three holes; on the right, an egg shape. What machine this is, we cannot tell. What mattered to Léger was not what a machine does but the modern rhythm of smooth metal and repeated parts.",
       ],
-      look: "Find forms built only from cylinders, circles and straight lines. It depicts machinery, yet its rhythm feels like music.",
+      look: "Separate the shaded grey cylinders from the flat colour planes. Alternating, they set the beat.",
     },
   },
   60: {
     ko: {
       t: [
-        "거울 앞에서 화장을 고치는 여인. 서양 미술에서 수백 년 동안 그려진 익숙한 주제입니다. 그런데 이 그림에서는 여인도 거울도 방도 조각조각 쪼개져 있습니다.",
-        "제네바의 화가 알리스 바이이는 파리에서 입체주의와 미래주의를 가까이에서 접했습니다. 평평하게 쪼개진 형태는 입체주의를, 화면을 휘감는 속도감은 미래주의를 떠올리게 합니다. 하지만 생생한 감정과 따뜻한 색의 조화는 누구의 것도 아닌 바이이만의 것입니다. 제목 속 류드밀라 보트키나가 그림의 모델입니다.",
+        "제네바의 화가 알리스 바이이는 1906년부터 파리에서 활동하다 제1차 세계대전이 터지자 스위스로 돌아왔습니다. 전쟁 동안 그는 물감 대신 색색의 털실을 바늘로 꿰어 만든 ‘털실 그림’도 수십 점 남겼습니다.",
+        "깃털 달린 모자를 쓴 여인이 긴 담뱃대를 문 채 입술에 립스틱을 바르고 있습니다. 그리고 그 왼쪽에 거울에 비친 또 하나의 그녀가 있습니다. 노란 무늬가 박힌 흰 모피 코트는 날카로운 삼각형 조각으로 쪼개져 화면 가득 휘날리고, 앞 탁자에는 꽃병이 놓였습니다. 입체주의처럼 쪼개고, 미래주의처럼 움직이지만, 분홍과 노랑의 경쾌한 색은 바이이만의 것입니다. 모델은 제목 속 류드밀라 보트키나입니다.",
       ],
-      look: "실제 여인과 거울 속 여인을 구분해 보세요. 쪼개진 면들 사이에서 두 얼굴이 엇갈립니다.",
+      look: "실제 여인과 거울 속 여인을 찾아 짝지어 보세요. 손에 든 립스틱이 단서입니다.",
     },
     en: {
       t: [
-        "A woman retouching her make-up at a mirror — a subject painted for centuries in Western art. But here the woman, the mirror and the room are all broken into fragments.",
-        "Geneva painter Alice Bailly encountered Cubism and Futurism at close range in Paris. The flattened, fractured forms recall Cubism; the speed swirling across the surface recalls Futurism. But the vivid emotion and warm harmony of colour belong to Bailly alone. The sitter is Ludmilla Botkine, named in the title.",
+        "The Geneva painter Alice Bailly worked in Paris from 1906 and returned to Switzerland when the First World War broke out. During the war she also made dozens of 'wool paintings', stitched with coloured yarn instead of paint.",
+        "A woman in a feathered hat, a long cigarette holder in her mouth, is applying lipstick — and to her left is a second version of her, reflected in a mirror. Her white fur coat, flecked with yellow, breaks into sharp triangular shards that fly across the canvas, and a vase stands on the table in front. It fractures like Cubism and moves like Futurism, but the cheerful pinks and yellows are Bailly's own. The model is the Ludmilla Botkine of the title.",
       ],
-      look: "Try to separate the real woman from her reflection. Between the fractured planes, two faces cross.",
+      look: "Pair up the real woman and her reflection. The lipstick in her hand is the clue.",
     },
   },
   61: {
@@ -295,33 +295,33 @@ export const docent2: Record<number, Docent> = {
   62: {
     ko: {
       t: [
-        "가운데 굵은 검은 선으로 된 형상이 서 있습니다. 나무 같기도 하고, 팔을 벌린 사람 같기도 하고, 낯선 글자 같기도 합니다.",
-        "클레는 〈사냥꾼 나무〉라는 수수께끼 같은 제목을 붙여 해석을 열어 두었습니다. 그에게 나무는 뿌리에서 가지로 자라나는 창조의 상징이었습니다. 1935년, 클레는 피부와 장기가 굳어 가는 난치병에 걸렸습니다. 그 뒤로도 그는 놀라운 양의 그림을 그렸고, 선은 더 굵고 단순해졌습니다. 이 그림은 세상을 떠나기 한 해 전의 작품입니다.",
+        "1939년, 클레는 한 해 동안 1,200점이 넘는 작품을 만들었습니다. 평생 가장 많이 그린 해였습니다. 병으로 몸이 굳어 가던 시기, 그는 남은 시간과 싸우듯 그렸습니다. 이 그림도 그해의 작품입니다.",
+        "주황 바탕 위에 커다란 베이지색 형상이 서 있습니다. 주황 선으로 나뉜 조각들이 맞물려 나무 같기도, 웅크린 거인 같기도 합니다. 그리고 왼쪽 아래 구석에 막대기 같은 작은 사람 하나가 서 있습니다. 이 작은 인물이 사냥꾼일까요? 그렇다면 그는 이 거대한 나무 앞에서 너무 작습니다. 둘레에는 초록과 하늘색의 둥근 형태들이 떠 있습니다.",
       ],
-      look: "굵은 검은 선들을 보세요. 나무의 가지이자 사람의 팔이자 문자로 동시에 읽힙니다.",
+      look: "왼쪽 아래 구석의 작은 사람을 찾아보세요. 그를 찾고 나면 큰 형상이 더 크게 보입니다.",
     },
     en: {
       t: [
-        "At the centre stands a figure made of thick black lines. It might be a tree, a person with arms outstretched, or an unfamiliar letter.",
-        "Klee gave it the riddling title At the Hunter Tree, leaving interpretation open. For him the tree, growing from root to branch, was a symbol of creation. In 1935 he fell ill with a disease that gradually hardened his skin and organs. He went on painting at an astonishing rate, his lines becoming bolder and simpler. This work dates from the year before his death.",
+        "In 1939 Klee made more than 1,200 works — the most of any year in his life. As illness gradually stiffened his body, he painted as if racing against time. This picture is from that year.",
+        "On an orange ground stands a large beige form. Its pieces, divided by orange lines, interlock like a tree, or like a crouching giant. And in the bottom left corner stands a tiny stick-like person. Is this the hunter? If so, he is very small before this huge tree. Around them float rounded shapes in green and sky blue.",
       ],
-      look: "Look at the thick black lines: branch, human arm and letter all at once.",
+      look: "Find the little person in the bottom left corner. Once you have found him, the big form looks even bigger.",
     },
   },
   63: {
     ko: {
       t: [
-        "비슷한 크기의 사각형들이 체스판처럼 화면을 채우고 있습니다. 거친 황마 캔버스의 올이 그대로 비칩니다. 빨강과 파랑이 서로 맞서듯 배치되어 있습니다.",
-        "음악가 집안에서 자란 클레는 바이올린 연주자이기도 했고, 리듬과 박자를 그림으로 옮기는 데 오래 관심을 가졌습니다. 1920년대부터 이어 온 사각형 그림 연작의 후기작인 이 작품은 1937년에 그려졌습니다. 나치가 클레를 ‘퇴폐 미술가’로 낙인찍던 해입니다. 그래서 두 색의 대결을 당시 정치 상황과 연결해 읽기도 합니다.",
+        "1937년 여름, 나치는 뮌헨에서 ‘퇴폐 미술전’을 열고 클레의 작품을 조롱거리로 내걸었습니다. 클레는 이미 1933년 독일에서 쫓겨나 고향 베른에 살고 있었습니다. 이 그림은 같은 해에 그려졌습니다.",
+        "자홍색 테두리 안에 체스판이 펼쳐졌는데, 칸들이 반듯하지 않고 살짝 휘어 있습니다. 회색과 검정, 흰색 칸 사이로 빨강과 파랑 칸이 흩어져 있습니다. 가운데 오른쪽에는 원과 반원을 쌓아 올린 커다란 빨간 말, 그 아래 작은 빨간 말, 왼쪽에는 옆으로 누운 듯한 작은 파란 말이 있습니다. 판 위의 힘은 분명 한쪽으로 기울어 있습니다. 거친 황마 캔버스의 올이 그대로 비칩니다.",
       ],
-      look: "가장 눈에 띄는 붉은 형태를 찾아보세요. 체스판 위의 ‘왕’으로 읽히기도 합니다.",
+      look: "빨간 말과 파란 말의 크기를 비교해 보세요. 이 판의 승부가 어느 쪽으로 기울었는지 보입니다.",
     },
     en: {
       t: [
-        "Squares of similar size fill the canvas like a chessboard; the weave of rough burlap shows through. Red and blue are set against each other as if in battle.",
-        "Raised in a family of musicians and a violinist himself, Klee long sought to translate rhythm and metre into painting. A late work in the series of square pictures he had begun in the 1920s, this was painted in 1937 — the year the Nazis branded him a 'degenerate' artist. Some therefore read the contest of colours in light of that political moment.",
+        "In the summer of 1937 the Nazis opened the 'Degenerate Art' exhibition in Munich and hung Klee's work up for ridicule. Klee had already been driven out of Germany in 1933 and was living in his home town of Bern. This picture was painted that same year.",
+        "Inside a magenta border lies a chessboard whose squares are not straight but slightly warped. Red and blue squares are scattered among the grey, black and white. Right of centre stands a large red piece built of stacked circles and half-circles, with a smaller red piece below; on the left, a small blue piece seems to lie on its side. The balance of power on this board is clearly tilted. The weave of the rough jute canvas shows through.",
       ],
-      look: "Find the most prominent red form — some read it as the 'king' on the board.",
+      look: "Compare the size of the red pieces and the blue one. You can see which way this game has turned.",
     },
   },
   64: {
@@ -391,17 +391,17 @@ export const docent2: Record<number, Docent> = {
   68: {
     ko: {
       t: [
-        "푸른 얼굴이 우리를 봅니다. 형태는 일그러지고, 색은 격렬하게 부딪힙니다. 초상화인데 누구를 그렸는지보다 어떤 감정인지가 먼저 다가옵니다.",
-        "한스 리히터는 전쟁에서 입은 부상을 치료하러 스위스에 왔다가 취리히의 다다이스트들을 만났습니다. 1917년 그는 100여 점에 이르는 ‘환영적 초상’ 연작을 그렸는데, 이 그림도 그중 하나입니다. 전쟁이 남긴 충격이 일그러진 얼굴에 배어 있습니다. 리히터는 훗날 추상 영화를 만든 실험 영화의 선구자로도 이름을 남겼습니다.",
+        "이 그림을 쿤스트하우스에 기증한 사람은 리히터의 아내 프리다입니다. 리히터는 그 한 해 전인 1976년 세상을 떠났습니다. 그는 이 시절 뒤로 추상 영화를 만들며 실험 영화의 선구자가 되었습니다.",
+        "화면 가득 파란 얼굴이 우리를 내려다봅니다. 한쪽 눈은 검게 움푹 꺼졌고, 다른 쪽 눈은 흰자위가 번뜩입니다. 입꼬리는 비스듬히 올라갔습니다. 배경 오른쪽에는 빨강과 주황이 불길처럼 번집니다. 오른쪽 아래에는 ‘HR 17’, 1917년이라는 서명이 있습니다. 전쟁에서 다쳐 취리히로 온 리히터가 다다 친구들 사이에서 그린 연작 가운데 하나로, 누구의 얼굴인지보다 어떤 마음의 상태인지가 먼저 다가옵니다.",
       ],
-      look: "얼굴의 푸른색이 어디에서 가장 짙어지는지 보세요. 감정의 중심이 그곳에 있습니다.",
+      look: "두 눈을 번갈아 보세요. 꺼진 눈과 빛나는 눈이 한 얼굴 안에서 어긋납니다.",
     },
     en: {
       t: [
-        "A blue face looks back at us. Its forms are distorted, its colours clash violently. It is a portrait, but the emotion reaches us before the identity of the sitter.",
-        "Hans Richter came to Switzerland to recover from a war wound and met the Zurich Dadaists. In 1917 he painted a series of around a hundred 'visionary portraits', of which this is one; the shock of war seeps through the distorted face. Richter later became a pioneer of experimental film, making some of the first abstract films.",
+        "This painting was given to the Kunsthaus by Richter's wife Frida, a year after his death in 1976. After these years Richter went on to make abstract films and became a pioneer of experimental cinema.",
+        "A blue face fills the canvas and looks down at us. One eye is a sunken black hollow; in the other the white flashes. The corner of the mouth curls up at an angle, and on the right of the background red and orange spread like flames. At lower right is the signature 'HR 17' — 1917. One of a series Richter painted among his Dada friends after coming to Zurich wounded from the war, it presents a state of mind before it presents a person.",
       ],
-      look: "Find where the blue of the face grows deepest — the emotional centre lies there.",
+      look: "Look from one eye to the other. A hollow eye and a gleaming eye clash within one face.",
     },
   },
   69: {
@@ -423,17 +423,17 @@ export const docent2: Record<number, Docent> = {
   70: {
     ko: {
       t: [
-        "나무로 된 작은 물체가 받침 위에 서 있습니다. 기계 부품 같기도 하고, 사람 모양 같기도 합니다. 정체를 알 수 없는 이 물건이 이번 전시에서 가장 수수께끼 같은 작품 가운데 하나입니다.",
-        "뉴욕 다다를 이끈 만 레이는 제도용 기계에서 부품 하나를 떼어 내 이 조각을 만들었습니다. 원래의 쓰임에서 떨어져 나온 순간, 그 부품은 무엇을 닮을 필요도, 어디에 쓰일 필요도 없는 ‘그 자체’가 됩니다. 제목이 가리키는 다다의 원리입니다. 훗날 청동으로도 여러 점 만들어졌지만, 이 나무 작품은 남아 있는 유일한 원본입니다.",
+        "만 레이의 본명은 에마누엘 라드니츠키, 미국 필라델피아 태생입니다. 뉴욕에서 마르셀 뒤샹과 함께 다다를 이끌었고, 1921년 파리로 건너가 사진가로 더 유명해졌습니다. 카메라 없이 인화지 위에 물건을 올려 찍은 ‘레이요그래프’가 그가 이름 붙인 기법입니다.",
+        "받침대 위에 갈색 나무 막대가 곧게 서 있습니다. 길쭉한 홈이 파이고, 허리에는 둥글게 깎인 굴곡이 있으며, 꼭대기에는 작은 구멍 하나가 뚫려 있습니다. 원래는 제도용 기계의 한 부품이었습니다. 만 레이는 그것을 떼어 세우고 ‘그 자체로’라는 이름을 붙였습니다. 이 나무 원본을 바탕으로 수십 년 뒤 청동본이 만들어졌습니다.",
       ],
-      look: "이것이 원래 어떤 기계의 일부였을지 상상해 보세요. 쓰임을 잃은 순간, 물건은 조각이 됩니다.",
+      look: "꼭대기의 작은 구멍과 허리의 굴곡을 보세요. 부품이었을 때의 쓰임을 잃자, 사람의 머리와 몸처럼 보이기 시작합니다.",
     },
     en: {
       t: [
-        "A small wooden object stands on a base. It could be a machine part, or a human figure. This unidentifiable thing is one of the most puzzling works in the exhibition.",
-        "Man Ray, who led New York Dada, made this sculpture from a single part taken off a drafting machine. Detached from its original function, the part no longer needs to resemble anything or be used for anything: it simply is — 'by itself', the Dada principle the title names. Bronze versions were later cast, but this wooden piece is the only surviving original.",
+        "Man Ray was born Emmanuel Radnitzky in Philadelphia. He led New York Dada with Marcel Duchamp, then moved to Paris in 1921, where he became even better known as a photographer. The 'rayograph' — a photograph made without a camera by placing objects on photographic paper — was the technique he named after himself.",
+        "On a base stands an upright brown wooden bar, cut with a long slot, carved into a rounded curve at the waist and pierced with a small hole at the top. It was originally a part of a drafting machine. Man Ray detached it, stood it up and named it By Itself. Decades later, bronze versions were cast from this wooden original.",
       ],
-      look: "Imagine what machine this once belonged to. The moment it lost its use, the object became sculpture.",
+      look: "Look at the little hole at the top and the curve at the waist. Freed from its function as a part, it begins to look like a human head and body.",
     },
   },
   71: {
