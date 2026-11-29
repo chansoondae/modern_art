@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { DOCENT, HIGHLIGHTS, I18N, SECTIONS, WORKS, pad, secOf, type Lang, type Work } from "./data";
+import { DOCENT, HIGHLIGHTS, I18N, RELATED, SECTIONS, WORKS, pad, secOf, type Lang, type Related, type Work } from "./data";
 import { homePath, parsePath, workPath } from "./lib/paths";
 import Menu from "./Menu";
 import Tour from "./Tour";
@@ -81,6 +81,8 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [tour, setTour] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  /** 함께 보기에서 연 외부 이미지 (크게 보기) */
+  const [viewer, setViewer] = useState<Extract<Related, { kind: "image" }> | null>(null);
   const pendingPlay = useRef(false);
   const t = I18N[lang];
   const w = WORKS[no - 1];
@@ -428,6 +430,22 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
           )}
         </section>
 
+        {RELATED[no]?.length ? (
+          <SeeAlso
+            items={RELATED[no]}
+            lang={lang}
+            images={images}
+            onWork={(n) => {
+              track("see_also_work", { from: no, to: n });
+              goTo(n);
+            }}
+            onImage={(r) => {
+              track("see_also_image", { work_no: no, id: r.id });
+              setViewer(r);
+            }}
+          />
+        ) : null}
+
         <dl className="facts">
           <div>
             <dt>{t.medium}</dt>
@@ -573,6 +591,8 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
         />
       )}
 
+      {viewer && <ImageViewer item={viewer} lang={lang} onClose={() => setViewer(null)} />}
+
       {menu && (
         <Menu
           lang={lang}
@@ -595,6 +615,116 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
           }}
         />
       )}
+    </div>
+  );
+}
+
+/** 해설 아래 ‘함께 보기’: 전시 안 작품은 그 작품으로 이동, 외부 이미지는 크게 보기, 저작권 자료는 외부 링크 */
+function SeeAlso({
+  items,
+  lang,
+  images,
+  onWork,
+  onImage,
+}: {
+  items: Related[];
+  lang: Lang;
+  images: Record<number, Img>;
+  onWork: (no: number) => void;
+  onImage: (r: Extract<Related, { kind: "image" }>) => void;
+}) {
+  return (
+    <section className="see-also" aria-label={lang === "ko" ? "함께 보기" : "See also"}>
+      <h3>{lang === "ko" ? "함께 보기" : "See also"}</h3>
+      <ul>
+        {items.map((r, i) => {
+          if (r.kind === "work") {
+            const x = WORKS[r.no - 1];
+            const im = images[r.no];
+            return (
+              <li key={i}>
+                <a href={workPath(lang, r.no)} onClick={inPage(() => onWork(r.no))} style={{ "--c": secOf(x.sec).color } as React.CSSProperties}>
+                  <span className="sa-thumb">{im ? <img src={im.thumb ?? im.src} alt="" loading="lazy" decoding="async" /> : <i>{pad(r.no)}</i>}</span>
+                  <span className="sa-text">
+                    <b>
+                      <em>{pad(r.no)}</em> {x.title[lang]}
+                    </b>
+                    <small>
+                      {x.artist[lang]} · {r.why[lang]}
+                    </small>
+                  </span>
+                  <span className="sa-go" aria-hidden>
+                    →
+                  </span>
+                </a>
+              </li>
+            );
+          }
+          if (r.kind === "image")
+            return (
+              <li key={i}>
+                <button onClick={() => onImage(r)}>
+                  <span className="sa-thumb">
+                    <img src={`/related/thumbs/${r.id}.jpg`} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="sa-text">
+                    <b>{r.title[lang]}</b>
+                    <small>{r.why[lang]}</small>
+                  </span>
+                  <span className="sa-go" aria-hidden>
+                    ⤢
+                  </span>
+                </button>
+              </li>
+            );
+          return (
+            <li key={i}>
+              <a href={r.href} target="_blank" rel="noopener noreferrer" className="sa-link">
+                <span className="sa-thumb sa-ext" aria-hidden>
+                  ↗
+                </span>
+                <span className="sa-text">
+                  <b>{r.title[lang]}</b>
+                  <small>{r.why[lang]}</small>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/** 외부 이미지 크게 보기 — 출처·라이선스 함께 표시. 배경·ESC로 닫기 */
+function ImageViewer({ item, lang, onClose }: { item: Extract<Related, { kind: "image" }>; lang: Lang; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+  return (
+    <div className="iv" role="dialog" aria-modal="true" aria-label={item.title[lang]} onClick={onClose}>
+      <figure onClick={(e) => e.stopPropagation()}>
+        <img src={`/related/${item.id}.jpg`} alt={item.title[lang]} />
+        <figcaption>
+          <b>{item.title[lang]}</b>
+          <span>
+            {item.credit[lang]} · {item.license} ·{" "}
+            <a href={item.source} target="_blank" rel="noopener noreferrer">
+              Wikimedia Commons ↗
+            </a>
+          </span>
+        </figcaption>
+      </figure>
+      <button className="iv-x" onClick={onClose} aria-label={lang === "ko" ? "닫기" : "Close"}>
+        ✕
+      </button>
     </div>
   );
 }

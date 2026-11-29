@@ -7,7 +7,7 @@
  *  - 설치할 때 홈과 썸네일 85개(약 0.4MB)를 미리 저장 → 챕터 줄·작품 목록은 처음부터 오프라인 가능
  * 캐시 구조를 바꾸면 VERSION을 올리세요. 이전 캐시는 자동으로 지워집니다.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `ma-pages-${VERSION}`;
 const ASSETS = `ma-assets-${VERSION}`;
 const PRECACHE = ["/", "/en/", ...Array.from({ length: 85 }, (_, i) => `/thumbs/${i + 1}.jpg`)];
@@ -93,7 +93,7 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") return event.respondWith(networkFirst(request));
   if (url.pathname.startsWith("/_next/static/")) return event.respondWith(cacheFirst(request));
-  if (/^\/(works|thumbs|img|og)\//.test(url.pathname) || /\.(png|jpe?g|webp|svg|ico|woff2?)$/.test(url.pathname))
+  if (/^\/(works|thumbs|img|og|related)\//.test(url.pathname) || /\.(png|jpe?g|webp|svg|ico|woff2?)$/.test(url.pathname))
     return event.respondWith(staleWhileRevalidate(event));
   // 나머지(사이트맵 등)는 브라우저 기본 동작
 });

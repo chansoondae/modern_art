@@ -83,6 +83,7 @@ app/
 scripts/
   make_og.py      공유 미리보기 카드(1200×630) 만들기 → public/og/
   optimize_images.py  작품 이미지 다시 압축 + 160px 썸네일 만들기 → public/thumbs/
+app/data/related.ts  해설 아래 ‘함께 보기’: 전시 안 작품 링크, 외부 이미지(public/related/, Wikimedia Commons PD·CC), 저작권 자료는 외부 링크만
 public/sw.js      오프라인 캐시(서비스 워커): 한 번 본 페이지·이미지와 썸네일 85개를 기기에 저장. localhost에서는 꺼짐(?sw=1로 시험)
 app/global-not-found.tsx  국문·영문 404 화면
 public/

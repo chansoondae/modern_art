@@ -5,6 +5,7 @@ import { WORKS } from "./works";
 import type { Docent, Section } from "./types";
 
 export * from "./content";
+export { RELATED, type Related } from "./related";
 export * from "./types";
 export { WORKS };
 
