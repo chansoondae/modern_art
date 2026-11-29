@@ -14,6 +14,8 @@ type Props = {
   tab: Tab;
   current: number;
   images: Record<number, Img>;
+  /** 처음부터 ★ 주요작만 보이게 */
+  highlightsOnly?: boolean;
   onTab: (t: Tab) => void;
   onLang: (l: Lang) => void;
   onClose: () => void;
@@ -28,11 +30,11 @@ function norm(s: string) {
     .replace(/[\s·.,'’()\-–]/g, "");
 }
 
-export default function Menu({ lang, home = false, tab, current, images, onTab, onLang, onClose, onSelect }: Props) {
+export default function Menu({ lang, home = false, tab, current, images, highlightsOnly = false, onTab, onLang, onClose, onSelect }: Props) {
   const t = I18N[lang];
   const O: Lang = lang === "ko" ? "en" : "ko";
   const [q, setQ] = useState("");
-  const [hl, setHl] = useState(false);
+  const [hl, setHl] = useState(highlightsOnly);
   const bodyRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -188,7 +190,7 @@ export default function Menu({ lang, home = false, tab, current, images, onTab, 
                           aria-current={w.no === current ? "true" : undefined}
                         >
                           <span className="thumb" aria-hidden>
-                            {images[w.no] ? <img src={images[w.no].src} alt="" loading="lazy" /> : <span>{pad(w.no)}</span>}
+                            {images[w.no] ? <img src={images[w.no].thumb ?? images[w.no].src} alt="" loading="lazy" decoding="async" /> : <span>{pad(w.no)}</span>}
                           </span>
                           <span className="row-body">
                             <span className="row-title">

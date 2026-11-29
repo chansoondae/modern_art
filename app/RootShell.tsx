@@ -69,6 +69,10 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
         <Script id="gtm" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
         </Script>
+        {/* 오프라인 캐시(public/sw.js) — 개발 중(localhost)에는 꺼 둠. 시험하려면 주소에 ?sw=1 */}
+        <Script id="sw" strategy="afterInteractive">
+          {`if('serviceWorker' in navigator&&(!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)||/[?&]sw=1/.test(location.search))){var r=function(){navigator.serviceWorker.register('/sw.js').catch(function(){});};if(document.readyState==='complete')r();else window.addEventListener('load',r);}`}
+        </Script>
       </body>
     </html>
   );

@@ -45,7 +45,8 @@ export function loadImages(): Record<number, Img> {
       try {
         size = imageSize(fs.readFileSync(path.join(dir, name)));
       } catch {}
-      map[no] = { src: `/works/${encodeURIComponent(name)}`, w: size?.[0], h: size?.[1] };
+      const thumb = fs.existsSync(path.join(process.cwd(), "public", "thumbs", `${no}.jpg`)) ? `/thumbs/${no}.jpg` : undefined;
+      map[no] = { src: `/works/${encodeURIComponent(name)}`, thumb, w: size?.[0], h: size?.[1] };
     }
   }
   cache = map;

@@ -82,6 +82,9 @@ app/
     types.ts      데이터 타입
 scripts/
   make_og.py      공유 미리보기 카드(1200×630) 만들기 → public/og/
+  optimize_images.py  작품 이미지 다시 압축 + 160px 썸네일 만들기 → public/thumbs/
+public/sw.js      오프라인 캐시(서비스 워커): 한 번 본 페이지·이미지와 썸네일 85개를 기기에 저장. localhost에서는 꺼짐(?sw=1로 시험)
+app/global-not-found.tsx  국문·영문 404 화면
 public/
   og/home.jpg, og/works/1–85.jpg   공유 미리보기 카드
   img/hero.jpg    전시 소개 화면의 모네 〈디에프의 절벽〉 (포스터에서 잘라 냄)
@@ -152,6 +155,7 @@ public/
 - 이동 버튼(챕터·작품 슬라이드, 이전·다음, 다음 작품, 메뉴 목록, KO/EN)은 모두 실제 링크라 검색엔진이 따라갈 수 있습니다.
 - 구조화 데이터(JSON-LD): 홈은 `WebSite` + `ExhibitionEvent`(기간·장소·주최), 작품은 `VisualArtwork`(작가·제작연도·재질·소장처·이미지) + `BreadcrumbList`.
 - **공유 미리보기(OG·Twitter)**: 작품마다 1200×630 카드(작품 이미지 + 번호·제목·작가·전시명)를 첫 이미지로, 작품 원본을 두 번째로 넣었습니다. 카카오톡·페이스북·X에서 잘리지 않습니다.
+  - 새 작품 이미지를 넣으면 먼저 `python3 scripts/optimize_images.py`(압축·썸네일), 그다음 카드를 다시 만드세요.
   - 카드 다시 만들기: `python3 scripts/make_og.py` (일부만: `python3 scripts/make_og.py 14 73`). 작품 이미지나 제목을 바꾸면 실행하세요.
 - 배포 후: Google Search Console에 사이트를 등록하고 `사이트맵 → https://도메인/sitemap.xml`을 제출하세요. 카카오톡 미리보기가 예전 것으로 남으면 [카카오 공유 디버거](https://developers.kakao.com/tool/debugger/sharing)에서 캐시를 지우세요.
 

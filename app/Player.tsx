@@ -7,7 +7,8 @@ import Menu from "./Menu";
 import Tour from "./Tour";
 import { forSpeech, sentences, useSpeech, type Seg } from "./useSpeech";
 
-export type Img = { src: string; w?: number; h?: number };
+/** src: 원본(가로 800px), thumb: 160px 정사각형 썸네일 (scripts/optimize_images.py) */
+export type Img = { src: string; thumb?: string; w?: number; h?: number };
 
 const RATES = [0.8, 1, 1.2, 1.4];
 
@@ -41,6 +42,8 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   const [lang, setLang] = useState<Lang>(initialLang);
   const [no, setNo] = useState(initialNo);
   const [menu, setMenuState] = useState<Tab | null>(null);
+  /** 메뉴를 ★ 주요작 필터가 켜진 상태로 열기 (전시 끝 카드에서) */
+  const [menuHl, setMenuHl] = useState(false);
   const menuPushed = useRef(false);
   /* 메뉴 열기/닫기 — 주소 해시(#works)와 함께 움직여 휴대폰 ‘뒤로’로 닫을 수 있음 */
   const menuRef = useRef<Tab | null>(null);
@@ -97,8 +100,12 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
     const fromHash = m ? Number(m[1]) : NaN;
     const visited = !!localStorage.getItem("ma-visited");
     const last = Number(localStorage.getItem("ma-last"));
+    // 주소가 가리키는 작품: 오프라인일 때 서비스 워커가 다른 작품의 저장된 페이지를 대신 주더라도 주소대로 보여 줌
+    const fromPath = parsePath(location.pathname);
+    if (fromPath.lang !== initialLang && !q) setLang(fromPath.lang);
     let start = initialNo;
     if (fromHash >= 1 && fromHash <= TOTAL) start = fromHash;
+    else if (fromPath.no && fromPath.no >= 1 && fromPath.no <= TOTAL) start = fromPath.no;
     else if (home && visited && last >= 1 && last <= TOTAL) start = last;
     setNo(start);
     startRef.current = start;
@@ -372,7 +379,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
               aria-label={`${pad(x.no)} ${x.title[lang]} — ${x.artist[lang]}`}
               onClick={inPage(() => goTo(x.no))}
             >
-              <span className="wk-img">{images[x.no] ? <img src={images[x.no].src} alt="" loading="lazy" decoding="async" /> : <i>{pad(x.no)}</i>}</span>
+              <span className="wk-img">{images[x.no] ? <img src={images[x.no].thumb ?? images[x.no].src} alt="" loading="lazy" decoding="async" /> : <i>{pad(x.no)}</i>}</span>
               <span className="wk-no">{pad(x.no)}</span>
             </a>
           ))}
@@ -442,7 +449,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
         </dl>
 
 
-        {next && (
+        {next ? (
           <a className="up-next" href={workPath(lang, next)} rel="next" onClick={inPage(() => goTo(next))}>
             <small>{t.nextWork}</small>
             <span>
@@ -450,6 +457,27 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
             </span>
             <em>{WORKS[next - 1].artist[lang]}</em>
           </a>
+        ) : (
+          /* 마지막 작품 뒤: 전시 끝 카드 */
+          <section className="the-end" aria-label={t.endLabel}>
+            <small>{t.endLabel}</small>
+            <h2>{t.endTitle}</h2>
+            <p>{t.endBody}</p>
+            <div className="end-actions">
+              <a className="end-main" href={homePath(lang)} onClick={inPage(() => goTo(1))}>
+                {t.restart}
+              </a>
+              <button onClick={() => setMenu("works")}>{t.browseWorks}</button>
+              <button
+                onClick={() => {
+                  setMenuHl(true);
+                  setMenu("works");
+                }}
+              >
+                {t.browseHighlights}
+              </button>
+            </div>
+          </section>
         )}
       </main>
 
@@ -552,10 +580,15 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
           home={home}
           current={no}
           images={images}
+          highlightsOnly={menuHl}
           onTab={setMenu}
           onLang={setLang}
-          onClose={() => closeMenu()}
+          onClose={() => {
+            setMenuHl(false);
+            closeMenu();
+          }}
           onSelect={(n) => {
+            setMenuHl(false);
             closeMenu(true);
             history.replaceState(null, "", workPath(lang, n));
             goTo(n);
@@ -582,6 +615,10 @@ function ArtFrame({ w, img, lang, noImage }: { w: Work; img?: Img; lang: Lang; n
           alt={`${w.artist[lang]}, ${w.title[lang]} (${w.date[lang]})`}
           fetchPriority="high"
           decoding="async"
+          // 오프라인이라 원본을 못 받으면, 미리 저장해 둔 썸네일로 대신 보여 줌
+          onError={(e) => {
+            if (img.thumb && !e.currentTarget.src.endsWith(img.thumb)) e.currentTarget.src = img.thumb;
+          }}
         />
       </figure>
     );

@@ -70,8 +70,8 @@ export function homeMetadata(lang: Lang): Metadata {
       title,
       description,
       images: [
+        // og:image는 하나만: 네이버 등은 여러 개일 때 마지막 이미지를 쓰기도 해서 공유 카드가 아닌 이미지가 뜸
         { url: "/og/home.jpg", width: 1200, height: 630, type: "image/jpeg", alt: `${NAME[lang]} — ${SUB[lang]} · 2026.11.27–2027.4.18` },
-        { url: "/img/poster.jpg", width: 720, height: 888, type: "image/jpeg", alt: `${NAME[lang]} 포스터` },
       ],
     },
     twitter: { card: "summary_large_image", title, description, images: [{ url: "/og/home.jpg", alt: `${NAME[lang]} — ${SUB[lang]}` }] },
@@ -82,16 +82,14 @@ export function homeMetadata(lang: Lang): Metadata {
 export function workMetadata(lang: Lang, no: number): Metadata {
   const w = WORKS[no - 1];
   const sec = secOf(w.sec)[lang];
-  const img = loadImages()[no];
   const title = `${w.title[lang]} — ${w.artist[lang]} | ${NAME[lang]}`;
   const lead =
     lang === "ko"
       ? `${w.artist.ko} 〈${w.title.ko}〉(${w.date.ko}) 도슨트 해설. `
       : `${w.artist.en}, ${w.title.en} (${w.date.en}) — audio guide. `;
   const description = clip(lead + DOCENT[no][lang].t[0], 155);
-  // 공유 카드(1200×630, scripts/make_og.py가 만듦)를 먼저, 작품 원본 이미지를 두 번째로
+  // 공유 카드(1200×630, scripts/make_og.py가 만듦) 하나만. 원본 이미지를 함께 넣으면 네이버가 원본을 골라 씀
   const card = { url: `/og/works/${no}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: `No. ${no} ${w.artist[lang]}, ${w.title[lang]} — ${NAME[lang]}` };
-  const original = img ? [{ url: img.src, width: img.w, height: img.h, type: "image/jpeg", alt: `${w.artist[lang]}, ${w.title[lang]} (${w.date[lang]})` }] : [];
   return {
     title: { absolute: title },
     description,
@@ -105,7 +103,7 @@ export function workMetadata(lang: Lang, no: number): Metadata {
       title,
       description,
       section: `${sec.label} · ${sec.title}`,
-      images: [card, ...original],
+      images: [card],
       authors: [w.artist[lang]],
       tags: [w.artist[lang], w.artist[lang === "ko" ? "en" : "ko"], sec.title, NAME[lang], "Kunsthaus Zürich"],
     },
