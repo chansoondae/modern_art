@@ -10,9 +10,11 @@ export type Img = { src: string; w?: number; h?: number };
 
 const RATES = [0.8, 1, 1.2, 1.4];
 
-/** Google Tag Manager 데이터 레이어로 이벤트 보내기 (GTM에서 GA4 이벤트 태그로 연결) */
+/** 이벤트 보내기: GA4(gtag)로 직접 전송. GTM 쪽에서도 쓸 수 있게 dataLayer에도 남김 */
+type GtagWindow = { gtag?: (...args: unknown[]) => void; dataLayer?: Record<string, unknown>[] };
 function track(event: string, params: Record<string, unknown> = {}) {
-  const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+  const w = window as unknown as GtagWindow;
+  w.gtag?.("event", event, params);
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event, ...params });
 }
@@ -66,6 +68,9 @@ export default function Player({ images }: { images: Record<number, Img> }) {
   const O: Lang = lang === "ko" ? "en" : "ko";
   const d = DOCENT[no][lang];
 
+  // 처음 열 때 실제로 보여 줄 작품 번호 — 그 전의 기본값(1번) 조회는 집계하지 않기 위함
+  const startRef = useRef<number | null>(null);
+
   /* 시작: 주소의 #no-14, ?lang=en, 마지막으로 본 작품 복원 */
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("lang");
@@ -77,6 +82,7 @@ export default function Player({ images }: { images: Record<number, Img> }) {
     const last = Number(localStorage.getItem("ma-last"));
     const start = fromHash >= 1 && fromHash <= TOTAL ? fromHash : last >= 1 && last <= TOTAL ? last : 1;
     setNo(start);
+    startRef.current = start;
     const tabHash = location.hash.match(/^#(works|about|info)$/);
     if (tabHash) setMenuState(tabHash[1] as Tab); // #works · #about · #info 로 메뉴 바로 열기
     else if (!m && !localStorage.getItem("ma-visited")) setMenuState("about"); // 첫 방문은 전시 소개부터
@@ -159,7 +165,9 @@ export default function Player({ images }: { images: Record<number, Img> }) {
   /* 작품이 바뀌면: 음성 정지, 맨 위로, 주소·마지막 작품 저장, (이어 듣기면) 자동 재생 */
   useEffect(() => {
     localStorage.setItem("ma-last", String(no));
-    track("work_view", { work_no: no, work_title: WORKS[no - 1].title.ko, artist: WORKS[no - 1].artist.ko, section: WORKS[no - 1].sec, lang });
+    const counted = startRef.current === null || startRef.current === no;
+    if (startRef.current === no) startRef.current = null;
+    if (counted) track("work_view", { work_no: no, work_title: WORKS[no - 1].title.ko, artist: WORKS[no - 1].artist.ko, section: WORKS[no - 1].sec, lang });
     window.scrollTo({ top: 0 });
     if (pendingPlay.current) {
       pendingPlay.current = false;

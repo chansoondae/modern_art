@@ -134,11 +134,13 @@ public/
 - **★ 주요작:** 편집 기준의 추천입니다.
 - **관람 정보:** 관람 시간·요금은 확정 정보가 없어 "공식 안내 확인"으로 두었습니다. 확정되면 `content.ts`의 `infoRows`를 수정하세요.
 
-## 방문 분석 (Google Tag Manager)
+## 방문 분석 (Google Analytics 4 · Tag Manager)
 
-`app/layout.tsx`에 Google Tag Manager 컨테이너 `GTM-P3G9WX3J`가 설치되어 있습니다. GA4 등 실제 태그는 GTM 관리 화면에서 설정합니다.
+`app/layout.tsx`에 두 가지가 설치되어 있습니다.
+- **Google Analytics 4** `G-48NFL60JRC` (스트림 ID 16439047417) — gtag.js로 직접 연결. 아래 이벤트가 바로 GA4로 들어갑니다.
+- **Google Tag Manager** `GTM-P3G9WX3J` — 추가 태그용. GTM 안에 GA4 태그를 또 만들면 **중복 집계**되니 만들지 마세요.
 
-작품 이동은 주소의 `#no-14` 부분만 바뀌어 기본 페이지뷰로는 잡히지 않으므로, 아래 이벤트를 `dataLayer`로 보냅니다 (`app/Player.tsx`의 `track`).
+작품 이동은 주소의 `#no-14` 부분만 바뀌므로, 작품별 집계는 아래 이벤트로 합니다 (`app/Player.tsx`의 `track`).
 
 | 이벤트 | 시점 | 매개변수 |
 |---|---|---|
@@ -147,4 +149,17 @@ public/
 | `docent_pause` | 재생 중 일시 정지 | `work_no`, `lang` |
 | `docent_complete` | 한 작품 해설을 끝까지 들음 | `work_no`, `lang`, `rate` |
 
-GTM에서 각 이벤트를 **맞춤 이벤트 트리거**로 받고, **GA4 이벤트 태그**로 연결한 뒤 매개변수를 데이터 영역 변수로 넘기면 됩니다.
+### GA4에서 한 번 설정
+관리 → 맞춤 정의 → **맞춤 측정기준 만들기**(범위: 이벤트): `work_no`, `work_title`, `artist`, `section`, `lang`, `rate`
+등록한 뒤부터 쌓인 데이터만 보고서에 나뉘어 보입니다. 이벤트 자체는 지금도 수집됩니다.
+
+### 보고서 보는 법 (탐색 → 자유 형식)
+| 알고 싶은 것 | 설정 |
+|---|---|
+| 많이 본 작품 | 필터 `이벤트 이름 = work_view`, 행 `work_title`, 값 `이벤트 수` |
+| 많이 들은 해설 | 필터 `docent_play`, 행 `work_title` |
+| 끝까지 듣는 비율 | 작품별 `docent_complete` 수 ÷ `docent_play` 수 |
+| 언제 많이 재생하나 | 필터 `docent_play`, 행 `시간`(또는 `요일`·`날짜`) |
+| 국문/영문 비율 | 행 `lang` |
+
+실시간 확인: GA4 → 보고서 → **실시간**에서 휴대폰으로 접속해 작품을 넘기면 `work_view`가 바로 보입니다.

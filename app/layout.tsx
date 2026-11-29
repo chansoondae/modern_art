@@ -12,6 +12,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 // Google Tag Manager 컨테이너 ID
 const GTM_ID = "GTM-P3G9WX3J";
+// Google Analytics 4 측정 ID (스트림 ID 16439047417)
+const GA_ID = "G-48NFL60JRC";
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
@@ -46,7 +48,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
         </noscript>
         {children}
-        {/* Google Tag Manager — GA4 등 태그는 GTM 컨테이너에서 설정 */}
+        {/* Google Analytics 4 (gtag.js) — 작품 조회·도슨트 재생 이벤트는 Player.tsx의 track()이 보냄 */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        {/* gtag 함수를 먼저 만들어 두어, 스크립트가 늦게 와도 첫 작품 조회 이벤트가 대기열에 쌓이도록 */}
+        <Script id="ga4" strategy="beforeInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');`}
+        </Script>
+        {/* Google Tag Manager — 추가 태그용 컨테이너 */}
         <Script id="gtm" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
         </Script>
