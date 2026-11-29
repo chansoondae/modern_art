@@ -20,6 +20,9 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "og"
 W, H = 1200, 630
+# 네이버 등은 1.91:1 카드를 약 1.67:1로 가운데만 잘라 보여 줌(양옆 약 75px씩 잘림).
+# 글자·작품은 좌우 SAFE(100px) 안쪽에만 둠. 배경·그림은 가장자리까지 채움
+SAFE = 100
 PAPER = (251, 250, 247)
 INK = (20, 20, 20)
 INK2 = (70, 68, 64)
@@ -107,11 +110,18 @@ def fit_title(draw, text, max_w, sizes, max_lines=2, weight="bold"):
     return f, wrap(draw, text, f, max_w, max_lines)
 
 
-def footer(draw, x, y, color):
+def footer(draw, x, y, color, max_w):
     draw.rectangle([x, y, x + 60, y + 5], fill=color)
-    draw.text((x, y + 18), "모던 아트의 탄생", font=font(26, "bold"), fill=INK)
-    draw.text((x + draw.textlength("모던 아트의 탄생 ", font=font(26, "bold")), y + 22), "Modern Art in Times of Change", font=serif(20, False), fill=INK2)
-    draw.text((x, y + 56), "국립중앙박물관 특별전시실 1 · 2026.11.27 – 2027.4.18", font=font(20, "medium"), fill=MUTE)
+    ko = font(26, "bold")
+    draw.text((x, y + 18), "모던 아트의 탄생", font=ko, fill=INK)
+    en = "Modern Art in Times of Change"
+    ex = x + draw.textlength("모던 아트의 탄생 ", font=ko)
+    for size in (20, 19, 18, 17, 16):
+        ef = serif(size, False)
+        if ex + draw.textlength(en, font=ef) <= x + max_w:
+            break
+    draw.text((ex, y + 22 + (20 - size) // 2), en, font=ef, fill=INK2)
+    draw.text((x, y + 56), "국립중앙박물관 특별전시실 1 · 2026.11.27 – 2027.4.18", font=font(19, "medium"), fill=MUTE)
 
 
 def make_work(w, sections, labels, hl):
@@ -121,7 +131,7 @@ def make_work(w, sections, labels, hl):
     d = ImageDraw.Draw(img)
 
     # 왼쪽: 작품 (검은 액자 + 연한 배경)
-    box = (40, 40, 560, 590)  # 520 × 550
+    box = (SAFE, 40, 560, 590)  # 460 × 550 — 왼쪽은 잘리는 영역(SAFE) 밖으로 나가지 않게
     d.rectangle(box, fill=(241, 239, 233))
     art = work_image(w["no"])
     bw, bh = box[2] - box[0] - 24, box[3] - box[1] - 24
@@ -138,7 +148,8 @@ def make_work(w, sections, labels, hl):
     d.rectangle(box, outline=INK, width=6)
 
     # 오른쪽: 텍스트
-    x, maxw = 610, W - 610 - 50
+    x = 600
+    maxw = W - x - SAFE
     label_ko, title_ko, label_en, title_en = labels[w["sec"]]
     d.rounded_rectangle([x, 52, x + 40, 84], radius=4, fill=color)
     mark = sec["mark"]
@@ -177,7 +188,7 @@ def make_work(w, sections, labels, hl):
         d.text((x, y), line, font=ef, fill=INK2)
         y += 38
     y += 18
-    d.line([x, y, W - 50, y], fill=(210, 205, 195), width=2)
+    d.line([x, y, W - SAFE, y], fill=(210, 205, 195), width=2)
     y += 18
     d.text((x, y), w["artist"]["ko"], font=af, fill=INK)
     d.text((x + d.textlength(w["artist"]["ko"] + "  ", font=af), y + 4), f"{w['date']['ko']}", font=font(24), fill=MUTE)
@@ -185,7 +196,7 @@ def make_work(w, sections, labels, hl):
     for line in wrap(d, f"{w['artist']['en']} ({w['life']})", lf, maxw, 1):
         d.text((x, y), line, font=lf, fill=MUTE)
 
-    footer(d, x, 500, color)
+    footer(d, x, 500, color, maxw)
     return img
 
 
@@ -194,24 +205,26 @@ def make_home(sections):
     d = ImageDraw.Draw(img)
     hero = Image.open(ROOT / "public/img/hero.jpg").convert("RGB")
     # 오른쪽 절반을 그림으로 채우기
-    pw, ph = 560, H
+    pw, ph = 540, H
     r = max(pw / hero.width, ph / hero.height)
     hero = hero.resize((int(hero.width * r) + 1, int(hero.height * r) + 1), Image.LANCZOS)
     hero = hero.crop((0, (hero.height - ph) // 2, pw, (hero.height - ph) // 2 + ph))
     img.paste(hero, (W - pw, 0))
-    x = 56
-    d.text((x, 60), "모던 아트의", font=font(84, "bold"), fill=INK)
-    d.text((x, 160), "탄생", font=font(84, "bold"), fill=INK)
-    d.text((x, 280), "MODERN ART", font=font(40, "bold"), fill=INK)
-    d.text((x, 328), "in Times of Change", font=serif(40), fill=INK)
-    d.line([x, 404, x + 520, 404], fill=INK, width=3)
-    d.text((x, 424), "2026.11.27 – 2027.4.18", font=font(36, "semibold"), fill=INK)
-    d.text((x, 474), "국립중앙박물관 특별전시실 1", font=font(26, "bold"), fill=INK)
-    d.text((x, 510), "스위스 쿤스트하우스 취리히 소장품 특별전 · 모바일 도슨트", font=font(22, "medium"), fill=INK2)
+    x = SAFE + 10
+    tw = W - pw - x - 40  # 글자 영역 폭 (그림과 40px 띄움)
+    d.text((x, 60), "모던 아트의", font=font(80, "bold"), fill=INK)
+    d.text((x, 156), "탄생", font=font(80, "bold"), fill=INK)
+    d.text((x, 274), "MODERN ART", font=font(38, "bold"), fill=INK)
+    d.text((x, 320), "in Times of Change", font=serif(38), fill=INK)
+    d.line([x, 396, x + tw, 396], fill=INK, width=3)
+    d.text((x, 416), "2026.11.27 – 2027.4.18", font=font(34, "semibold"), fill=INK)
+    d.text((x, 464), "국립중앙박물관 특별전시실 1", font=font(25, "bold"), fill=INK)
+    d.text((x, 500), "쿤스트하우스 취리히 소장품 특별전", font=font(21, "medium"), fill=INK2)
+    d.text((x, 530), "모바일 도슨트", font=font(21, "medium"), fill=INK2)
     stripe = [sections[k]["color"] for k in ["prologue", "sub01", "sub02", "sub03", "sub04", "sub05", "sub06"]]
-    sw = 520 / len(stripe)
+    sw = tw / len(stripe)
     for i, c in enumerate(stripe):
-        d.rectangle([x + i * sw, 566, x + (i + 1) * sw, 574], fill=c)
+        d.rectangle([x + i * sw, 574, x + (i + 1) * sw, 582], fill=c)
     d.text((W - pw + 20, H - 40), "Claude Monet, The Cliff at Dieppe, 1882", font=font(18, "medium"), fill=(255, 255, 255))
     return img
 

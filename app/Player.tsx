@@ -79,13 +79,37 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   const [rate, setRate] = useState(1);
   const [autoNext, setAutoNext] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  /** 아래 바 줄이기: 아래로 읽어 내려가면 줄고, 위로 올리거나 맨 위·맨 아래에 닿으면 펼침 */
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
+        if (y < 80 || atBottom) setCompact(false);
+        else if (y > last + 8) setCompact(true);
+        else if (y < last - 8) setCompact(false);
+        if (Math.abs(y - last) > 8) last = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  /** 화면 모드(기기 설정/밝게/어둡게)와 글자 크기(보통/크게/아주 크게) — RootShell의 prefs 스크립트가 첫 화면에 먼저 적용 */
+  const [theme, setTheme] = useState<Theme>("system");
+  const [font, setFont] = useState<FontSize>("m");
   const [tour, setTour] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   /** 함께 보기에서 연 외부 이미지 (크게 보기) */
-  const [viewer, setViewerState] = useState<Extract<Related, { kind: "image" }> | null>(null);
+  const [viewer, setViewerState] = useState<ViewItem | null>(null);
   const viewerPushed = useRef(false);
   /* 크게 보기 열기/닫기 — 메뉴처럼 주소 기록(#view)과 함께 움직여 휴대폰 ‘뒤로’로 닫힘 */
-  const openViewer = useCallback((r: Extract<Related, { kind: "image" }>) => {
+  const openViewer = useCallback((r: ViewItem) => {
     history.pushState(null, "", `${location.pathname}${location.search}#view`);
     viewerPushed.current = true;
     setViewerState(r);
@@ -97,6 +121,17 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
       history.back(); // popstate에서 닫힘
     } else setViewerState(null);
   }, []);
+  /** 크게 보기에서 ‘해설 보기’: 크게 보기 기록을 그 작품 주소로 바꿔치기 → ‘뒤로’를 누르면 보던 작품으로 돌아옴 */
+  const goFromViewer = useCallback(
+    (n: number) => {
+      history.replaceState(null, "", workPath(lang, n));
+      viewerPushed.current = false;
+      setViewerState(null);
+      goTo(n);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lang],
+  );
   useEffect(() => {
     const onPop = () => {
       if (location.hash === "#view") return;
@@ -157,8 +192,40 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
     const r = Number(localStorage.getItem("ma-rate"));
     if (RATES.includes(r)) setRate(r);
     setAutoNext(localStorage.getItem("ma-auto") === "1");
+    const th = localStorage.getItem("ma-theme");
+    if (th === "light" || th === "dark") setTheme(th);
+    const fs = localStorage.getItem("ma-font");
+    if (fs === "l" || fs === "xl") setFont(fs);
     prefsLoaded.current = true;
   }, []);
+
+  // 화면 모드 적용 (기기 설정이면 기기가 바뀔 때 따라감) · 상단 주소창 색도 맞춤
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      const dark = theme === "dark" || (theme === "system" && mq.matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", dark ? "#151513" : "#fbfaf7"));
+    };
+    apply();
+    if (theme !== "system") return;
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, [theme]);
+  useEffect(() => {
+    if (font === "m") delete document.documentElement.dataset.font;
+    else document.documentElement.dataset.font = font;
+  }, [font]);
+  const changeTheme = (v: Theme) => {
+    setTheme(v);
+    localStorage.setItem("ma-theme", v);
+    track("setting_theme", { value: v });
+  };
+  const changeFont = (v: FontSize) => {
+    setFont(v);
+    localStorage.setItem("ma-font", v);
+    track("setting_font", { value: v });
+  };
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -321,7 +388,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   const progress = useMemo(() => (no / TOTAL) * 100, [no]);
 
   return (
-    <div className="shell" style={{ "--c": s.color } as React.CSSProperties}>
+    <div className="shell" data-compact={compact} style={{ "--c": s.color } as React.CSSProperties}>
       {/* ───────── HEADER ───────── */}
       <header className="hd">
         {/* 홈 주소(/, /en/)로 연결 — 앱 안에서는 새로고침 없이 1번 작품으로 이동 */}
@@ -339,16 +406,6 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
           </span>
         </a>
         <div className="hd-right">
-          <button
-            className="hd-listen"
-            data-tour="listen"
-            onClick={() => setSettingsOpen(true)}
-            aria-label={t.listenSettings}
-            aria-haspopup="dialog"
-            data-custom={rate !== 1 || autoNext}
-          >
-            <HeadphonesIcon />
-          </button>
           <div className="lang" role="group" aria-label="Language">
             {(["ko", "en"] as Lang[]).map((l) => (
               <a
@@ -460,11 +517,11 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
             images={images}
             onWork={(n) => {
               track("see_also_work", { from: no, to: n });
-              goTo(n);
+              openViewer({ kind: "work", no: n });
             }}
             onImage={(r) => {
               track("see_also_image", { work_no: no, id: r.id });
-              openViewer(r);
+              openViewer({ kind: "ext", r });
             }}
           />
         ) : null}
@@ -523,18 +580,19 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
       </main>
 
       {/* ───────── DOCK (이전 · 재생 · 다음) ───────── */}
-      {/* ───────── 듣기 설정 (헤더 🎧 → 바텀시트) ───────── */}
+      {/* ───────── 설정 (오른쪽 아래 톱니바퀴 → 바텀시트): 듣기 · 화면 모드 · 글자 크기 ───────── */}
       {settingsOpen && (
-        <div className="bs-wrap" role="dialog" aria-modal="true" aria-label={t.listenSettings}>
+        <div className="bs-wrap" role="dialog" aria-modal="true" aria-label={t.settings}>
           <div className="bs-backdrop" onClick={() => setSettingsOpen(false)} />
           <div className="bs">
             <div className="bs-grip" aria-hidden />
             <div className="bs-hd">
-              <h2>{t.listenSettings}</h2>
+              <h2>{t.settings}</h2>
               <button className="bs-done" onClick={() => setSettingsOpen(false)}>
                 {t.done}
               </button>
             </div>
+            <p className="bs-sec">{t.secListen}</p>
             <div className="bs-row">
               <div className="bs-label">
                 <b>{t.speed}</b>
@@ -560,20 +618,80 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
               />
               <i aria-hidden />
             </label>
+
+            <p className="bs-sec">{t.secScreen}</p>
+            <div className="bs-row">
+              <div className="bs-label">
+                <b>{t.theme}</b>
+                <span>{t.themeDesc}</span>
+              </div>
+              <div className="seg" role="radiogroup" aria-label={t.theme}>
+                {(
+                  [
+                    ["system", t.themeSystem],
+                    ["light", t.themeLight],
+                    ["dark", t.themeDark],
+                  ] as [Theme, string][]
+                ).map(([v, label]) => (
+                  <button key={v} role="radio" aria-checked={theme === v} onClick={() => changeTheme(v)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="bs-row" style={{ borderBottom: 0 }}>
+              <div className="bs-label">
+                <b>{t.fontSize}</b>
+                <span>{t.fontDesc}</span>
+              </div>
+              <div className="seg seg-font" role="radiogroup" aria-label={t.fontSize}>
+                {(
+                  [
+                    ["m", t.fontM],
+                    ["l", t.fontL],
+                    ["xl", t.fontXL],
+                  ] as [FontSize, string][]
+                ).map(([v, label]) => (
+                  <button key={v} role="radio" aria-checked={font === v} onClick={() => changeFont(v)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       )}
 
+      {/* ───────── 설정 버튼 (오른쪽 아래, 재생 바 위) ───────── */}
+      {!menu && (
+        <button
+          className="fab-set"
+          data-tour="settings"
+          onClick={() => setSettingsOpen(true)}
+          aria-label={t.settings}
+          aria-haspopup="dialog"
+          data-custom={rate !== 1 || autoNext || theme !== "system" || font !== "m"}
+        >
+          <GearIcon />
+        </button>
+      )}
+
       <nav className="dock" aria-label={t.docent}>
         {prev ? (
-          <a className="dock-side" href={workPath(lang, prev)} rel="prev" aria-label={t.prevWork} onClick={inPage(() => step(-1))}>
-            <Arrow dir="left" />
-            <span>{t.prevWork}</span>
+          <a className="dock-side" href={workPath(lang, prev)} rel="prev" aria-label={`${t.prevWork} ${pad(prev)}`} onClick={inPage(() => step(-1))}>
+            <span className="ds-btn">
+              <SkipIcon dir="prev" />
+            </span>
+            <span className="ds-lbl">
+              {t.prevWork} <em>{pad(prev)}</em>
+            </span>
           </a>
         ) : (
           <button className="dock-side" disabled aria-label={t.prevWork}>
-            <Arrow dir="left" />
-            <span>{t.prevWork}</span>
+            <span className="ds-btn">
+              <SkipIcon dir="prev" />
+            </span>
+            <span className="ds-lbl">{t.prevWork}</span>
           </button>
         )}
         <button
@@ -589,14 +707,20 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
           <span className="lbl">{speech.speaking ? t.pause : t.play}</span>
         </button>
         {next ? (
-          <a className="dock-side" href={workPath(lang, next)} rel="next" aria-label={t.nextWork} onClick={inPage(() => step(1))}>
-            <Arrow dir="right" />
-            <span>{t.nextWork}</span>
+          <a className="dock-side" href={workPath(lang, next)} rel="next" aria-label={`${t.nextWork} ${pad(next)}`} onClick={inPage(() => step(1))}>
+            <span className="ds-btn">
+              <SkipIcon dir="next" />
+            </span>
+            <span className="ds-lbl">
+              {t.nextWork} <em>{pad(next)}</em>
+            </span>
           </a>
         ) : (
           <button className="dock-side" disabled aria-label={t.nextWork}>
-            <Arrow dir="right" />
-            <span>{t.nextWork}</span>
+            <span className="ds-btn">
+              <SkipIcon dir="next" />
+            </span>
+            <span className="ds-lbl">{t.nextWork}</span>
           </button>
         )}
       </nav>
@@ -614,7 +738,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
         />
       )}
 
-      {viewer && <ImageViewer item={viewer} lang={lang} onClose={closeViewer} />}
+      {viewer && <ImageViewer item={viewer} lang={lang} images={images} onClose={closeViewer} onGo={goFromViewer} />}
 
       {menu && (
         <Menu
@@ -642,6 +766,12 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   );
 }
 
+type Theme = "system" | "light" | "dark";
+type FontSize = "m" | "l" | "xl";
+
+/** 크게 보기에 띄울 것: 전시 밖 참고 이미지, 또는 전시 안 작품 */
+type ViewItem = { kind: "ext"; r: Extract<Related, { kind: "image" }> } | { kind: "work"; no: number };
+
 /** 해설 아래 ‘함께 보기’: 전시 안 작품은 그 작품으로 이동, 외부 이미지는 크게 보기, 저작권 자료는 외부 링크 */
 function SeeAlso({
   items,
@@ -666,7 +796,7 @@ function SeeAlso({
             const im = images[r.no];
             return (
               <li key={i}>
-                <a href={workPath(lang, r.no)} onClick={inPage(() => onWork(r.no))} style={{ "--c": secOf(x.sec).color } as React.CSSProperties}>
+                <button onClick={() => onWork(r.no)} style={{ "--c": secOf(x.sec).color } as React.CSSProperties}>
                   <span className="sa-thumb">{im ? <img src={im.thumb ?? im.src} alt="" loading="lazy" decoding="async" /> : <i>{pad(r.no)}</i>}</span>
                   <span className="sa-text">
                     <b>
@@ -677,9 +807,9 @@ function SeeAlso({
                     </small>
                   </span>
                   <span className="sa-go" aria-hidden>
-                    →
+                    ⤢
                   </span>
-                </a>
+                </button>
               </li>
             );
           }
@@ -720,10 +850,22 @@ function SeeAlso({
 }
 
 /** 외부 이미지 크게 보기 — 출처·라이선스 함께 표시. 배경·ESC로 닫기 */
-function ImageViewer({ item, lang, onClose }: { item: Extract<Related, { kind: "image" }>; lang: Lang; onClose: () => void }) {
+function ImageViewer({
+  item,
+  lang,
+  images,
+  onClose,
+  onGo,
+}: {
+  item: ViewItem;
+  lang: Lang;
+  images: Record<number, Img>;
+  onClose: () => void;
+  onGo: (no: number) => void;
+}) {
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    // 열릴 때 닫기 버튼으로 초점, 닫힐 때 원래 누른 버튼으로 되돌림. Tab은 닫기 버튼과 출처 링크 사이에서만 돎
+    // 열릴 때 닫기 버튼으로 초점, 닫힐 때 원래 누른 버튼으로 되돌림. Tab은 크게 보기 안에서만 돎
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -746,26 +888,60 @@ function ImageViewer({ item, lang, onClose }: { item: Extract<Related, { kind: "
       opener?.focus?.();
     };
   }, [onClose]);
+
+  let src = "";
+  let title = "";
+  let caption: React.ReactNode = null;
+  if (item.kind === "ext") {
+    const r = item.r;
+    src = `/related/${r.id}.jpg`;
+    title = r.title[lang];
+    caption = (
+      <span>
+        {r.credit[lang]} · {r.license}
+        {r.source && (
+          <>
+            {" · "}
+            <a href={r.source} target="_blank" rel="noopener noreferrer">
+              {r.source.includes("wikimedia.org") ? "Wikimedia Commons" : lang === "ko" ? "출처" : "Source"} ↗
+            </a>
+          </>
+        )}
+      </span>
+    );
+  } else {
+    const w = WORKS[item.no - 1];
+    src = images[item.no]?.src ?? "";
+    title = `${pad(item.no)} ${w.title[lang]}`;
+    caption = (
+      <span>
+        {w.artist[lang]} · {w.date[lang]}
+      </span>
+    );
+  }
   return (
-    <div className="iv" role="dialog" aria-modal="true" aria-label={item.title[lang]} onClick={onClose}>
+    <div className="iv" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <figure onClick={(e) => e.stopPropagation()}>
-        <img src={`/related/${item.id}.jpg`} alt={item.title[lang]} />
+        {src && <img src={src} alt={title} />}
         <figcaption>
-          <b>{item.title[lang]}</b>
-          <span>
-            {item.credit[lang]} · {item.license}
-            {item.source && (
-              <>
-                {" · "}
-                <a href={item.source} target="_blank" rel="noopener noreferrer">
-                  {item.source.includes("wikimedia.org") ? "Wikimedia Commons" : lang === "ko" ? "출처" : "Source"} ↗
-                </a>
-              </>
-            )}
-          </span>
+          <b>{title}</b>
+          {caption}
+          {item.kind === "work" && (
+            <button className="iv-go" onClick={() => onGo(item.no)}>
+              {lang === "ko" ? "이 작품 해설 보기 →" : "Go to this guide →"}
+            </button>
+          )}
         </figcaption>
       </figure>
-      <button ref={closeRef} className="iv-x" onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label={lang === "ko" ? "닫기" : "Close"}>
+      <button
+        ref={closeRef}
+        className="iv-x"
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
+        aria-label={lang === "ko" ? "닫기" : "Close"}
+      >
         ✕
       </button>
     </div>
@@ -806,37 +982,32 @@ function ArtFrame({ w, img, lang, noImage }: { w: Work; img?: Img; lang: Lang; n
   );
 }
 
-const Arrow = ({ dir }: { dir: "left" | "right" }) => (
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
-    <path
-      d={dir === "left" ? "M20 12H5m6-7-7 7 7 7" : "M4 12h15m-6-7 7 7-7 7"}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-const HeadphonesIcon = () => (
+/* 이전·다음 작품: 음악 플레이어의 ‘이전 곡/다음 곡’ 모양 (세모 + 막대). 전체 폭의 중심이 12에 오도록 그림, 이전은 좌우 반전 */
+const SkipIcon = ({ dir }: { dir: "prev" | "next" }) => (
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
-    <path
-      d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2v-3Zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2v-3Z"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
+    <g transform={dir === "prev" ? "matrix(-1 0 0 1 24 0)" : undefined}>
+      <path d="M5.8 6.6v10.8c0 .86.98 1.36 1.67.85l7.3-5.4c.57-.42.57-1.28 0-1.7l-7.3-5.4c-.69-.51-1.67-.01-1.67.85Z" fill="currentColor" />
+      <rect x="16" y="5.6" width="2.4" height="12.8" rx="1.2" fill="currentColor" />
+    </g>
   </svg>
 );
+/* 톱니바퀴 (Lucide ‘settings’ 아이콘, ISC 라이선스) — 중심 (12,12) 기준 대칭 */
+const GearIcon = () => (
+  <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
+/* 재생 세모: 정삼각형에 가깝게, 무게중심(12,12)이 원의 중심에 오도록 그림. 둥근 모서리는 같은 색 외곽선으로 */
 const PlayIcon = () => (
-  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden>
-    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor" />
+  <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden>
+    <path d="M8.2 5.4 19.6 12 8.2 18.6Z" fill="currentColor" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
   </svg>
 );
+/* 일시정지: 두 막대가 12를 기준으로 좌우 대칭 */
 const PauseIcon = () => (
-  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
-    <rect x="6" y="5" width="4.5" height="14" rx="1" fill="currentColor" />
-    <rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="currentColor" />
+  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden>
+    <rect x="6.75" y="5" width="4" height="14" rx="1.6" fill="currentColor" />
+    <rect x="13.25" y="5" width="4" height="14" rx="1.6" fill="currentColor" />
   </svg>
 );

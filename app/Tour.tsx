@@ -16,7 +16,7 @@ const STEPS: Record<Lang, Step[]> = {
       title: "작품 이동",
       body: "위 줄은 챕터, 아래 줄은 작품이에요. 옆으로 밀어 바로 골라 보세요. 작품 화면을 좌우로 넘겨도 이동해요.",
     },
-    { target: "listen", round: true, pad: 6, title: "듣기 설정", body: "읽는 속도와 ‘다음 작품 이어 듣기’는 여기서 바꿀 수 있어요." },
+    { target: "settings", round: true, pad: 6, title: "설정", body: "읽는 속도, 이어 듣기, 어두운 화면, 글자 크기를 여기서 바꿀 수 있어요." },
   ],
   en: [
     { target: "play", round: true, pad: 8, title: "Play the guide", body: "Tap ▶ to hear the commentary. Tap again to pause." },
@@ -26,7 +26,7 @@ const STEPS: Record<Lang, Step[]> = {
       title: "Move between works",
       body: "The top row is chapters, the bottom row is works — swipe to pick one. You can also swipe the page left or right.",
     },
-    { target: "listen", round: true, pad: 6, title: "Listening settings", body: "Change the reading speed and autoplay here." },
+    { target: "settings", round: true, pad: 6, title: "Settings", body: "Change reading speed, autoplay, dark mode and text size here." },
   ],
 };
 

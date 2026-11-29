@@ -5,8 +5,9 @@ import type { Lang } from "./data";
 import { SITE_URL } from "./lib/seo";
 import "./globals.css";
 
-const sans = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "700", "900"], variable: "--font-sans", display: "swap" });
-const geo = Montserrat({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-geo", display: "swap" });
+// 실제로 쓰는 굵기만 (500은 4곳뿐이라 400으로 합침) — 첫 방문 글꼴 용량을 줄이기 위함
+const sans = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-sans", display: "swap" });
+const geo = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-geo", display: "swap" });
 const serif = Bitter({ subsets: ["latin"], weight: ["600", "700"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
 // Google Tag Manager 컨테이너 ID
@@ -41,13 +42,16 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fbfaf7",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
+    { media: "(prefers-color-scheme: dark)", color: "#151513" },
+  ],
 };
 
 /** 국문(lang="ko")·영문(lang="en") 루트 레이아웃이 함께 쓰는 html 뼈대 */
 export default function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang={lang} className={`${sans.variable} ${geo.variable} ${serif.variable}`}>
+    <html lang={lang} className={`${sans.variable} ${geo.variable} ${serif.variable}`} suppressHydrationWarning>
       <body>
         {/* Google Tag Manager (noscript) */}
         <noscript>
@@ -61,6 +65,10 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
         {children}
         {/* Google Analytics 4 (gtag.js) — 작품 조회·도슨트 재생 이벤트는 Player.tsx의 track()이 보냄 */}
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        {/* 화면 모드·글자 크기를 그리기 전에 적용 (어두운 모드에서 흰 화면이 번쩍이지 않도록). 값은 Player의 설정에서 저장 */}
+        <Script id="prefs" strategy="beforeInteractive">
+          {`(function(){try{var d=document.documentElement,t=localStorage.getItem('ma-theme')||'system',f=localStorage.getItem('ma-font');d.dataset.theme=(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light';if(f==='l'||f==='xl')d.dataset.font=f;}catch(e){}})();`}
+        </Script>
         {/* gtag 함수를 먼저 만들어 두어, 스크립트가 늦게 와도 첫 작품 조회 이벤트가 대기열에 쌓이도록 */}
         <Script id="ga4" strategy="beforeInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');`}

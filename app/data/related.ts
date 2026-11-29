@@ -16,7 +16,9 @@ const w = (no: number, ko: string, en: string): Related => ({ kind: "work", no, 
 const cm = (file: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`;
 
 export const RELATED: Record<number, Related[]> = {
-  1: [w(85, "전시의 마지막 작품", "The last work in the exhibition")],
+  1: [
+    w(15, "같은 템스강, 워털루 다리", "The same Thames: Waterloo Bridge"),
+  ],
   2: [
     {
       kind: "image",
@@ -69,6 +71,9 @@ export const RELATED: Record<number, Related[]> = {
     w(24, "로댕의 매끈한 몸과 비교", "Compare Rodin's smooth body"),
     w(20, "같은 시기 마티스의 그림", "A Matisse painting of the same years"),
   ],
+  20: [
+    w(19, "같은 시기 마티스의 조각", "A Matisse sculpture of the same years"),
+  ],
   22: [
     {
       kind: "link",
@@ -92,6 +97,8 @@ export const RELATED: Record<number, Related[]> = {
       source: cm("Felix Vallotton Interior with Couple and Screen (Intimacy).jpg"),
       why: { ko: "발로통의 목판화 연작", en: "Vallotton's woodcut series" },
     },
+    w(16, "발로통을 찾아온 친구 뷔야르의 풍경", "A landscape by his visiting friend Vuillard"),
+    w(26, "같은 화가의 자화상", "The painter's self-portrait"),
   ],
   26: [w(25, "같은 화가의 실내 풍경", "An interior by the same painter"), w(27, "같은 화가의 노을", "A sunset by the same painter")],
   27: [
@@ -104,11 +111,15 @@ export const RELATED: Record<number, Related[]> = {
       source: cm("Félix Vallotton, 1917 - Verdun.jpg"),
       why: { ko: "같은 해에 그린 전쟁 그림", en: "His war painting from the same year" },
     },
+    w(26, "같은 화가의 자화상", "The painter's self-portrait"),
   ],
   28: [w(2, "150년 전의 론 빙하", "The Rhone Glacier, 150 years earlier")],
   31: [w(32, "퓨즐리가 번역한 학자, 빙켈만", "Winckelmann, the scholar Fuseli translated")],
   32: [w(31, "빙켈만을 번역한 퓨즐리의 그림", "A painting by Fuseli, Winckelmann's translator")],
-  33: [w(71, "뵈클린에게 빠졌던 데 키리코", "De Chirico, who fell for Böcklin")],
+  33: [
+    w(71, "뵈클린에게 빠졌던 데 키리코", "De Chirico, who fell for Böcklin"),
+    w(35, "뵈클린의 제자 벨티", "Welti, Böcklin's pupil"),
+  ],
   34: [
     {
       kind: "image",
@@ -120,6 +131,7 @@ export const RELATED: Record<number, Related[]> = {
       why: { ko: "라흐마니노프를 움직인 그림", en: "The painting that moved Rachmaninoff" },
     },
     w(75, "이 그림에서 영감을 받은 달리", "Dalí, inspired by Böcklin"),
+    w(71, "뵈클린에게 빠졌던 데 키리코", "De Chirico, who fell for Böcklin"),
   ],
   35: [
     {
@@ -144,6 +156,8 @@ export const RELATED: Record<number, Related[]> = {
       source: cm("Segantini - Nature (La natura), 1897–1899.jpg"),
       why: { ko: "세간티니가 산 위에서 그리다 남긴 마지막 대작", en: "The last great work he painted on the mountain" },
     },
+    w(36, "같은 화가의 〈나의 모델들〉", "My Models, by the same painter"),
+    w(78, "세간티니의 친구 조반니 자코메티", "Giovanni Giacometti, Segantini's friend"),
   ],
   38: [
     {
@@ -221,8 +235,19 @@ export const RELATED: Record<number, Related[]> = {
   50: [w(53, "키르히너에게 배운 뮐러", "Müller, who learned from Kirchner")],
   51: [w(53, "키르히너에게 배운 뮐러", "Müller, who learned from Kirchner")],
   53: [w(50, "스승 키르히너의 호수", "Kirchner's lake"), w(51, "스승 키르히너의 숲", "Kirchner's forest")],
-  54: [w(55, "입체주의로: 피카소", "Into Cubism: Picasso"), w(57, "입체주의로: 브라크", "Into Cubism: Braque")],
-  57: [w(55, "함께 입체주의를 만든 피카소", "Picasso, co-inventor of Cubism")],
+  54: [
+    w(55, "입체주의로: 피카소", "Into Cubism: Picasso"),
+    w(57, "입체주의로: 브라크", "Into Cubism: Braque"),
+    w(58, "세잔에 대해 말한 후안 그리스", "Juan Gris, on Cézanne"),
+  ],
+  55: [
+    w(54, "입체주의의 출발점, 세잔", "Cézanne, where Cubism began"),
+    w(57, "함께 입체주의를 만든 브라크", "Braque, co-inventor of Cubism"),
+  ],
+  57: [
+    w(55, "함께 입체주의를 만든 피카소", "Picasso, co-inventor of Cubism"),
+    w(54, "입체주의의 출발점, 세잔", "Cézanne, where Cubism began"),
+  ],
   58: [w(54, "그리스가 말한 세잔", "Cézanne, as Gris described him")],
   59: [
     {
@@ -231,6 +256,9 @@ export const RELATED: Record<number, Related[]> = {
       title: { ko: "영화 〈기계적 발레〉 (위키백과)", en: "Ballet mécanique (Wikipedia)" },
       why: { ko: "같은 해 레제가 만든 영화", en: "Léger's film of the same year" },
     },
+  ],
+  62: [
+    w(63, "같은 시기 클레의 그림", "Klee in the same years"),
   ],
   63: [w(62, "같은 시기 클레의 그림", "Klee in the same years")],
   64: [
@@ -334,7 +362,11 @@ export const RELATED: Record<number, Related[]> = {
     },
     w(37, "세간티니의 〈허영〉", "Segantini's Vanity"),
   ],
-  79: [w(23, "대부 아미에트의 그림", "A painting by his godfather Amiet"), w(84, "알베르토가 빚은 아버지", "Alberto's head of his father")],
+  79: [
+    w(23, "대부 아미에트의 그림", "A painting by his godfather Amiet"),
+    w(84, "알베르토가 빚은 아버지", "Alberto's head of his father"),
+    w(83, "아들이 그린 아버지", "The son's portrait of his father"),
+  ],
   80: [
     {
       kind: "link",
@@ -369,9 +401,11 @@ export const RELATED: Record<number, Related[]> = {
     },
   ],
   83: [w(84, "다섯 해 전에 빚은 같은 얼굴", "The same face, modelled five years earlier"), w(79, "아버지가 그린 아들", "The father's painting of his son")],
-  84: [w(83, "다섯 해 뒤에 그린 같은 얼굴", "The same face, painted five years later")],
+  84: [
+    w(83, "다섯 해 뒤에 그린 같은 얼굴", "The same face, painted five years later"),
+    w(79, "아버지가 그린 아들", "The father's painting of his son"),
+  ],
   85: [
-    w(1, "전시의 첫 작품", "The first work in the exhibition"),
     {
       kind: "link",
       href: "https://en.wikipedia.org/wiki/L%27Homme_qui_marche_I",
