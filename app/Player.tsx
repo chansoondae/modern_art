@@ -1,0 +1,516 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { DOCENT, HIGHLIGHTS, I18N, SECTIONS, SITE, WORKS, pad, secOf, type Lang, type Work } from "./data";
+import Menu from "./Menu";
+import { forSpeech, sentences, useSpeech, type Seg } from "./useSpeech";
+
+export type Img = { src: string; w?: number; h?: number };
+
+const RATES = [0.8, 1, 1.2, 1.4];
+type Tab = "works" | "about" | "info";
+const TOTAL = WORKS.length;
+
+export default function Player({ images }: { images: Record<number, Img> }) {
+  const [lang, setLang] = useState<Lang>("ko");
+  const [no, setNo] = useState(1);
+  const [menu, setMenuState] = useState<Tab | null>(null);
+  const menuPushed = useRef(false);
+  /* 메뉴 열기/닫기 — 주소 해시(#works · #about · #info)와 함께 움직여 휴대폰 ‘뒤로’로 닫을 수 있음 */
+  const menuRef = useRef<Tab | null>(null);
+  menuRef.current = menu;
+  const setMenu = useCallback((tab: Tab | null) => {
+    if (!tab) return;
+    const url = `${location.pathname}${location.search}#${tab}`;
+    if (!menuRef.current) {
+      history.pushState(null, "", url);
+      menuPushed.current = true;
+    } else history.replaceState(null, "", url);
+    setMenuState(tab);
+  }, []);
+  const closeMenu = useCallback((viaSelect = false) => {
+    if (menuPushed.current && !viaSelect) history.back();
+    menuPushed.current = false;
+    setMenuState(null);
+  }, []);
+  useEffect(() => {
+    const onPop = () => {
+      const h = location.hash;
+      const tab = h.match(/^#(works|about|info)$/);
+      if (tab) return setMenuState(tab[1] as Tab);
+      menuPushed.current = false;
+      setMenuState(null);
+      const m = h.match(/^#no-(\d+)/);
+      if (m && Number(m[1]) >= 1 && Number(m[1]) <= TOTAL) setNo(Number(m[1]));
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  const [rate, setRate] = useState(1);
+  const [autoNext, setAutoNext] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const pendingPlay = useRef(false);
+  const t = I18N[lang];
+  const w = WORKS[no - 1];
+  const s = secOf(w.sec);
+  const O: Lang = lang === "ko" ? "en" : "ko";
+  const d = DOCENT[no][lang];
+
+  /* 시작: 주소의 #no-14, ?lang=en, 마지막으로 본 작품 복원 */
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("lang");
+    const saved = localStorage.getItem("ma-lang");
+    const l = q === "en" || q === "ko" ? q : saved === "en" ? "en" : "ko";
+    setLang(l);
+    const m = location.hash.match(/^#no-(\d+)/);
+    const fromHash = m ? Number(m[1]) : NaN;
+    const last = Number(localStorage.getItem("ma-last"));
+    const start = fromHash >= 1 && fromHash <= TOTAL ? fromHash : last >= 1 && last <= TOTAL ? last : 1;
+    setNo(start);
+    const tabHash = location.hash.match(/^#(works|about|info)$/);
+    if (tabHash) setMenuState(tabHash[1] as Tab); // #works · #about · #info 로 메뉴 바로 열기
+    else if (!m && !localStorage.getItem("ma-visited")) setMenuState("about"); // 첫 방문은 전시 소개부터
+    localStorage.setItem("ma-visited", "1");
+  }, []);
+
+  // 듣기 설정 기억
+  const prefsLoaded = useRef(false);
+  useEffect(() => {
+    if (prefsLoaded.current) return;
+    const r = Number(localStorage.getItem("ma-rate"));
+    if (RATES.includes(r)) setRate(r);
+    setAutoNext(localStorage.getItem("ma-auto") === "1");
+    prefsLoaded.current = true;
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    localStorage.setItem("ma-lang", lang);
+  }, [lang]);
+
+  const goTo = useCallback((n: number) => {
+    if (n < 1 || n > TOTAL) return;
+    setNo(n);
+  }, []);
+
+  const next = no < TOTAL ? no + 1 : null;
+  const prev = no > 1 ? no - 1 : null;
+
+  const speech = useSpeech(lang, rate, () => {
+    if (autoNext && next) {
+      pendingPlay.current = true;
+      goTo(next);
+    }
+  });
+
+  /* 슬라이드: 지금 챕터 칩과 지금 작품 썸네일을 가로 가운데로 */
+  const chRowRef = useRef<HTMLDivElement>(null);
+  const wkRowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const center = (row: HTMLDivElement | null, smooth: boolean) => {
+      const el = row?.querySelector<HTMLElement>('[data-on="true"]');
+      if (!row || !el) return;
+      row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
+    };
+    center(chRowRef.current, true);
+    center(wkRowRef.current, false);
+    requestAnimationFrame(() => center(wkRowRef.current, true));
+  }, [no, lang]);
+
+  const segments = useCallback((): Seg[] => {
+    const segs: Seg[] = [
+      {
+        key: null,
+        text:
+          lang === "ko"
+            ? forSpeech(`${w.no}번. ${w.artist.ko}, ${w.title.ko}.`)
+            : forSpeech(`Number ${w.no}. ${w.title.en}, by ${w.artist.en}.`),
+      },
+    ];
+    d.t.forEach((p, i) => sentences(forSpeech(p)).forEach((x) => segs.push({ key: `p${i}`, text: x })));
+    if (d.look) {
+      segs.push({ key: "look", text: t.look + "." });
+      sentences(forSpeech(d.look)).forEach((x) => segs.push({ key: "look", text: x }));
+    }
+    return segs;
+  }, [w, d, lang, t.look]);
+
+  /* 작품이 바뀌면: 음성 정지, 맨 위로, 주소·마지막 작품 저장, (이어 듣기면) 자동 재생 */
+  useEffect(() => {
+    localStorage.setItem("ma-last", String(no));
+    window.scrollTo({ top: 0 });
+    if (pendingPlay.current) {
+      pendingPlay.current = false;
+      const id = setTimeout(() => speech.play(segments()), 400);
+      return () => clearTimeout(id);
+    }
+    speech.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [no]);
+
+  // 언어가 바뀌면 재생 중지
+  useEffect(() => {
+    speech.stop();
+  }, [lang, speech.stop]);
+
+  // 읽고 있는 문단을 화면 가운데로
+  useEffect(() => {
+    if (!speech.active) return;
+    document.querySelector(`[data-seg="${speech.active}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [speech.active]);
+
+  const flash = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 1400);
+  };
+  const step = (dir: -1 | 1) => {
+    const n = no + dir;
+    if (n < 1) return flash(t.first);
+    if (n > TOTAL) return flash(t.last);
+    goTo(n);
+  };
+
+  const togglePlay = () => (speech.speaking ? speech.stop() : speech.play(segments()));
+  const restart = useRef(false);
+  const changeRate = (r: number) => {
+    if (r === rate) return;
+    setRate(r);
+    localStorage.setItem("ma-rate", String(r));
+    restart.current = speech.speaking; // 재생 중이면 새 속도로 처음부터
+  };
+  useEffect(() => {
+    if (!restart.current) return;
+    restart.current = false;
+    speech.play(segments());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rate]);
+
+  // 메뉴가 닫혀 있을 때 주소는 항상 지금 작품(#no-14)을 가리킴
+  useEffect(() => {
+    if (menu) return;
+    const id = setTimeout(() => {
+      if (!/^#(works|about|info)$/.test(location.hash)) history.replaceState(null, "", `${location.pathname}${location.search}#no-${pad(no)}`);
+    }, 60);
+    return () => clearTimeout(id);
+  }, [menu, no]);
+
+  // 키보드 ← → 스페이스
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (settingsOpen) {
+        if (e.key === "Escape") setSettingsOpen(false);
+        return;
+      }
+      if (menu || (e.target as HTMLElement)?.tagName === "INPUT") return;
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  // 좌우 스와이프
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY });
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (!touch.current) return;
+    const dx = e.changedTouches[0].clientX - touch.current.x;
+    const dy = e.changedTouches[0].clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.7) return;
+    step(dx < 0 ? 1 : -1);
+  };
+
+  const officialUrl = `${SITE}${lang === "en" ? "/en" : ""}/${s.path}/object${w.no}`;
+  const progress = useMemo(() => (no / TOTAL) * 100, [no]);
+
+  return (
+    <div className="shell" style={{ "--c": s.color } as React.CSSProperties}>
+      {/* ───────── HEADER ───────── */}
+      <header className="hd">
+        <button className="hd-brand" onClick={() => setMenu("about")} aria-label={t.tabAbout}>
+          <span className="hd-ko" lang="ko">
+            모던 아트의 탄생
+          </span>
+          <span className="hd-en" lang="en">
+            Modern Art <i>in Times of Change</i>
+          </span>
+        </button>
+        <div className="hd-right">
+          <button
+            className="hd-listen"
+            onClick={() => setSettingsOpen(true)}
+            aria-label={t.listenSettings}
+            aria-haspopup="dialog"
+            data-custom={rate !== 1 || autoNext}
+          >
+            <HeadphonesIcon />
+          </button>
+          <div className="lang" role="group" aria-label="Language">
+            {(["ko", "en"] as Lang[]).map((l) => (
+              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>
+                {l.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <button className="hd-menu" onClick={() => setMenu("works")} aria-label={t.menu} aria-haspopup="dialog">
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+        <div className="hd-progress" aria-hidden>
+          <i style={{ width: `${progress}%` }} />
+        </div>
+      </header>
+
+      {/* ───────── 챕터 · 작품 슬라이드 ───────── */}
+      <nav className="strip" aria-label={t.tabWorks}>
+        <div className="ch-row" ref={chRowRef}>
+          {SECTIONS.map((sec) => (
+            <button
+              key={sec.id}
+              className="ch-chip"
+              data-on={sec.id === w.sec}
+              aria-current={sec.id === w.sec ? "true" : undefined}
+              style={{ "--c": sec.color } as React.CSSProperties}
+              onClick={() => (sec.id === w.sec ? null : goTo(sec.from))}
+            >
+              <b>{sec.mark}</b>
+              {sec[lang].title}
+            </button>
+          ))}
+        </div>
+        <div className="wk-row" ref={wkRowRef}>
+          {WORKS.filter((x) => x.sec === w.sec).map((x) => (
+            <button
+              key={x.no}
+              className="wk"
+              data-on={x.no === no}
+              aria-current={x.no === no ? "true" : undefined}
+              aria-label={`${pad(x.no)} ${x.title[lang]}`}
+              onClick={() => goTo(x.no)}
+            >
+              <span className="wk-img">{images[x.no] ? <img src={images[x.no].src} alt="" loading="lazy" /> : <i>{pad(x.no)}</i>}</span>
+              <span className="wk-no">{pad(x.no)}</span>
+            </button>
+          ))}
+          <span className="wk-count">
+            {pad(no)} / {TOTAL}
+          </span>
+        </div>
+      </nav>
+
+      {/* ───────── PLAYER ───────── */}
+      <main className="stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} key={`${no}-${lang}`}>
+
+        <ArtFrame w={w} img={images[no]} lang={lang} noImage={t.noImage} />
+
+        <div className="card">
+          <div className="card-top">
+            <span className="card-no">
+              <i>No.</i>
+              {pad(no)}
+            </span>
+            {HIGHLIGHTS.has(no) && <span className="card-hl">★ {lang === "ko" ? "주요작" : "Highlight"}</span>}
+          </div>
+          <h1 className="card-title">{w.title[lang]}</h1>
+          <p className="card-alt" lang={O}>
+            {w.title[O]}
+          </p>
+          <p className="card-artist">
+            {w.artist[lang]} <span>· {w.date[lang]}</span>
+          </p>
+        </div>
+
+        <section className={`docent ${speech.speaking ? "reading" : ""}`} aria-label={t.docent}>
+          <div className="docent-bar">
+            <h2>{t.docent}</h2>
+          </div>
+          {d.t.map((p, i) => (
+            <p key={i} data-seg={`p${i}`} className={speech.active === `p${i}` ? "on" : undefined}>
+              {p}
+            </p>
+          ))}
+          {d.look && (
+            <div className={`look ${speech.active === "look" ? "on" : ""}`} data-seg="look">
+              <h3>{t.look}</h3>
+              <p>{d.look}</p>
+            </div>
+          )}
+        </section>
+
+        <dl className="facts">
+          <div>
+            <dt>{t.medium}</dt>
+            <dd>
+              {w.medium[lang]}
+              <small lang={O}>{w.medium[O]}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>{t.credit}</dt>
+            <dd>{w.credit[lang]}</dd>
+          </div>
+          <div>
+            <dt>{lang === "ko" ? "작가" : "Artist"}</dt>
+            <dd>
+              {w.artist[lang]} ({w.life})<small lang={O}>{w.artist[O]}</small>
+            </dd>
+          </div>
+        </dl>
+
+        <a className="official" href={officialUrl} target="_blank" rel="noopener noreferrer">
+          <span>{t.official}</span>
+          <span aria-hidden>↗</span>
+        </a>
+
+        {next && (
+          <button className="up-next" onClick={() => goTo(next)}>
+            <small>{t.nextWork}</small>
+            <span>
+              <b>{pad(next)}</b> {WORKS[next - 1].title[lang]}
+            </span>
+            <em>{WORKS[next - 1].artist[lang]}</em>
+          </button>
+        )}
+      </main>
+
+      {/* ───────── DOCK (이전 · 재생 · 다음) ───────── */}
+      {/* ───────── 듣기 설정 (헤더 🎧 → 바텀시트) ───────── */}
+      {settingsOpen && (
+        <div className="bs-wrap" role="dialog" aria-modal="true" aria-label={t.listenSettings}>
+          <div className="bs-backdrop" onClick={() => setSettingsOpen(false)} />
+          <div className="bs">
+            <div className="bs-grip" aria-hidden />
+            <div className="bs-hd">
+              <h2>{t.listenSettings}</h2>
+              <button className="bs-done" onClick={() => setSettingsOpen(false)}>
+                {t.done}
+              </button>
+            </div>
+            <div className="bs-row">
+              <div className="bs-label">
+                <b>{t.speed}</b>
+                <span>{t.speedDesc}</span>
+              </div>
+              <div className="rates rates-lg" role="radiogroup" aria-label={t.speed}>
+                {RATES.map((r) => (
+                  <button key={r} role="radio" aria-checked={rate === r} onClick={() => changeRate(r)}>
+                    {r.toFixed(1)}×
+                  </button>
+                ))}
+              </div>
+            </div>
+            <label className="bs-row bs-switch">
+              <div className="bs-label">
+                <b>{t.autoNext}</b>
+                <span>{t.autoDesc}</span>
+              </div>
+              <input type="checkbox" role="switch" checked={autoNext} onChange={(e) => {
+                  setAutoNext(e.target.checked);
+                  localStorage.setItem("ma-auto", e.target.checked ? "1" : "0");
+                }}
+              />
+              <i aria-hidden />
+            </label>
+          </div>
+        </div>
+      )}
+
+      <nav className="dock" aria-label={t.docent}>
+        <button className="dock-side" onClick={() => step(-1)} disabled={!prev} aria-label={t.prevWork}>
+          <Arrow dir="left" />
+          <span>{t.prevWork}</span>
+        </button>
+        <button
+          className={`dock-play ${speech.speaking ? "on" : ""}`}
+          onClick={togglePlay}
+          disabled={!speech.supported}
+          aria-pressed={speech.speaking}
+          aria-label={speech.speaking ? t.pause : t.play}
+        >
+          <span className="disc">{speech.speaking ? <PauseIcon /> : <PlayIcon />}</span>
+          <span className="lbl">{speech.speaking ? t.pause : t.play}</span>
+        </button>
+        <button className="dock-side" onClick={() => step(1)} disabled={!next} aria-label={t.nextWork}>
+          <Arrow dir="right" />
+          <span>{t.nextWork}</span>
+        </button>
+      </nav>
+
+      {toast && <div className="toast">{toast}</div>}
+
+      {menu && (
+        <Menu
+          lang={lang}
+          tab={menu}
+          current={no}
+          images={images}
+          onTab={setMenu}
+          onLang={setLang}
+          onClose={() => closeMenu()}
+          onSelect={(n) => {
+            closeMenu(true);
+            history.replaceState(null, "", `${location.pathname}${location.search}#no-${pad(n)}`);
+            goTo(n);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function ArtFrame({ w, img, lang, noImage }: { w: Work; img?: Img; lang: Lang; noImage: string }) {
+  if (img)
+    return (
+      <figure className="frame">
+        <img src={img.src} width={img.w} height={img.h} alt={`${w.artist[lang]}, ${w.title[lang]}`} />
+      </figure>
+    );
+  return (
+    <figure className="frame frame-ph">
+      <div className="ph">
+        <span className="ph-n">{noImage}</span>
+        <span className="ph-no">{pad(w.no)}</span>
+        <span className="ph-a">{w.artist[lang]}</span>
+      </div>
+    </figure>
+  );
+}
+
+const Arrow = ({ dir }: { dir: "left" | "right" }) => (
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+    <path
+      d={dir === "left" ? "M20 12H5m6-7-7 7 7 7" : "M4 12h15m-6-7 7 7-7 7"}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+const HeadphonesIcon = () => (
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+    <path
+      d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2v-3Zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2v-3Z"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+const PlayIcon = () => (
+  <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden>
+    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor" />
+  </svg>
+);
+const PauseIcon = () => (
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
+    <rect x="6" y="5" width="4.5" height="14" rx="1" fill="currentColor" />
+    <rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="currentColor" />
+  </svg>
+);

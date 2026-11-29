@@ -1,0 +1,100 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Lang } from "./data";
+
+export type Seg = { key: string | null; text: string };
+
+/** 화면 문장을 음성 합성기가 자연스럽게 읽도록 다듬기 */
+export function forSpeech(t: string) {
+  return t
+    .replace(/[〈〉《》‘’“”「」『』]/g, "")
+    .replace(/(\d+)\s*[–-]\s*(\d+)\s*년/g, "$1년부터 $2년")
+    .replace(/\s*[—–]\s*/g, ", ")
+    .replace(/·/g, ", ")
+    .replace(/\(([^)]*)\)/g, ", $1, ")
+    .replace(/\s*,\s*(,\s*)+/g, ", ")
+    .replace(/,\s*([.?!])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+/** 문장 단위로 쪼개기 — 크롬의 ‘긴 문장 15초 후 끊김’을 피하고 읽는 위치를 표시하기 위함 */
+export function sentences(t: string) {
+  return t.split(/(?<=[.?!])\s+/).filter(Boolean);
+}
+
+function pickVoice(lang: Lang) {
+  const vs = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang));
+  return vs.find((v) => /yuna|sora|siri|premium|enhanced|natural|google|samantha|daniel/i.test(v.name)) ?? vs[0];
+}
+
+export function useSpeech(lang: Lang, rate: number, onDone?: () => void) {
+  const [supported, setSupported] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const [pos, setPos] = useState(0); // 지금 읽는 문장 번호
+  const [total, setTotal] = useState(0);
+  const run = useRef(0);
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
+
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    setSupported(true);
+    const synth = window.speechSynthesis;
+    synth.getVoices();
+    const noop = () => synth.getVoices();
+    synth.addEventListener?.("voiceschanged", noop);
+    return () => {
+      run.current++;
+      synth.removeEventListener?.("voiceschanged", noop);
+      try {
+        synth.cancel();
+      } catch {}
+    };
+  }, []);
+
+  const stop = useCallback(() => {
+    run.current++;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setSpeaking(false);
+    setActive(null);
+  }, []);
+
+  const play = useCallback(
+    (segs: Seg[]) => {
+      const synth = window.speechSynthesis;
+      const id = ++run.current;
+      synth.cancel();
+      const voice = pickVoice(lang);
+      setSpeaking(true);
+      setTotal(segs.length);
+      const say = (i: number) => {
+        if (id !== run.current) return;
+        if (i >= segs.length) {
+          setSpeaking(false);
+          setActive(null);
+          doneRef.current?.();
+          return;
+        }
+        setActive(segs[i].key);
+        setPos(i + 1);
+        const u = new SpeechSynthesisUtterance(segs[i].text);
+        u.lang = lang === "ko" ? "ko-KR" : "en-US";
+        u.rate = rate;
+        if (voice) u.voice = voice;
+        u.onend = () => say(i + 1);
+        u.onerror = (e) => {
+          if (e.error === "interrupted" || e.error === "canceled") return;
+          say(i + 1);
+        };
+        synth.speak(u);
+      };
+      say(0);
+    },
+    [lang, rate],
+  );
+
+  return { supported, speaking, active, pos, total, play, stop };
+}
