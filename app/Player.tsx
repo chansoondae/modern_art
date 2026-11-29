@@ -19,7 +19,7 @@ function track(event: string, params: Record<string, unknown> = {}) {
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event, ...params });
 }
-type Tab = "works" | "about" | "info";
+type Tab = "works";
 const TOTAL = WORKS.length;
 
 type Props = {
@@ -40,9 +40,9 @@ const inPage = (fn: () => void) => (e: React.MouseEvent) => {
 export default function Player({ images, initialNo = 1, initialLang = "ko", home = false }: Props) {
   const [lang, setLang] = useState<Lang>(initialLang);
   const [no, setNo] = useState(initialNo);
-  const [menu, setMenuState] = useState<Tab | null>(home ? "about" : null);
+  const [menu, setMenuState] = useState<Tab | null>(null);
   const menuPushed = useRef(false);
-  /* 메뉴 열기/닫기 — 주소 해시(#works · #about · #info)와 함께 움직여 휴대폰 ‘뒤로’로 닫을 수 있음 */
+  /* 메뉴 열기/닫기 — 주소 해시(#works)와 함께 움직여 휴대폰 ‘뒤로’로 닫을 수 있음 */
   const menuRef = useRef<Tab | null>(null);
   menuRef.current = menu;
   const setMenu = useCallback((tab: Tab | null) => {
@@ -63,7 +63,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
     const onPop = () => {
       const h = location.hash;
       const tab = h.match(/^#(works|about|info)$/);
-      if (tab) return setMenuState(tab[1] as Tab);
+      if (tab) return setMenuState("works"); // 예전 주소 #about · #info 도 작품 목록으로
       menuPushed.current = false;
       setMenuState(null);
       const p = parsePath(location.pathname);
@@ -89,7 +89,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   const startRef = useRef<number | null>(null);
 
   /* 시작: 언어·작품은 주소가 기준(/en/works/14/). 예전 주소(#no-14, ?lang=en)도 받아 줌.
-     홈(/)은 첫 방문이면 전시 소개, 다시 온 사람은 마지막으로 본 작품으로 */
+     홈(/)은 첫 방문이면 1번, 다시 온 사람은 마지막으로 본 작품으로 */
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("lang");
     if (q === "en" || q === "ko") setLang(q);
@@ -103,8 +103,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
     setNo(start);
     startRef.current = start;
     const tabHash = location.hash.match(/^#(works|about|info)$/);
-    if (tabHash) setMenuState(tabHash[1] as Tab); // #works · #about · #info 로 메뉴 바로 열기
-    else if (home && (visited || m)) setMenuState(null); // 다시 온 사람은 바로 플레이어로
+    if (tabHash) setMenuState("works"); // #works 로 작품 목록 바로 열기 (예전 주소 #about · #info 도)
     localStorage.setItem("ma-visited", "1");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -293,7 +292,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
     <div className="shell" style={{ "--c": s.color } as React.CSSProperties}>
       {/* ───────── HEADER ───────── */}
       <header className="hd">
-        <button className="hd-brand" onClick={() => setMenu("about")} aria-label={t.tabAbout}>
+        <button className="hd-brand" onClick={() => setMenu("works")} aria-label={t.menu}>
           <span className="hd-ko" lang="ko">
             모던 아트의 탄생
           </span>

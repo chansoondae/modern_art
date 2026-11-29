@@ -3,7 +3,7 @@ import type { Lang } from "../data";
 import { loadImages } from "./images";
 import { ALL_WORK_NOS, homeJsonLd, ldJson, workJsonLd } from "./seo";
 
-/** 홈: 전시 소개가 열린 상태로 미리 그려 검색엔진이 전시 정보를 읽을 수 있게 함 */
+/** 홈: 플레이어(첫 작품)로 시작 */
 export function HomePage({ lang }: { lang: Lang }) {
   return (
     <>

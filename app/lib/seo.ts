@@ -8,7 +8,24 @@ import { homePath, workPath } from "./paths";
  * 예) NEXT_PUBLIC_SITE_URL=https://modernart.example.com npm run build
  * 지정하지 않으면 canonical·사이트맵·공유 미리보기 주소가 localhost 로 만들어집니다.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+function resolveSiteUrl() {
+  const env = process.env;
+  if (env.NEXT_PUBLIC_SITE_URL) return env.NEXT_PUBLIC_SITE_URL;
+  // Vercel: 운영 배포는 운영 도메인(연결한 도메인 포함), 미리보기 배포는 그 배포 주소
+  if (env.VERCEL_ENV === "production" && env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  if (env.VERCEL_BRANCH_URL || env.VERCEL_URL) return `https://${env.VERCEL_BRANCH_URL || env.VERCEL_URL}`;
+  // Netlify: 운영은 URL, 미리보기는 DEPLOY_PRIME_URL
+  if (env.NETLIFY) return (env.CONTEXT === "production" ? env.URL : env.DEPLOY_PRIME_URL) || env.URL || "";
+  // Cloudflare Pages
+  if (env.CF_PAGES_URL) return env.CF_PAGES_URL;
+  return "";
+}
+
+const resolved = resolveSiteUrl();
+if (!resolved && process.env.NODE_ENV === "production") {
+  console.warn("\n⚠ NEXT_PUBLIC_SITE_URL이 없어 공유 미리보기(og:image)·canonical 주소가 localhost로 만들어집니다.\n");
+}
+export const SITE_URL = (resolved || "http://localhost:3000").replace(/\/+$/, "");
 export const abs = (p: string) => `${SITE_URL}${p}`;
 
 const NAME = { ko: "모던 아트의 탄생", en: "Modern Art in Times of Change" };

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HIGHLIGHTS, I18N, SECTIONS, SITE, SITE_LABEL, WORKS, pad, type Lang } from "./data";
+import { HIGHLIGHTS, I18N, SECTIONS, WORKS, pad, type Lang } from "./data";
 import { homePath, workPath } from "./lib/paths";
 import type { Img } from "./Player";
 
-type Tab = "works" | "about" | "info";
+type Tab = "works";
 
 type Props = {
   lang: Lang;
@@ -29,12 +29,10 @@ function norm(s: string) {
 }
 
 export default function Menu({ lang, home = false, tab, current, images, onTab, onLang, onClose, onSelect }: Props) {
-  const PosterTitle = home ? "h1" : "h2";
   const t = I18N[lang];
   const O: Lang = lang === "ko" ? "en" : "ko";
   const [q, setQ] = useState("");
   const [hl, setHl] = useState(false);
-  const [open, setOpen] = useState<Set<string>>(new Set());
   const bodyRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -69,7 +67,6 @@ export default function Menu({ lang, home = false, tab, current, images, onTab, 
     });
   }, [q, hl]);
   const filtered = Boolean(q.trim()) || hl;
-  const artists = new Set(WORKS.map((w) => w.artist.en)).size;
 
   const jump = (id: string) => bodyRef.current?.querySelector(`#m-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -106,23 +103,9 @@ export default function Menu({ lang, home = false, tab, current, images, onTab, 
         </div>
       </div>
 
-      <div className="tabs" role="tablist">
-        {(
-          [
-            ["works", t.tabWorks],
-            ["about", t.tabAbout],
-            ["info", t.tabInfo],
-          ] as [Tab, string][]
-        ).map(([k, label]) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => onTab(k)}>
-            {label}
-          </button>
-        ))}
-      </div>
-
       <div className="menu-body" ref={bodyRef}>
         {/* ───────── 작품 목록 ───────── */}
-        {tab === "works" && (
+        {(
           <>
             <div className="m-tools">
               <label className="search">
@@ -174,7 +157,6 @@ export default function Menu({ lang, home = false, tab, current, images, onTab, 
             {SECTIONS.map((s) => {
               const list = visible.filter((w) => w.sec === s.id);
               if (!list.length) return null;
-              const isOpen = open.has(s.id);
               return (
                 <section key={s.id} id={`m-${s.id}`} className="m-sec" style={{ "--c": s.color } as React.CSSProperties}>
                   <div className="m-sec-hd">
@@ -190,22 +172,7 @@ export default function Menu({ lang, home = false, tab, current, images, onTab, 
                       </p>
                     </div>
                   </div>
-                  {!filtered && (
-                    <>
-                      <p className={`m-intro ${isOpen ? "" : "clamp"}`}>{s[lang].intro}</p>
-                      <button
-                        className="more"
-                        aria-expanded={isOpen}
-                        onClick={() => {
-                          const n = new Set(open);
-                          isOpen ? n.delete(s.id) : n.add(s.id);
-                          setOpen(n);
-                        }}
-                      >
-                        {isOpen ? t.less : t.more}
-                      </button>
-                    </>
-                  )}
+                  {!filtered && <p className="m-intro">{s[lang].intro}</p>}
                   <ol className="rows">
                     {list.map((w) => (
                       <li key={w.no}>
@@ -244,138 +211,6 @@ export default function Menu({ lang, home = false, tab, current, images, onTab, 
           </>
         )}
 
-        {/* ───────── 전시 소개 ───────── */}
-        {tab === "about" && (
-          <div className="about">
-            <div className="poster">
-              <PosterTitle className="p-ko" lang="ko">
-                <span>모던 아트의</span>
-                <span>탄생</span>
-              </PosterTitle>
-              <p className="p-en" lang="en">
-                <span className="caps">MODERN ART</span>
-                <span className="serif">in Times of Change</span>
-              </p>
-              <div className="p-meta">
-                <p className="p-date">
-                  <span>2026.11.27.–</span>
-                  <span>2027.4.18.</span>
-                </p>
-                <p className="p-venue">
-                  <b>{t.venue}</b>
-                  {t.venueEn}
-                </p>
-              </div>
-              <p className="p-kicker">
-                {t.heroKicker}
-                <i>{t.heroKickerEn}</i>
-              </p>
-            </div>
-            <figure className="p-art">
-              <img src="/img/hero.jpg" alt={t.heroCaption} />
-              <figcaption>{t.heroCaption}</figcaption>
-            </figure>
-            <button className="btn-start" onClick={() => onSelect(1)}>
-              ▶ {t.startTour}
-            </button>
-            <div className="stats">
-              <div>
-                <b>{WORKS.length}</b>
-                <span>{t.statWorks}</span>
-              </div>
-              <div>
-                <b>{SECTIONS.length}</b>
-                <span>{t.statSections}</span>
-              </div>
-              <div>
-                <b>{artists}</b>
-                <span>{t.statArtists}</span>
-              </div>
-            </div>
-
-            <div className="prose">
-              <h3>{t.aboutTitle}</h3>
-              {t.aboutBody.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-
-            <ol className="toc">
-              {SECTIONS.map((s) => (
-                <li key={s.id} style={{ "--c": s.color } as React.CSSProperties}>
-                  <button
-                    onClick={() => {
-                      onTab("works");
-                      setTimeout(() => jump(s.id), 60);
-                    }}
-                  >
-                    <b>{s.mark}</b>
-                    <span>
-                      {s[lang].label} · {s[lang].title}
-                      <small lang={O}>{s[O].title}</small>
-                    </span>
-                    <em>
-                      {s.to - s.from + 1} {t.works}
-                    </em>
-                  </button>
-                </li>
-              ))}
-            </ol>
-
-            <div className="kh">
-              <h3>
-                {t.khTitle}
-                <span>{lang === "ko" ? "KUNSTHAUS ZÜRICH" : "쿤스트하우스 취리히"}</span>
-              </h3>
-              <p>{t.khBody}</p>
-              <ul className="kh-facts">
-                {t.khFacts.map(([y, d]) => (
-                  <li key={y}>
-                    <b>{y}</b>
-                    {d}
-                  </li>
-                ))}
-              </ul>
-              <ul className="kh-points">
-                {t.khPoints.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        )}
-
-        {/* ───────── 관람 안내 ───────── */}
-        {tab === "info" && (
-          <div className="info">
-            <dl>
-              {t.infoRows.map(([k, v]) => (
-                <div key={k} className="info-row">
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="org">
-              <h3>{t.orgTitle}</h3>
-              {t.org.map(([k, v]) => (
-                <p key={k}>
-                  <b>{k}</b>
-                  <span>{v}</span>
-                </p>
-              ))}
-            </div>
-            <a className="site-link" href={`${SITE}${lang === "en" ? "/en" : "/"}`} target="_blank" rel="noopener noreferrer">
-              <span>{t.siteLink} ↗</span>
-              <span>{SITE_LABEL}</span>
-            </a>
-            <div className="notes">
-              {t.footer.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
