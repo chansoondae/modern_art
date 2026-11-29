@@ -499,7 +499,8 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
           </div>
           {d.t.map((p, i) => (
             <p key={i} data-seg={`p${i}`} className={speech.active === `p${i}` ? "on" : undefined}>
-              {p}
+              {/* 형광펜은 줄마다 그어지도록 안쪽 글자(span)에 칠함 */}
+              <span>{p}</span>
             </p>
           ))}
           {d.look && (

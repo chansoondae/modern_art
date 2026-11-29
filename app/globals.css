@@ -201,7 +201,10 @@ html[lang="en"] .docent-bar h2 { font-family: var(--geo); font-size: 12px; lette
 .rates button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
 .docent > p { margin: 0 0 14px; font-size: calc(17px * var(--fs)); line-height: 1.85; color: var(--ink); transition: color .3s; }
 .docent.reading > p { color: var(--mute); }
-.docent > p.on { background: linear-gradient(transparent 58%, var(--hl) 58%); color: var(--ink); }
+.docent > p.on { color: var(--ink); }
+/* 읽는 문단: 줄마다 형광펜 (box-decoration-break로 줄이 바뀌어도 각 줄에 같은 모양으로) */
+.docent > p > span { transition: background-size .35s ease; background: linear-gradient(transparent 56%, var(--hl) 56%) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 1px; }
+.docent > p.on > span { background-size: 100% 100%; }
 .look { margin: 20px 0 0; padding: 14px 16px; border-left: 4px solid var(--c); background: var(--white); transition: box-shadow .3s; }
 .look.on { box-shadow: 0 0 0 2px rgba(142,195,189,.9); }
 .look h3 { margin: 0 0 4px; font-size: calc(13px * var(--fs)); font-weight: 900; color: var(--c-text); }
