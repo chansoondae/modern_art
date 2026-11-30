@@ -113,6 +113,7 @@ export const I18N = {
     next: "다음 ›",
     close: "닫기",
     noImage: "작품 이미지는 전시장에서 만나 보세요",
+    zoom: "크게 보기",
     infoTitle: "관람 안내",
     infoRows: [
       ["기간", "2026. 11. 27.(금) – 2027. 4. 18.(일)"],
@@ -242,6 +243,7 @@ export const I18N = {
     next: "Next ›",
     close: "Close",
     noImage: "See this work in the gallery",
+    zoom: "View larger",
     infoTitle: "Visitor Information",
     infoRows: [
       ["Dates", "Fri 27 Nov 2026 – Sun 18 Apr 2027"],

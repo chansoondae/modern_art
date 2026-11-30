@@ -519,7 +519,18 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
       {/* ───────── PLAYER ───────── */}
       <main className="stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} key={`${no}-${lang}`}>
 
-        <ArtFrame w={w} img={images[no]} lang={lang} noImage={t.noImage} />
+        <ArtFrame
+          w={w}
+          img={images[no]}
+          lang={lang}
+          noImage={t.noImage}
+          zoomLabel={t.zoom}
+          // 함께 보기처럼 크게 보기. 도슨트 음성은 멈추지 않고 이어짐
+          onOpen={() => {
+            track("artwork_zoom", { work_no: no, playing: speech.speaking });
+            openViewer({ kind: "work", no });
+          }}
+        />
 
         <div className="card">
           <div className="card-top">
@@ -792,7 +803,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
 
       {browserAsk && browserEnv && <OpenInBrowser lang={lang} env={browserEnv} onClose={closeBrowserAsk} track={track} />}
 
-      {viewer && <ImageViewer item={viewer} lang={lang} images={images} onClose={closeViewer} onGo={goFromViewer} />}
+      {viewer && <ImageViewer item={viewer} current={no} lang={lang} images={images} onClose={closeViewer} onGo={goFromViewer} />}
 
       {menu && (
         <Menu
@@ -1023,12 +1034,15 @@ function SeeAlso({
 /** 외부 이미지 크게 보기 — 출처·라이선스 함께 표시. 배경·ESC로 닫기 */
 function ImageViewer({
   item,
+  current,
   lang,
   images,
   onClose,
   onGo,
 }: {
   item: ViewItem;
+  /** 지금 보고 있는 작품 — 같은 작품을 크게 볼 때는 ‘해설 보기’ 버튼을 숨김 */
+  current: number;
   lang: Lang;
   images: Record<number, Img>;
   onClose: () => void;
@@ -1097,7 +1111,7 @@ function ImageViewer({
         <figcaption>
           <b>{title}</b>
           {caption}
-          {item.kind === "work" && (
+          {item.kind === "work" && item.no !== current && (
             <button className="iv-go" onClick={() => onGo(item.no)}>
               {lang === "ko" ? "이 작품 해설 보기 →" : "Go to this guide →"}
             </button>
@@ -1124,24 +1138,48 @@ const isSculpture = (w: Work) =>
   /청동|석고|대리석|목재|나무|돌|Bronze|Plaster|Marble|Wood|Stone/i.test(w.medium.ko + " " + w.medium.en) &&
   !/캔버스|종이|판지|패널|템페라|유화|canvas|paper|cardboard|panel|tempera|oil/i.test(w.medium.ko + " " + w.medium.en);
 
-function ArtFrame({ w, img, lang, noImage }: { w: Work; img?: Img; lang: Lang; noImage: string }) {
-  if (img)
+function ArtFrame({
+  w,
+  img,
+  lang,
+  noImage,
+  zoomLabel,
+  onOpen,
+}: {
+  w: Work;
+  img?: Img;
+  lang: Lang;
+  noImage: string;
+  zoomLabel: string;
+  onOpen: () => void;
+}) {
+  if (img) {
+    const alt = `${w.artist[lang]}, ${w.title[lang]} (${w.date[lang]})`;
     return (
       <figure className="frame" data-kind={isSculpture(w) ? "sculpture" : "painting"}>
-        <img
-          src={img.src}
-          width={img.w}
-          height={img.h}
-          alt={`${w.artist[lang]}, ${w.title[lang]} (${w.date[lang]})`}
-          fetchPriority="high"
-          decoding="async"
-          // 오프라인이라 원본을 못 받으면, 미리 저장해 둔 썸네일로 대신 보여 줌
-          onError={(e) => {
-            if (img.thumb && !e.currentTarget.src.endsWith(img.thumb)) e.currentTarget.src = img.thumb;
-          }}
-        />
+        {/* 누르면 크게 보기 (함께 보기와 같은 화면) */}
+        <button type="button" className="frame-btn" onClick={onOpen} aria-label={`${alt} — ${zoomLabel}`} aria-haspopup="dialog">
+          <img
+            src={img.src}
+            width={img.w}
+            height={img.h}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            // 오프라인이라 원본을 못 받으면, 미리 저장해 둔 썸네일로 대신 보여 줌
+            onError={(e) => {
+              if (img.thumb && !e.currentTarget.src.endsWith(img.thumb)) e.currentTarget.src = img.thumb;
+            }}
+          />
+          <span className="frame-zoom" aria-hidden>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3.5h4.5V8M16.5 3.5 11.5 8.5M8 16.5H3.5V12M3.5 16.5l5-5" />
+            </svg>
+          </span>
+        </button>
       </figure>
     );
+  }
   return (
     <figure className="frame frame-ph">
       <div className="ph">
