@@ -498,37 +498,73 @@ html[lang="en"] .m-alt { font-family: var(--sans); font-style: normal; font-weig
   .end-actions a, .end-actions button { border-color: rgba(240,237,230,.5); }
 }
 
-/* ───────── 기본 브라우저로 열기 (앱 안 브라우저에서 처음 열 때, app/OpenInBrowser.tsx) ───────── */
+/* ───────── 기본 브라우저로 열기 (기능이 모자란 브라우저에서 처음 열 때, app/OpenInBrowser.tsx) ─────────
+   포스터처럼: 굵은 제목 · 굵은 괘선 아래 가는 괘선 표 · 권하는 길은 분홍 버튼 하나, 그대로 보기는 글자 버튼 */
 .ob-wrap { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 24px 20px calc(24px + var(--safe-b)); }
 .ob-backdrop { position: absolute; inset: 0; background: rgba(20,20,20,.5); animation: fade .2s ease; }
 .ob {
   position: relative; width: 100%; max-width: 340px; max-height: 100%; overflow-y: auto;
-  padding: 24px 18px 18px; border-radius: 20px;
+  padding: 26px 20px 8px; border-radius: 24px;
   background: var(--paper); color: var(--ink);
-  box-shadow: 0 20px 60px rgba(0,0,0,.28);
-  animation: obIn .24s cubic-bezier(.2,.8,.2,1);
+  border: 1px solid var(--glass-line);
+  box-shadow: 0 24px 64px rgba(0,0,0,.3);
+  animation: obIn .28s cubic-bezier(.2,.8,.2,1);
+  word-break: keep-all;
 }
-@keyframes obIn { from { opacity: 0; transform: scale(.94); } }
-@media (prefers-reduced-motion: reduce) { .ob, .ob-backdrop { animation: none; } }
-.ob h2 { margin: 0 0 10px; font-size: 20px; font-weight: 900; letter-spacing: -.03em; text-align: center; }
-.ob-desc { word-break: keep-all; margin-bottom: 18px; font-size: 14px; line-height: 1.55; color: var(--ink-2); text-align: center; }
-.ob-desc p { margin: 0; }
-.ob-desc ul { margin: 8px 0 0; padding: 10px 12px; list-style: none; border-radius: 12px; background: var(--beige); text-align: left; font-size: 13.5px; }
-.ob-desc li { position: relative; padding-left: 16px; }
-.ob-desc li + li { margin-top: 4px; }
-.ob-desc li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--play); }
-.ob-opt {
-  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 16px;
-  border: 1.5px solid var(--line-2); border-radius: 16px; background: var(--white); color: var(--ink);
-  font: inherit; text-align: left; cursor: pointer;
+@keyframes obIn { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+/* 어두운 화면: 카드가 배경에 묻히지 않도록 한 단계 밝게 */
+html[data-theme="dark"] .ob { background: var(--white); }
+
+/* 지금 있는 곳 → 옮겨 갈 브라우저 */
+.ob-flow { display: flex; align-items: flex-start; justify-content: center; gap: 6px; margin-bottom: 18px; }
+.ob-node { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px; }
+.ob-node i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--beige); color: var(--mute); border: 1px solid var(--hair); }
+.ob-node small { font-size: 12px; font-weight: 700; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ob-node.ob-to i { border: 0; color: #fff; background: radial-gradient(120% 120% at 30% 18%, #f28d77 0%, var(--play) 46%, #c2452f 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 8px 18px -8px rgba(194,69,47,.8); }
+.ob-node.ob-to small { color: var(--ink); }
+.ob-arrow { height: 52px; display: grid; place-items: center; color: var(--line-2); }
+.ob-arrow svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ob-dash { stroke-dasharray: 2 6; animation: obDash 1s linear infinite; }
+@keyframes obDash { to { stroke-dashoffset: -8; } }
+
+.ob h2 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 900; letter-spacing: -.035em; text-align: center; text-wrap: balance; }
+.ob-desc { margin: 8px 0 18px; font-size: 14px; line-height: 1.55; color: var(--ink-2); text-align: center; text-wrap: balance; }
+
+/* 지금 / Safari 비교표 */
+.ob-cmp { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.ob-cmp thead th, .ob-cmp thead td { padding: 0 0 6px; border-bottom: 1.5px solid var(--ink); font-family: var(--geo); font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--mute); text-align: center; width: 58px; }
+.ob-cmp thead td { width: auto; }
+.ob-cmp thead th.ob-to { color: var(--play); }
+.ob-cmp tbody th { padding: 11px 0; text-align: left; font-weight: 400; }
+.ob-cmp tbody th b { display: block; font-size: 14.5px; font-weight: 700; }
+.ob-cmp tbody th small { display: block; margin-top: 1px; font-size: 12px; line-height: 1.4; color: var(--mute); text-wrap: balance; }
+.ob-cmp tbody td { text-align: center; vertical-align: middle; }
+.ob-cmp tbody tr + tr > * { border-top: 1px solid var(--hair); }
+.ob-cmp tbody tr:last-child > * { border-bottom: 1px solid var(--hair); }
+.ob-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
+.ob-mark svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ob-mark[data-ok="true"] { color: #fff; background: var(--play-btn); }
+.ob-mark[data-ok="false"] { color: var(--mute); background: var(--beige); border: 1px solid var(--hair); }
+.ob-cmp td:not(.ob-to) .ob-mark[data-ok="true"] { color: var(--ink-2); background: var(--beige); border: 1px solid var(--hair); }
+
+.ob-main {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px;
+  border: 0; border-radius: 999px; background: var(--play-btn); color: #fff; box-shadow: var(--play-btn-sh);
+  font: inherit; font-size: 16.5px; font-weight: 700; cursor: pointer; transition: transform .15s;
 }
-.ob-opt + .ob-opt, .ob-help + .ob-opt { margin-top: 10px; }
-.ob-opt svg { flex: none; }
-.ob-opt b { display: block; font-size: 16px; font-weight: 700; }
-.ob-opt small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--mute); }
-.ob-main { border-color: transparent; background: var(--play-btn); color: #fff; box-shadow: var(--play-btn-sh); }
-.ob-main small { color: inherit; opacity: .9; }
-.ob-opt:focus-visible { outline: 2px solid var(--play); outline-offset: 2px; }
-.ob-help { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--beige); font-size: 13px; line-height: 1.5; color: var(--ink-2); }
-.ob-help p { margin: 0 0 8px; }
-.ob-copy { height: 36px; padding: 0 14px; border: 1.5px solid var(--line-2); border-radius: 999px; background: var(--white); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; }
+.ob-main svg { flex: none; opacity: .9; }
+.ob-main:active { transform: scale(.98); }
+.ob-stay { display: block; width: 100%; height: 48px; margin-top: 4px; border: 0; background: none; color: var(--mute); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.ob-stay:active { color: var(--ink); }
+
+/* 열리지 않았을 때 직접 여는 방법 */
+.ob-help { margin-top: 12px; padding: 14px 14px 12px; border-radius: 14px; background: var(--beige); font-size: 13.5px; line-height: 1.5; color: var(--ink-2); animation: fade .2s ease; }
+.ob-help > b { display: block; margin-bottom: 6px; color: var(--ink); font-size: 14px; }
+.ob-help ol { margin: 0 0 10px; padding: 0; list-style: none; counter-reset: s; }
+.ob-help li { position: relative; padding-left: 26px; counter-increment: s; }
+.ob-help li + li { margin-top: 4px; }
+.ob-help li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--geo); font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
+.ob-copy { width: 100%; min-height: 40px; padding: 8px 12px; border: 1.5px solid var(--line-2); border-radius: 999px; background: var(--white); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+.ob-copy[data-done] { border-color: var(--play); }
+
+@media (prefers-reduced-motion: reduce) { .ob, .ob-backdrop, .ob-help, .ob-dash { animation: none; } }
