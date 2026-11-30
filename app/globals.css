@@ -9,6 +9,9 @@
   --hair: #e4e0d7;
   --beige: #f3eee4;
   --play: #e0604d;
+  /* 글자가 올라가는 분홍 버튼: 재생 버튼 그라데이션의 아래쪽 톤 (흰 글자 대비 4.5:1 안팎) */
+  --play-btn: linear-gradient(180deg, #d65640 0%, #c2452f 100%);
+  --play-btn-sh: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 14px -8px rgba(194,69,47,.8);
   --sea: #8ec3bd;
   --sky: #b9cde0;
   --grass: #6f8a3c;
@@ -198,7 +201,7 @@ html[lang="en"] .docent-bar h2 { font-family: var(--geo); font-size: 12px; lette
 .docent-opts { display: flex; flex-wrap: wrap-reverse; justify-content: flex-end; align-items: center; gap: 8px 10px; }
 .rates { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1.5px solid var(--line-2); border-radius: 999px; background: var(--white); }
 .rates button { min-width: 38px; height: 30px; padding: 0 7px; border: 0; border-radius: 999px; background: none; font-weight: 700; font-size: 13.5px; color: #8a8275; font-variant-numeric: tabular-nums; transition: background .15s, color .15s; }
-.rates button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.rates button[aria-checked="true"] { background: var(--play-btn); color: #fff; box-shadow: var(--play-btn-sh); }
 .docent > p { margin: 0 0 14px; font-size: calc(17px * var(--fs)); line-height: 1.85; color: var(--ink); transition: color .3s; }
 .docent.reading > p { color: var(--mute); }
 .docent > p.on { color: var(--ink); }
@@ -399,14 +402,14 @@ html[lang="en"] .m-alt { font-family: var(--sans); font-style: normal; font-weig
 .bs-grip { width: 40px; height: 4px; border-radius: 4px; background: var(--hair); margin: 0 auto 10px; }
 .bs-hd { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
 .bs-hd h2 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.03em; }
-.bs-done { border: 0; background: var(--ink); color: var(--paper); height: 34px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+.bs-done { border: 0; background: var(--play-btn); color: #fff; box-shadow: var(--play-btn-sh); height: 34px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 14px; }
 .bs-row { display: flex; flex-direction: column; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
 .bs-label b { display: block; font-size: 15.5px; font-weight: 700; }
 .bs-label span { display: block; font-size: 13px; color: var(--mute); line-height: 1.5; margin-top: 2px; }
 /* 설정 > 오프라인 저장 */
-.off-btn { height: 46px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: inherit; font-size: 15px; font-weight: 700; }
+.off-btn { height: 46px; border: 0; border-radius: 999px; background: var(--play-btn); color: #fff; box-shadow: var(--play-btn-sh); font: inherit; font-size: 15px; font-weight: 700; }
 .off-btn:disabled { opacity: 1; }
-.off-btn[data-done] { background: var(--white); color: var(--ink); border: 1.5px solid var(--line-2); }
+.off-btn[data-done] { background: var(--white); color: var(--ink); border: 1.5px solid var(--line-2); box-shadow: none; }
 .off-bar { height: 6px; border-radius: 999px; background: var(--hair); overflow: hidden; }
 .off-bar i { display: block; height: 100%; background: var(--play); transition: width .2s; }
 .off-note { margin: 0; font-size: 12.5px; color: var(--mute); line-height: 1.5; }
@@ -481,7 +484,7 @@ html[lang="en"] .m-alt { font-family: var(--sans); font-style: normal; font-weig
 .bs-sec { margin: 18px 0 0; font-family: var(--geo); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 4px; border: 1.5px solid var(--line-2); border-radius: 999px; background: var(--white); }
 .seg button { height: 42px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: inherit; font-size: 14.5px; font-weight: 700; }
-.seg button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.seg button[aria-checked="true"] { background: var(--play-btn); color: #fff; box-shadow: var(--play-btn-sh); }
 .seg-font button:nth-child(1) { font-size: 14px; }
 .seg-font button:nth-child(2) { font-size: 16.5px; }
 .seg-font button:nth-child(3) { font-size: 19px; }
@@ -523,8 +526,8 @@ html[lang="en"] .m-alt { font-family: var(--sans); font-style: normal; font-weig
 .ob-opt svg { flex: none; }
 .ob-opt b { display: block; font-size: 16px; font-weight: 700; }
 .ob-opt small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--mute); }
-.ob-main { border-color: var(--ink); background: var(--ink); color: var(--paper); }
-.ob-main small { color: inherit; opacity: .72; }
+.ob-main { border-color: transparent; background: var(--play-btn); color: #fff; box-shadow: var(--play-btn-sh); }
+.ob-main small { color: inherit; opacity: .9; }
 .ob-opt:focus-visible { outline: 2px solid var(--play); outline-offset: 2px; }
 .ob-help { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--beige); font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 .ob-help p { margin: 0 0 8px; }
