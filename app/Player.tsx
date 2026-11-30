@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DOCENT, HIGHLIGHTS, I18N, RELATED, SECTIONS, WORKS, pad, secOf, type Lang, type Related, type Work } from "./data";
 import { homePath, parsePath, workPath } from "./lib/paths";
 import Menu from "./Menu";
-import OpenInBrowser, { browserName, detectBrowser, type BrowserEnv } from "./OpenInBrowser";
+import OpenInBrowser, { browserName, detectBrowser, ExternalIcon, type BrowserEnv } from "./OpenInBrowser";
 import Tour from "./Tour";
 import { forSpeech, sentences, useSpeech, type Seg } from "./useSpeech";
 
@@ -961,12 +961,21 @@ function OfflineSave({
       </div>
       {!ready ? (
         env && !env.canOffline ? (
-          <>
-            <p className="off-note">{t.offNAApp}</p>
-            <button className="off-btn" onClick={onBrowser}>
+          // 저장 대신 ‘다른 길’ 안내: 분홍(여기서 실행·선택)이 아닌 안내 상자 + 테두리 버튼
+          <div className="off-alt" role="note">
+            <p>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                <circle cx="10" cy="10" r="8" />
+                <path d="M10 9v5" />
+                <circle cx="10" cy="6.2" r=".4" fill="currentColor" />
+              </svg>
+              <span>{t.offNAApp(browserName(env))}</span>
+            </p>
+            <button className="off-alt-btn" onClick={onBrowser}>
               {t.offOpenIn(browserName(env))}
+              <ExternalIcon />
             </button>
-          </>
+          </div>
         ) : (
           <p className="off-note">{t.offNA}</p>
         )
