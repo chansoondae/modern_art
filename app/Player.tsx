@@ -102,6 +102,43 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+  /* 설정 창: 열려 있는 동안 뒤 화면 스크롤 잠금, 닫기 버튼으로 초점. 위쪽(손잡이·제목)을 아래로 끌어 닫기 */
+  const settingsX = useRef<HTMLButtonElement>(null);
+  const sheetDrag = useRef<{ y: number; dy: number } | null>(null);
+  const [sheetY, setSheetY] = useState(0);
+  useEffect(() => {
+    if (!settingsOpen) return setSheetY(0);
+    const opener = document.activeElement as HTMLElement | null;
+    settingsX.current?.focus({ preventScroll: true });
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+      opener?.focus?.({ preventScroll: true });
+    };
+  }, [settingsOpen]);
+  const sheetDragHandlers = {
+    onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => {
+      if ((e.target as HTMLElement).closest("button")) return;
+      sheetDrag.current = { y: e.clientY, dy: 0 };
+      e.currentTarget.setPointerCapture(e.pointerId);
+    },
+    onPointerMove: (e: React.PointerEvent<HTMLDivElement>) => {
+      if (!sheetDrag.current) return;
+      sheetDrag.current.dy = Math.max(0, e.clientY - sheetDrag.current.y);
+      setSheetY(sheetDrag.current.dy);
+    },
+    onPointerUp: () => {
+      const dy = sheetDrag.current?.dy ?? 0;
+      sheetDrag.current = null;
+      if (dy > 90) closeSettings();
+      else setSheetY(0);
+    },
+    onPointerCancel: () => {
+      sheetDrag.current = null;
+      setSheetY(0);
+    },
+  };
   /** 아래 바 줄이기: 아래로 읽어 내려가면 줄고, 위로 올리거나 맨 위·맨 아래에 닿으면 펼침 */
   const [compact, setCompact] = useState(false);
   useEffect(() => {
@@ -641,14 +678,24 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
       {settingsOpen && (
         <div className="bs-wrap" role="dialog" aria-modal="true" aria-label={t.settings}>
           <div className="bs-backdrop" onClick={closeSettings} />
-          <div className="bs">
-            <div className="bs-grip" aria-hidden />
-            <div className="bs-hd">
-              <h2>{t.settings}</h2>
-              <button className="bs-done" onClick={closeSettings}>
-                {t.done}
-              </button>
+          <div
+            className="bs"
+            data-drag={sheetY > 0 || undefined}
+            style={sheetY ? { transform: `translateY(${sheetY}px)` } : undefined}
+          >
+            {/* 머리: 스크롤해도 그대로. 아래로 끌면 닫힘 */}
+            <div className="bs-top" {...sheetDragHandlers}>
+              <div className="bs-grip" aria-hidden />
+              <div className="bs-hd">
+                <h2>{t.settings}</h2>
+                <button ref={settingsX} className="bs-x" onClick={closeSettings} aria-label={t.close}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+                    <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </div>
             </div>
+            <div className="bs-body">
             <p className="bs-sec">{t.secListen}</p>
             <div className="bs-row">
               <div className="bs-label">
@@ -718,6 +765,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
 
             <p className="bs-sec">{t.secOffline}</p>
             <OfflineSave images={images} t={t} env={browserEnv} onBrowser={() => setBrowserAsk(true)} />
+            </div>
           </div>
         </div>
       )}
