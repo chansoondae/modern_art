@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DOCENT, HIGHLIGHTS, I18N, RELATED, SECTIONS, WORKS, pad, secOf, type Lang, type Related, type Work } from "./data";
 import { homePath, parsePath, workPath } from "./lib/paths";
 import Menu from "./Menu";
+import OpenInBrowser, { browserName, detectBrowser, type BrowserEnv } from "./OpenInBrowser";
 import Tour from "./Tour";
 import { forSpeech, sentences, useSpeech, type Seg } from "./useSpeech";
 
@@ -126,6 +127,28 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   const [theme, setTheme] = useState<Theme>("system");
   const [font, setFont] = useState<FontSize>("m");
   const [tour, setTour] = useState(false);
+  /** 앱 안 브라우저 등 기능이 모자란 브라우저: 기본 브라우저로 열지 묻는 가운데 창. ?inapp=1 이면 데스크톱에서도 미리 보기 */
+  const [browserEnv, setBrowserEnv] = useState<BrowserEnv | null>(null);
+  const [browserAsk, setBrowserAsk] = useState(false);
+  useEffect(() => {
+    const force = new URLSearchParams(location.search).has("inapp");
+    const env = detectBrowser() ?? (force ? { os: "ios" as const, app: "kakao", canOffline: false, canSpeak: true } : null);
+    if (!env) return;
+    setBrowserEnv(env);
+    let asked = false;
+    try {
+      asked = !!sessionStorage.getItem("ma-browser-ask");
+    } catch {}
+    if (asked && !force) return;
+    const id = setTimeout(() => setBrowserAsk(true), 300);
+    return () => clearTimeout(id);
+  }, []);
+  const closeBrowserAsk = useCallback(() => {
+    setBrowserAsk(false);
+    try {
+      sessionStorage.setItem("ma-browser-ask", "1");
+    } catch {}
+  }, []);
   const [toast, setToast] = useState<string | null>(null);
   /** 함께 보기에서 연 외부 이미지 (크게 보기) */
   const [viewer, setViewerState] = useState<ViewItem | null>(null);
@@ -199,13 +222,13 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
 
   /* 첫 방문 사용법 안내: 메뉴·설정이 모두 닫힌 플레이어 화면이 처음 보일 때 한 번. ?tour=1 이면 다시 보기 */
   useEffect(() => {
-    if (menu || settingsOpen || tour) return;
+    if (menu || settingsOpen || tour || browserAsk) return;
     const force = new URLSearchParams(location.search).has("tour");
     if (!force && localStorage.getItem("ma-tour")) return;
     const id = setTimeout(() => setTour(true), 600);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [menu, settingsOpen]);
+  }, [menu, settingsOpen, browserAsk]);
 
   // 듣기 설정 기억
   const prefsLoaded = useRef(false);
@@ -683,7 +706,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
             </div>
 
             <p className="bs-sec">{t.secOffline}</p>
-            <OfflineSave images={images} t={t} />
+            <OfflineSave images={images} t={t} env={browserEnv} onBrowser={() => setBrowserAsk(true)} />
           </div>
         </div>
       )}
@@ -767,6 +790,8 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
         />
       )}
 
+      {browserAsk && browserEnv && <OpenInBrowser lang={lang} env={browserEnv} onClose={closeBrowserAsk} track={track} />}
+
       {viewer && <ImageViewer item={viewer} lang={lang} images={images} onClose={closeViewer} onGo={goFromViewer} />}
 
       {menu && (
@@ -800,7 +825,18 @@ type FontSize = "m" | "l" | "xl";
 
 /** 설정 > 오프라인: 85점 큰 이미지를 한꺼번에 받아 오프라인 캐시(public/sw.js)에 저장.
  *  앱이 이미지를 요청하면 서비스 워커가 가로채 저장하고 2일 보관 규칙도 그대로 적용됨 */
-function OfflineSave({ images, t }: { images: Record<number, Img>; t: (typeof I18N)[Lang] }) {
+function OfflineSave({
+  images,
+  t,
+  env,
+  onBrowser,
+}: {
+  images: Record<number, Img>;
+  t: (typeof I18N)[Lang];
+  /** 기능이 모자란 브라우저면 ‘Safari/Chrome으로 열기’ 버튼을 함께 보여 줌 */
+  env: BrowserEnv | null;
+  onBrowser: () => void;
+}) {
   const urls = useMemo(() => Object.values(images).map((x) => x.src), [images]);
   const [saved, setSaved] = useState<number | null>(null); // 지금 저장된 수
   const [busy, setBusy] = useState<number | null>(null); // 저장 중 진행 수
@@ -865,7 +901,16 @@ function OfflineSave({ images, t }: { images: Record<number, Img>; t: (typeof I1
         <span>{t.offDesc}</span>
       </div>
       {!ready ? (
-        <p className="off-note">{t.offNA}</p>
+        env && !env.canOffline ? (
+          <>
+            <p className="off-note">{t.offNAApp}</p>
+            <button className="off-btn" onClick={onBrowser}>
+              {t.offOpenIn(browserName(env))}
+            </button>
+          </>
+        ) : (
+          <p className="off-note">{t.offNA}</p>
+        )
       ) : (
         <>
           {busy !== null && (
