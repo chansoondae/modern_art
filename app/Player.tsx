@@ -164,7 +164,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
   const [theme, setTheme] = useState<Theme>("system");
   const [font, setFont] = useState<FontSize>("m");
   const [tour, setTour] = useState(false);
-  /** 앱 안 브라우저 등 기능이 모자란 브라우저: 기본 브라우저로 열지 묻는 가운데 창. ?inapp=1 이면 데스크톱에서도 미리 보기 */
+  /** 앱 안 브라우저 등 기능이 모자란 브라우저: 기본 브라우저로 열지 묻는 가운데 창 (저절로 뜨는 건 안드로이드만). ?inapp=1 이면 데스크톱에서도 미리 보기 */
   const [browserEnv, setBrowserEnv] = useState<BrowserEnv | null>(null);
   const [browserAsk, setBrowserAsk] = useState(false);
   useEffect(() => {
@@ -172,6 +172,8 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
     const env = detectBrowser() ?? (force ? { os: "ios" as const, app: "kakao", canOffline: false, canSpeak: true } : null);
     if (!env) return;
     setBrowserEnv(env);
+    // 저절로 묻는 건 안드로이드만: 아이폰은 앱 안 브라우저에서도 잘 됨 (설정 > 오프라인의 버튼으로는 열 수 있음)
+    if (env.os !== "android" && !force) return;
     let asked = false;
     try {
       asked = !!sessionStorage.getItem("ma-browser-ask");

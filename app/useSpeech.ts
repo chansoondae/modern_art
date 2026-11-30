@@ -46,9 +46,29 @@ export function sentences(t: string) {
   return (t.match(/[^.?!]+(?:[.?!]+["'”’)]*|$)/g) ?? []).map((x) => x.trim()).filter(Boolean);
 }
 
+/** 목소리 점수: 아이폰은 같은 Yuna라도 기본(compact) · 고품질(enhanced) · 프리미엄(premium)이 따로 있고
+ *  기본이 목록 앞에 오는 일이 많아, 처음 맞는 것 대신 가장 좋은 것을 고름.
+ *  고품질·프리미엄은 사용자가 설정 > 손쉬운 사용 > 읽기 및 말하기 > 음성에서 내려받았을 때만 목록에 있음 */
+function voiceScore(v: SpeechSynthesisVoice) {
+  const s = `${v.name} ${v.voiceURI}`;
+  // 장난감·옛 합성 목소리(Eloquence, Bells 등)는 맨 뒤로
+  if (/eloquence|com\.apple\.speech\.synthesis/i.test(s)) return -100;
+  let n = 0;
+  if (/premium|프리미엄/i.test(s)) n += 40;
+  else if (/enhanced|향상|고품질/i.test(s)) n += 30;
+  if (/siri/i.test(s)) n += 25;
+  if (/natural|neural|online/i.test(s)) n += 20; // Edge·Windows의 자연스러운 목소리
+  if (/google/i.test(s)) n += 15;
+  if (/yuna|유나|sora|samantha|daniel|ava|zoe/i.test(s)) n += 10;
+  if (/compact/i.test(s)) n -= 5;
+  return n;
+}
+
 function pickVoice(lang: Lang) {
   const vs = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang));
-  return vs.find((v) => /yuna|sora|siri|premium|enhanced|natural|google|samantha|daniel/i.test(v.name)) ?? vs[0];
+  let best = vs[0];
+  for (const v of vs) if (voiceScore(v) > voiceScore(best)) best = v;
+  return best;
 }
 
 export function useSpeech(lang: Lang, rate: number, onDone?: () => void) {
