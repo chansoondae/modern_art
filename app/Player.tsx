@@ -764,7 +764,7 @@ export default function Player({ images, initialNo = 1, initialLang = "ko", home
             </div>
 
             <p className="bs-sec">{t.secOffline}</p>
-            <OfflineSave images={images} t={t} env={browserEnv} onBrowser={() => setBrowserAsk(true)} />
+            <OfflineSave images={images} lang={lang} t={t} env={browserEnv} onBrowser={() => setBrowserAsk(true)} />
             </div>
           </div>
         </div>
@@ -883,14 +883,21 @@ type Theme = "system" | "light" | "dark";
 type FontSize = "m" | "l" | "xl";
 
 /** 설정 > 오프라인: 85점 큰 이미지를 한꺼번에 받아 오프라인 캐시(public/sw.js)에 저장.
- *  앱이 이미지를 요청하면 서비스 워커가 가로채 저장하고 2일 보관 규칙도 그대로 적용됨 */
+ *  앱이 이미지를 요청하면 서비스 워커가 가로채 저장하고 2일 보관 규칙도 그대로 적용됨.
+ *  버튼 하나가 상태에 따라 바뀜: 저장하기(테두리) → 저장 중(바다색이 차오름) → 저장됨(바다색 카드 + 보관 기한)
+ *  색 역할: 분홍 = 재생·지금 선택된 값, 검정 테두리 = 한 번 실행하는 일, 바다색 = 저장·오프라인 상태 */
+const OFFLINE_MAX_AGE = 2 * 24 * 60 * 60 * 1000; // public/sw.js의 MAX_AGE와 같게
+const OFFLINE_STAMP = "x-ma-cached-at"; // public/sw.js의 STAMP와 같게
+
 function OfflineSave({
   images,
+  lang,
   t,
   env,
   onBrowser,
 }: {
   images: Record<number, Img>;
+  lang: Lang;
   t: (typeof I18N)[Lang];
   /** 기능이 모자란 브라우저면 ‘Safari/Chrome으로 열기’ 버튼을 함께 보여 줌 */
   env: BrowserEnv | null;
@@ -898,19 +905,37 @@ function OfflineSave({
 }) {
   const urls = useMemo(() => Object.values(images).map((x) => x.src), [images]);
   const [saved, setSaved] = useState<number | null>(null); // 지금 저장된 수
+  const [oldest, setOldest] = useState<number | null>(null); // 저장된 것 중 가장 오래된 저장 시각 → 보관 기한
   const [busy, setBusy] = useState<number | null>(null); // 저장 중 진행 수
   const [failed, setFailed] = useState(false);
   const ready = typeof navigator !== "undefined" && "serviceWorker" in navigator && !!navigator.serviceWorker.controller && "caches" in window;
 
-  // 저장된 수 세기 (2일 지난 것은 서비스 워커가 지우므로 남은 것만 셈)
+  /** 아직 보관 기간 안에 있는 저장본만 (서비스 워커가 지우기 전의 만료 항목은 셈에서 뺌) */
+  const freshMatch = async (cache: Cache, u: string) => {
+    const r = await cache.match(u);
+    if (!r) return null;
+    const at = Number(r.headers.get(OFFLINE_STAMP) || 0);
+    return Date.now() - at < OFFLINE_MAX_AGE ? at : null;
+  };
+  const openCache = async () => {
+    const name = (await caches.keys()).filter((k) => k.startsWith("ma-assets-")).sort().pop();
+    return name ? caches.open(name) : null;
+  };
+
   const count = useCallback(async () => {
     if (!("caches" in window)) return;
-    const name = (await caches.keys()).filter((k) => k.startsWith("ma-assets-")).sort().pop();
-    if (!name) return setSaved(0);
-    const cache = await caches.open(name);
+    const cache = await openCache();
+    if (!cache) return setSaved(0);
     let n = 0;
-    for (const u of urls) if (await cache.match(u)) n++;
+    let min = Infinity;
+    for (const u of urls) {
+      const at = await freshMatch(cache, u);
+      if (at === null) continue;
+      n++;
+      min = Math.min(min, at);
+    }
     setSaved(n);
+    setOldest(n ? min : null);
   }, [urls]);
   useEffect(() => {
     count();
@@ -921,10 +946,9 @@ function OfflineSave({
     setBusy(0);
     track("offline_save_start", { count: urls.length });
     // 이미 저장된 것은 건너뜀 (데이터 절약)
-    const name = (await caches.keys()).filter((k) => k.startsWith("ma-assets-")).sort().pop();
-    const cache = name ? await caches.open(name) : null;
+    const cache = await openCache();
     const queue: string[] = [];
-    for (const u of urls) if (!cache || !(await cache.match(u))) queue.push(u);
+    for (const u of urls) if (!cache || (await freshMatch(cache, u)) === null) queue.push(u);
     let done = urls.length - queue.length;
     let bad = 0;
     setBusy(done);
@@ -953,6 +977,24 @@ function OfflineSave({
 
   const all = urls.length;
   const complete = saved !== null && saved >= all;
+  const partial = saved !== null && saved > 0 && !complete;
+  const until =
+    oldest !== null
+      ? new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", { month: "long", day: "numeric", hour: "numeric" }).format(
+          new Date(oldest + OFFLINE_MAX_AGE),
+        )
+      : null;
+  const info = (text: string) => (
+    <p>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+        <circle cx="10" cy="10" r="8" />
+        <path d="M10 9v5" />
+        <circle cx="10" cy="6.2" r=".4" fill="currentColor" />
+      </svg>
+      <span>{text}</span>
+    </p>
+  );
+
   return (
     <div className="bs-row" style={{ borderBottom: 0 }}>
       <div className="bs-label">
@@ -960,47 +1002,55 @@ function OfflineSave({
         <span>{t.offDesc}</span>
       </div>
       {!ready ? (
-        env && !env.canOffline ? (
-          // 저장 대신 ‘다른 길’ 안내: 분홍(여기서 실행·선택)이 아닌 안내 상자 + 테두리 버튼
-          <div className="off-alt" role="note">
-            <p>
-              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-                <circle cx="10" cy="10" r="8" />
-                <path d="M10 9v5" />
-                <circle cx="10" cy="6.2" r=".4" fill="currentColor" />
-              </svg>
-              <span>{t.offNAApp(browserName(env))}</span>
-            </p>
-            <button className="off-alt-btn" onClick={onBrowser}>
-              {t.offOpenIn(browserName(env))}
-              <ExternalIcon />
-            </button>
-          </div>
-        ) : (
-          <p className="off-note">{t.offNA}</p>
-        )
+        // 저장 대신 ‘다른 길’ 안내: 분홍(여기서 실행·선택)이 아닌 안내 상자 + 테두리 버튼
+        <div className="off-alt" role="note">
+          {env && !env.canOffline ? (
+            <>
+              {info(t.offNAApp(browserName(env)))}
+              <button className="off-alt-btn" onClick={onBrowser}>
+                {t.offOpenIn(browserName(env))}
+                <ExternalIcon />
+              </button>
+            </>
+          ) : (
+            info(t.offNA)
+          )}
+        </div>
+      ) : complete && busy === null ? (
+        <div className="off-done" role="status">
+          <span className="off-ic" aria-hidden>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 10.5 8.5 14 15 6.5" />
+            </svg>
+          </span>
+          <span className="off-txt">
+            <b>{t.offDone}</b>
+            {until && <small>{t.offUntil(until)}</small>}
+          </span>
+        </div>
       ) : (
         <>
-          {busy !== null && (
-            <div className="off-bar" role="progressbar" aria-valuemin={0} aria-valuemax={all} aria-valuenow={busy}>
-              <i style={{ width: `${(busy / all) * 100}%` }} />
-            </div>
-          )}
-          <button className="off-btn" onClick={run} disabled={busy !== null || complete} data-done={complete || undefined}>
-            {busy !== null
-              ? `${t.offSaving} ${busy} / ${all}`
-              : complete
-                ? `✓ ${t.offDone}`
-                : failed
-                  ? t.offRetry
-                  : t.offSave}
+          <button className="off-go" onClick={run} disabled={busy !== null} data-busy={busy !== null || undefined} aria-live="polite">
+            {busy !== null && <i className="off-fill" style={{ width: `${(busy / all) * 100}%` }} aria-hidden />}
+            <span className="off-ic" aria-hidden>
+              {busy !== null ? (
+                <svg className="off-spin" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                  <path d="M10 3a7 7 0 1 1-7 7" />
+                </svg>
+              ) : failed ? (
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M10 3.5v9M6 8.8l4 4 4-4M4 16h12" />
+                </svg>
+              )}
+            </span>
+            <b>{busy !== null ? t.offSaving : failed ? t.offRetry : t.offSave}</b>
+            {/* 오른쪽: 저장 중이면 진행 수, 본 작품이 이미 저장돼 있으면 남은 수, 아니면 용량 */}
+            <small>{busy !== null ? `${busy} / ${all}` : partial ? t.offLeft(all - saved!) : t.offSize}</small>
           </button>
-          {busy === null && saved !== null && !complete && saved > 0 && (
-            <p className="off-note">
-              {saved} / {all}
-              {t.offPartial}
-            </p>
-          )}
           {failed && busy === null && <p className="off-note">{t.offFail}</p>}
         </>
       )}
